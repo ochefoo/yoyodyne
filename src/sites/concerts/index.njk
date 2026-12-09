@@ -1,96 +1,99 @@
 ---
 permalink: /concerts/index.html
-title: Live Show Gigography, Setlists & Room Notes
-description: Chronological gigography, setlists, venue acoustics, and ticket stub archive across North Carolina and beyond.
+title: Ochenas Concert Archive — Overview
+description: Personal live gigography spanning 1986–2026 across 92 shows, 61 venues, and 31 cities.
 ---
-<section class="hero-section">
+<section class="page-section" style="padding-top:2rem;">
   <div class="container">
-    <div class="hero-grid">
-      <span class="ds-badge ds-badge-accent">● CONCERTS.OCHENAS.COM · GIGOGRAPHY, SETLISTS &amp; ROOM NOTES</span>
-      <h1 class="ds-display hero-title">Every Live Show, Setlist &amp; Venue Acoustic Note in One Index.</h1>
-      <p class="hero-lead">A structured gigography indexing artists, supporting bills, historic Carolinas rooms, setlists, and scanned ticket stubs.</p>
-      <div class="hero-actions">
-        <a href="#shows" class="ds-btn-primary">Search Show &amp; Setlist Log →</a>
-        <a href="#venues" class="ds-btn-secondary">Featured Venues</a>
+    <div class="ds-card" style="padding:1.75rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+        <span class="ds-badge ds-badge-accent">CONCERTS.OCHENAS.COM · {{ concerts.counts.firstYear }}–{{ concerts.counts.lastYear }}</span>
+        <span class="ds-mono ds-muted" style="font-size:0.75rem;">{{ concerts.counts.totalShows }} SHOWS · {{ concerts.counts.totalLoggedSongs }} LOGGED SONGS</span>
+      </div>
+      <h1 class="ds-display" style="font-size:clamp(1.75rem,3.4vw,2.6rem); margin:0 0 0.6rem;">Personal Concert &amp; Live Show Archive</h1>
+      <p class="ds-muted" style="margin:0 0 1.25rem; max-width:68ch;">{{ concerts.tagline }} — browse chronologically, inspect show metadata, or roll up by venue and artist.</p>
+      <nav aria-label="Archive sections" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.35rem;">
+        <a href="/concerts/" class="ds-btn-secondary">Overview</a>
+        <a href="/concerts/shows/" class="ds-btn-secondary">All Shows ({{ concerts.counts.totalShows }})</a>
+        <a href="/concerts/venues/" class="ds-btn-secondary">Venues ({{ concerts.counts.uniqueVenues }})</a>
+        <a href="/concerts/artists/" class="ds-btn-secondary">Artists ({{ concerts.counts.uniqueHeadliners }})</a>
+        <a href="#recent-shows" class="ds-btn-secondary">Recent Shows</a>
+        <a href="#festivals-tours" class="ds-btn-secondary">Festivals &amp; Tours</a>
+      </nav>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <span class="ds-badge">{{ concerts.counts.uniqueHeadliners }} Headliners</span>
+        <span class="ds-badge">{{ concerts.counts.uniqueVenues }} Venues</span>
+        <span class="ds-badge">{{ concerts.counts.uniqueCities }} Cities/States</span>
+        <span class="ds-badge">{{ concerts.counts.festivalShows }} Festivals</span>
+        <span class="ds-badge ds-badge-accent">{{ concerts.counts.withSetlistfm }} Setlist.fm Links</span>
+        <span class="ds-badge">{{ concerts.counts.withArchiveOrg }} Archive.org Links</span>
       </div>
     </div>
   </div>
 </section>
 
-<section id="venues" class="page-section">
+<section id="recent-shows" class="page-section" style="scroll-margin-top:1rem;">
   <div class="container">
-    <div class="section-kicker">Featured Runs &amp; Room Notes</div>
-    <div class="grid-3">
-      <article class="ds-card">
+    <div class="ds-card" style="padding:1.5rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
         <div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem;">
-            <span class="ds-badge ds-badge-accent">ASHEVILLE · NC</span>
-            <span class="ds-mono ds-muted" style="font-size:0.7rem;">THOMAS WOLFE AUDITORIUM</span>
-          </div>
-          <h2 class="ds-display" style="font-size:1.15rem; margin:0 0 0.5rem;">Jason Isbell &amp; The 400 Unit — Full 19-Song Set</h2>
-          <p class="ds-muted" style="font-size:0.875rem; margin:0;">Crisp balcony mix, acoustic "Cover Me Up" encore, and complete song-by-song timing notes.</p>
+          <div class="section-kicker" style="margin:0 0 0.25rem;">Latest Logged Shows</div>
+          <h2 class="ds-display" style="font-size:1.35rem; margin:0;">Most Recent Entries</h2>
         </div>
-        <div class="ds-mono" style="font-size:0.75rem; padding-top:0.75rem; border-top:1px solid var(--ds-border);">Setlist + Poster Scan</div>
-      </article>
-
-      <article class="ds-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem;">
-            <span class="ds-badge ds-badge-accent">ASHEVILLE · NC</span>
-            <span class="ds-mono ds-muted" style="font-size:0.7rem;">2-NIGHT RUN · ARENA</span>
-          </div>
-          <h2 class="ds-display" style="font-size:1.15rem; margin:0 0 0.5rem;">Billy Strings — Fall Bluegrass Run (Nights 1 &amp; 2)</h2>
-          <p class="ds-muted" style="font-size:0.875rem; margin:0;">Extended second-set jams, traditional Doc Watson covers, and front-of-house tape notes.</p>
-        </div>
-        <div class="ds-mono" style="font-size:0.75rem; padding-top:0.75rem; border-top:1px solid var(--ds-border);">46 Total Songs Logged</div>
-      </article>
-
-      <article class="ds-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem;">
-            <span class="ds-badge ds-badge-accent">CHARLOTTE · NC</span>
-            <span class="ds-mono ds-muted" style="font-size:0.7rem;">NEIGHBORHOOD THEATRE</span>
-          </div>
-          <h2 class="ds-display" style="font-size:1.15rem; margin:0 0 0.5rem;">NoDa Historic Room — Double-Set Residency</h2>
-          <p class="ds-muted" style="font-size:0.875rem; margin:0;">Warm cedar-room resonance, center-floor sightline rating (9.5/10), and scanned physical stub.</p>
-        </div>
-        <div class="ds-mono" style="font-size:0.75rem; padding-top:0.75rem; border-top:1px solid var(--ds-border);">Stub #084 Archived</div>
-      </article>
+        <a href="/concerts/shows/" class="ds-btn-secondary">View Full Show Log →</a>
+      </div>
+      <div class="grid-3">
+        {% set recent = concerts.shows | reverse %}
+        {% for show in recent.slice(0, 6) %}
+          <article class="ds-card ds-surface-alt" style="padding:1rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+                <span class="ds-mono" style="font-size:0.75rem;">{{ show.date }}</span>
+                {% if show.festival %}<span class="ds-badge ds-badge-accent">{{ show.festival }}</span>{% else %}<span class="ds-badge">{{ show.cityState }}</span>{% endif %}
+              </div>
+              <h3 class="ds-display" style="font-size:1.1rem; margin:0 0 0.35rem;">{{ show.headliner }}</h3>
+              <p class="ds-muted" style="font-size:0.85rem; margin:0;">{{ show.venue }}{% if show.cityState %} · {{ show.cityState }}{% endif %}</p>
+              {% if show.tour %}<p class="ds-mono ds-muted" style="font-size:0.75rem; margin:0.4rem 0 0;">Tour: {{ show.tour }}</p>{% endif %}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem; padding-top:0.65rem; border-top:1px solid var(--ds-border); font-size:0.75rem;">
+              {% if show.songCount > 0 %}<span class="ds-badge">{{ show.songCount }} songs</span>{% endif %}
+              {% if show.companions %}<span class="ds-muted ds-mono">with {{ show.companions }}</span>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>
 
-<section id="shows" class="page-section" style="border-bottom:none;">
+<section id="festivals-tours" class="page-section" style="scroll-margin-top:1rem; border-bottom:none;">
   <div class="container">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem;">
-      <div class="section-kicker" style="margin:0;">Master Concert &amp; Setlist Database</div>
-      <input id="concerts-search" type="search" class="ds-input" style="max-width:340px;" placeholder="Filter by artist, venue, city, or year..." />
-    </div>
-    <div class="table-wrap">
-      <table class="ds-table" id="concerts-table">
-        <thead>
-          <tr><th>Date</th><th>Artist &amp; Support Bill</th><th>Venue &amp; City</th><th>Archive</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="ds-mono"><strong>2026-10-18</strong></td><td>Jason Isbell &amp; The 400 Unit</td><td>Thomas Wolfe, Asheville NC</td><td><span class="ds-badge ds-badge-accent">Setlist</span></td></tr>
-          <tr><td class="ds-mono"><strong>2026-09-04</strong></td><td>Billy Strings (Night 2)</td><td>ExploreAsheville Arena, NC</td><td><span class="ds-badge ds-badge-accent">2 Sets</span></td></tr>
-          <tr><td class="ds-mono"><strong>2026-06-12</strong></td><td>Khruangbin · A La Sala Tour</td><td>Red Hat Amphitheater, Raleigh</td><td><span class="ds-badge">Setlist</span></td></tr>
-          <tr><td class="ds-mono"><strong>2026-03-21</strong></td><td>Waxahatchee w/ Snail Mail</td><td>The Orange Peel, Asheville NC</td><td><span class="ds-badge ds-badge-accent">Stub Scan</span></td></tr>
-          <tr><td class="ds-mono"><strong>2025-11-08</strong></td><td>Sturgill Simpson (Johnny Blue Skies)</td><td>Harrah’s Cherokee Center, NC</td><td><span class="ds-badge ds-badge-accent">3-Hr Set</span></td></tr>
-          <tr><td class="ds-mono"><strong>2025-08-19</strong></td><td>Wilco · Cruel Country Tour</td><td>Neighborhood Theatre, Charlotte</td><td><span class="ds-badge">Setlist</span></td></tr>
-          <tr><td class="ds-mono"><strong>2025-05-03</strong></td><td>Tedeschi Trucks Band</td><td>DPAC, Durham NC</td><td><span class="ds-badge ds-badge-accent">Stub + Poster</span></td></tr>
-          <tr><td class="ds-mono"><strong>2024-10-14</strong></td><td>Gillian Welch &amp; David Rawlings</td><td>Knight Theater, Charlotte NC</td><td><span class="ds-badge ds-badge-accent">Acoustic</span></td></tr>
-        </tbody>
-      </table>
+    <div class="ds-card" style="padding:1.5rem;">
+      <div class="section-kicker" style="margin:0 0 0.25rem;">Festival Bills &amp; Multi-Band Lineups</div>
+      <h2 class="ds-display" style="font-size:1.35rem; margin:0 0 1rem;">Festivals &amp; Notable Lineups</h2>
+      <div class="ds-callout" style="margin-bottom:1rem;">
+        <strong>Browse by Dimension:</strong> Open <a href="/concerts/shows/">All Shows</a> for instant search, year/city filtering, and slide-over details; <a href="/concerts/venues/">Venues</a> for room rollups; or <a href="/concerts/artists/">Artists</a> for headliner histories.
+      </div>
+      <div class="table-wrap">
+        <table class="ds-table">
+          <thead>
+            <tr><th>Date</th><th>Festival / Event</th><th>Headliner</th><th>Openers</th><th>Venue &amp; City</th></tr>
+          </thead>
+          <tbody>
+            {% for show in concerts.shows %}
+              {% if show.festival or show.openers.length > 0 %}
+                <tr>
+                  <td class="ds-mono"><strong>{{ show.date }}</strong></td>
+                  <td>{% if show.festival %}<span class="ds-badge ds-badge-accent">{{ show.festival }}</span>{% else %}<span class="ds-muted">—</span>{% endif %}</td>
+                  <td><strong>{{ show.headliner }}</strong></td>
+                  <td class="ds-muted">{% if show.openers.length > 0 %}{{ show.openers | join(", ") }}{% else %}—{% endif %}</td>
+                  <td>{{ show.venue }}{% if show.cityState %} · {{ show.cityState }}{% endif %}</td>
+                </tr>
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
-
-<script>
-  document.getElementById('concerts-search')?.addEventListener('input', function (e) {
-    const q = e.target.value.toLowerCase();
-    document.querySelectorAll('#concerts-table tbody tr').forEach(tr => {
-      tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
-    });
-  });
-</script>

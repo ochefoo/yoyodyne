@@ -1,0 +1,49 @@
+---
+permalink: /concerts/artists/index.html
+title: Artists & Headliners — Ochenas Concert Archive
+description: Headliners and supporting bills logged in the Ochenas Concert Archive.
+---
+<section class="page-section" style="padding-top:2rem; border-bottom:none;">
+  <div class="container">
+    <div class="ds-card" style="padding:1.5rem; margin-bottom:1.25rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.75rem;">
+        <span class="ds-badge ds-badge-accent">ARTIST &amp; HEADLINER INDEX</span>
+        <span class="ds-badge">{{ concerts.counts.uniqueHeadliners }} Unique Headliners</span>
+      </div>
+      <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0 0 0.5rem;">Artists &amp; Headliners</h1>
+      <p class="ds-muted" style="margin:0 0 1rem;">Search headliners across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
+      <nav aria-label="Archive navigation" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <a href="/concerts/" class="ds-btn-secondary">Overview</a>
+        <a href="/concerts/shows/" class="ds-btn-secondary">All Shows</a>
+        <a href="/concerts/venues/" class="ds-btn-secondary">Venues</a>
+        <a href="/concerts/artists/" class="ds-btn-secondary">Artists</a>
+      </nav>
+      <input id="artist-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter artist or venue..." />
+    </div>
+    <div id="artist-list" class="grid-3">
+      {% for a in concerts.facets.headliners %}
+        {% set aShows = [] %}
+        {% for s in concerts.shows %}{% if s.headliner == a %}{% set _ = aShows.push(s) %}{% endif %}{% endfor %}
+        <article class="ds-card artist-card" data-search="{{ a | lower }}" style="padding:1.15rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+            <span class="ds-badge ds-badge-accent">{{ aShows.length }} {% if aShows.length == 1 %}show{% else %}shows{% endif %}</span>
+          </div>
+          <h2 class="ds-display" style="font-size:1.05rem; margin:0 0 0.5rem;">{{ a }}</h2>
+          <ul class="ds-muted" style="margin:0; padding-left:1.1rem; font-size:0.84rem;">
+            {% for s in aShows %}
+              <li><span class="ds-mono">{{ s.date }}</span> — {{ s.venue }}{% if s.cityState %} ({{ s.cityState }}){% endif %}</li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<script>
+  document.getElementById("artist-filter")?.addEventListener("input", function (e) {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll("#artist-list .artist-card").forEach(el => {
+      el.style.display = (!q || (el.dataset.search || "").includes(q)) ? "" : "none";
+    });
+  });
+</script>
