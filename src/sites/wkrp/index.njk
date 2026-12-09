@@ -13,11 +13,11 @@ permalink: /wkrp/index.html
       {% endfor %}
     </nav>
     <div class="ds-callout">
-      <strong>Playlist Sync:</strong> {{ wkrp.stats.matchedTracks }} of {{ wkrp.stats.totalCatalogTracks }} tracks matched in playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.stats.remainingManualSwaps }} remaining manual swaps).
+      <strong>Archive Summary:</strong> {{ wkrp.counts.originalEpisodes }} original episodes (+ {{ wkrp.counts.rerunEntries }} rerun blocks) and {{ wkrp.counts.totalSongRecords }} catalog tracks ({{ wkrp.counts.playlistReadySongs }} playlist-ready, {{ wkrp.counts.reviewSongs }} in review, {{ wkrp.counts.dvdNoteSongs }} with DVD/syndication flags).
     </div>
     <p>
-      <a class="ds-btn-primary" href="/music/">Browse Music</a>
-      <a class="ds-btn-secondary" href="/episodes/">Explore Episodes</a>
+      <a class="ds-btn-primary" href="/music/">Browse Music ({{ wkrp.counts.totalSongRecords }})</a>
+      <a class="ds-btn-secondary" href="/episodes/">Browse Episodes ({{ wkrp.counts.originalEpisodes }} Originals)</a>
     </p>
   </div>
 </section>

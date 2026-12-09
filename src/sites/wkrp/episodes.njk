@@ -4,9 +4,9 @@ permalink: /wkrp/episodes/index.html
 ---
 <section class="ds-surface-alt">
   <div class="ds-card">
-    <span class="ds-badge">Episode Guide</span>
+    <span class="ds-badge">{{ wkrp.counts.originalEpisodes }} Originals / {{ wkrp.counts.totalEpisodeRecords }} Total</span>
     <h1>Episodes</h1>
-    <p>Episode notes, broadcast context, and original air-date cues.</p>
+    <p>Original broadcasts and rerun entries with air dates, Nielsen ratings, synopses, featured cast, and notes.</p>
     <nav aria-label="WKRP sections">
       {% for item in wkrp.routes %}
         <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
@@ -15,19 +15,26 @@ permalink: /wkrp/episodes/index.html
     <table class="ds-table">
       <thead>
         <tr>
-          <th>Episode</th>
-          <th>Title</th>
+          <th>Code</th>
+          <th>Episode Title</th>
+          <th>Original Air Date</th>
+          <th>Synopsis &amp; Cast</th>
           <th>Notes</th>
-          <th>88 Originals</th>
         </tr>
       </thead>
       <tbody>
-        {% for ep in wkrp.featuredEpisodes %}
+        {% for ep in wkrp.episodes %}
           <tr>
-            <td>{{ ep.code }}</td>
-            <td>{{ ep.title }}</td>
-            <td>{{ ep.summary }}</td>
-            <td>{% if ep.originalBroadcast %}Yes{% else %}No{% endif %}</td>
+            <td>{{ ep.season_episode }}</td>
+            <td>{{ ep.episode_title }}</td>
+            <td>{{ ep.original_air_date }}</td>
+            <td>
+              {% if ep.synopsis %}<p>{{ ep.synopsis }}</p>{% endif %}
+              {% if ep.featured_cast and ep.featured_cast.length %}
+                <p><strong>Cast:</strong> {{ ep.featured_cast | join(", ") }}</p>
+              {% endif %}
+            </td>
+            <td>{{ ep.notes }}</td>
           </tr>
         {% endfor %}
       </tbody>

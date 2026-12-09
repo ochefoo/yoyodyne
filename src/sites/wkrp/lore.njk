@@ -1,21 +1,45 @@
 ---
-title: "Broadcast & Pop-Culture Lore — WKRP in Cincinnati Archive"
+title: "Cast Bios, DVD Notes & Lore — WKRP in Cincinnati Archive"
 permalink: /wkrp/lore/index.html
 ---
 <section class="ds-surface-alt">
   <div class="ds-card">
-    <span class="ds-badge">Station Lore</span>
-    <h1>Broadcast &amp; Pop-Culture Lore</h1>
-    <p>Background notes on broadcast history, syndication rights, and archive curation.</p>
+    <span class="ds-badge">Syndication &amp; Lore</span>
+    <h1>Cast Bios, DVD/Syndication Notes &amp; Lore</h1>
+    <p>Episode notes, pop-culture lore, and tracks flagged with <code>dvd_note_flag</code>.</p>
     <nav aria-label="WKRP sections">
       {% for item in wkrp.routes %}
         <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
       {% endfor %}
     </nav>
-    {% for note in wkrp.loreNotes %}
-      <div class="ds-callout">
-        <strong>{{ note.topic }}:</strong> {{ note.detail }}
-      </div>
+    <h2>DVD &amp; Syndication Flagged Tracks ({{ wkrp.counts.dvdNoteSongs }})</h2>
+    <table class="ds-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Episode</th>
+          <th>Track &amp; Artist</th>
+          <th>Flag &amp; Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for song in wkrp.dvdNoteSongs %}
+          <tr>
+            <td>{{ song.song_id }}</td>
+            <td>{{ song.season_episode }} — {{ song.episode_title }}</td>
+            <td>{{ song.title }} — {{ song.artist }}</td>
+            <td>[{{ song.dvd_note_flag }}] {{ song.notes }} {{ song.scene_context }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <h2>Episode Notes &amp; Lore</h2>
+    {% for ep in wkrp.episodes %}
+      {% if ep.notes %}
+        <div class="ds-callout">
+          <strong>{{ ep.season_episode }} ({{ ep.episode_title }}):</strong> {{ ep.notes }}
+        </div>
+      {% endif %}
     {% endfor %}
   </div>
 </section>

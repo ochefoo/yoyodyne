@@ -1,13 +1,13 @@
 ---
-title: "Music & Playlist — WKRP in Cincinnati Archive"
+title: "Music & Chronological Log — WKRP in Cincinnati Archive"
 permalink: /wkrp/music/index.html
 ---
 <section class="ds-surface-alt">
   <div class="ds-card">
-    <span class="ds-badge">88 Originals Default</span>
-    <h1>Music &amp; Chronological Playlist</h1>
+    <span class="ds-badge">{{ wkrp.counts.totalSongRecords }} Tracks</span>
+    <h1>Music &amp; Chronological Song Log</h1>
     <p>
-      Connected to YouTube Music playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.stats.matchedTracks }}/{{ wkrp.stats.totalCatalogTracks }} matched).
+      Chronological song appearances across WKRP in Cincinnati. Playlist <code>{{ wkrp.playlistId }}</code> has {{ wkrp.counts.playlistReadySongs }} tracks marked <code>Yes</code> and {{ wkrp.counts.reviewSongs }} marked <code>Review</code>.
     </p>
     <nav aria-label="WKRP sections">
       {% for item in wkrp.routes %}
@@ -20,17 +20,38 @@ permalink: /wkrp/music/index.html
     <table class="ds-table">
       <thead>
         <tr>
-          <th>Track</th>
-          <th>Artist</th>
-          <th>Catalog Status</th>
+          <th>#</th>
+          <th>Track &amp; Artist</th>
+          <th>Episode</th>
+          <th>Scene Context &amp; Role</th>
+          <th>Playlist / DVD</th>
+          <th>Link</th>
         </tr>
       </thead>
       <tbody>
-        {% for track in wkrp.featuredTracks %}
+        {% for song in wkrp.songs %}
           <tr>
-            <td>{{ track.title }}</td>
-            <td>{{ track.artist }}</td>
-            <td>{{ track.status }}</td>
+            <td>{{ song.overall_track_number }}</td>
+            <td>
+              <strong>{{ song.title }}</strong>{% if song.artist %} — {{ song.artist }}{% endif %}
+              {% if song.album or song.record_label %}
+                <div><small>{{ song.album }}{% if song.album and song.record_label %} · {% endif %}{{ song.record_label }}</small></div>
+              {% endif %}
+            </td>
+            <td>{{ song.season_episode }} — {{ song.episode_title }}</td>
+            <td>
+              {{ song.scene_context }}
+              {% if song.scene_role %}<div><small>Role: {{ song.scene_role }}</small></div>{% endif %}
+            </td>
+            <td>
+              {{ song.playlist_import_ready }}
+              {% if song.dvd_note_flag %}<div><span class="ds-badge">DVD: {{ song.dvd_note_flag }}</span></div>{% endif %}
+            </td>
+            <td>
+              {% if song.yt_music_url %}
+                <a class="ds-btn-secondary" href="{{ song.yt_music_url }}" target="_blank" rel="noopener">Listen</a>
+              {% endif %}
+            </td>
           </tr>
         {% endfor %}
       </tbody>
