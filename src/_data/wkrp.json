@@ -22760,5 +22760,71 @@
         }
       ]
     }
+  ],
+  "castBios": [
+    {
+      "character": "Dr. Johnny Fever",
+      "actor": "Howard Hesseman",
+      "bio": "Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+      "episode_count": 65
+    },
+    {
+      "character": "Venus Flytrap",
+      "actor": "Tim Reid",
+      "bio": "Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+      "episode_count": 48
+    },
+    {
+      "character": "Jennifer Marlowe",
+      "actor": "Loni Anderson",
+      "bio": "Loni Anderson (Aug 5, 1945 – Aug 3, 2025, St. Paul, MN) earned Emmy and Golden Globe nominations playing receptionist Jennifer Marlowe on WKRP in Cincinnati (1978–1982) and went on to star in series such as Partners in Crime, Easy Street, and Nurses.",
+      "episode_count": 11
+    },
+    {
+      "character": "Andy Travis",
+      "actor": "Gary Sandy",
+      "bio": "Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982).",
+      "episode_count": 17
+    },
+    {
+      "character": "Bailey Quarters",
+      "actor": "Jan Smithers",
+      "bio": "Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote.",
+      "episode_count": 17
+    },
+    {
+      "character": "Arthur Carlson",
+      "actor": "Gordon Jump",
+      "bio": "Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials.",
+      "episode_count": 12
+    },
+    {
+      "character": "Les Nessman",
+      "actor": "Richard Sanders",
+      "bio": "Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+      "episode_count": 19
+    },
+    {
+      "character": "Herb Tarlek",
+      "actor": "Frank Bonner",
+      "bio": "Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms.",
+      "episode_count": 16
+    }
+  ],
+  "loreEntries": [
+    {
+      "season_episode": "S01E07",
+      "episode_title": "TURKEY'S AWAY",
+      "original_air_date": "30 Oct 1978 9:30 PM Mon",
+      "synopsis": "Mr. Carlson stages a Thanksgiving promotion dropping live turkeys from a helicopter over a shopping center parking lot—with disastrously memorable results.",
+      "text": "Pop culture & meme lore: Home to 'As God is my witness, I thought turkeys could fly' and Les Nessman's 'Hindenburg' turkey-drop broadcast."
+    },
+    {
+      "season_episode": "S01E13",
+      "episode_title": "GOODBYE JOHNNY",
+      "original_air_date": "19 Feb 1979 9:30 PM Mon",
+      "synopsis": "A blizzard traps the staff at WKRP while Johnny Fever's future at the station hangs in the balance.",
+      "text": "Pop culture & licensing lore: Features the 'phone cops' bit and notable music/replacement history around 'I'm Moving On'."
+    }
   ]
 }
