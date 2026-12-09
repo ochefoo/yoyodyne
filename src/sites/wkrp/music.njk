@@ -5,11 +5,18 @@ permalink: /wkrp/music/index.html
 <section class="ds-surface-alt" style="padding:2rem 0;">
   <div class="container">
     <div class="ds-card">
-      <span class="ds-badge">1490 / 550 AM · CHRONOLOGICAL SONG LOG</span>
-      <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Songs &amp; Broadcast Cues</h1>
-      <p class="ds-muted">
-        Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged cues · Playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.counts.playlistReadySongs }} ready, {{ wkrp.counts.reviewSongs }} review, {{ wkrp.counts.dvdNoteSongs }} DVD/syndication flags).
-      </p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
+        <div>
+          <span class="ds-badge">1490 / 550 AM · CHRONOLOGICAL SONG LOG</span>
+          <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Songs &amp; Broadcast Cues</h1>
+          <p class="ds-muted" style="margin:0;">
+            Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged cues · Playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.counts.playlistReadySongs }} ready, {{ wkrp.counts.reviewSongs }} review, {{ wkrp.counts.dvdNoteSongs }} DVD/syndication flags).
+          </p>
+        </div>
+        <div>
+          <a class="ds-btn-primary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener">Open Full WKRP Playlist</a>
+        </div>
+      </div>
 
       <div class="ds-callout" style="margin-top:1rem;">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;">
@@ -71,21 +78,6 @@ permalink: /wkrp/music/index.html
         </div>
       </div>
     </div>
-
-    <details class="ds-callout" style="margin-top:1rem;">
-      <summary><strong>Embedded Chronological Playlist Player (<code>{{ wkrp.playlistId }}</code>)</strong></summary>
-      <p class="ds-muted" style="margin:0.5rem 0 0.75rem;font-size:0.85rem;">Listen directly or open in YouTube Music ({{ wkrp.counts.playlistReadySongs }} playlist-ready cues).</p>
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:0.5rem;">
-        <iframe
-          src="https://www.youtube.com/embed/videoseries?list={{ wkrp.playlistId }}"
-          title="WKRP in Cincinnati Chronological Playlist"
-          style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
-      </div>
-    </details>
 
     <div class="ds-card" style="margin-top:1rem;overflow-x:auto;">
       <table class="ds-table">
@@ -152,6 +144,7 @@ permalink: /wkrp/music/index.html
                     data-scene="{{ song.scene_context | escape }}{% if song.notes %} | {{ song.notes | escape }}{% endif %}"
                     data-meta="Track #{{ song.overall_track_number }} · Type: {{ song.entry_type | escape }} · Role: {{ song.scene_role | escape }} · Playlist: {{ song.playlist_import_ready }}{% if song.dvd_note_flag %} · DVD Flag: {{ song.dvd_note_flag | escape }}{% endif %}"
                     data-url="{{ song.yt_music_url | escape }}"
+                    data-vid="{{ song.yt_video_id | escape }}"
                   >Details</button>
                 </div>
               </td>
@@ -182,8 +175,26 @@ permalink: /wkrp/music/index.html
   <p id="song-insp-episode" class="ds-muted" style="margin:0.75rem 0 0.25rem;font-size:0.85rem;"></p>
   <div id="song-insp-scene" class="ds-callout" style="margin:0.75rem 0;"></div>
   <p id="song-insp-meta" class="ds-muted" style="margin:0.5rem 0;font-size:0.85rem;"></p>
-  <div style="margin-top:1rem;">
-    <a id="song-insp-link" class="ds-btn-primary" href="#" target="_blank" rel="noopener">Open on YouTube Music</a>
+
+  <div id="song-insp-embed-wrap" style="display:none;margin:0.75rem 0;">
+    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:0.5rem;">
+      <iframe
+        id="song-insp-iframe"
+        title="YouTube Song Player"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <p id="song-insp-no-embed" class="ds-muted" style="display:none;margin:0.75rem 0;font-size:0.82rem;">
+    No direct YouTube video ID linked for this cue yet—use the links below to search on YouTube Music or open the full chronological playlist.
+  </p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;">
+    <a id="song-insp-link" class="ds-btn-primary" href="#" target="_blank" rel="noopener">Open Song on YouTube Music</a>
+    <a class="ds-btn-secondary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener">Full WKRP Playlist</a>
   </div>
 </aside>
 
@@ -209,8 +220,20 @@ permalink: /wkrp/music/index.html
   var inspEpisode = document.getElementById('song-insp-episode');
   var inspScene = document.getElementById('song-insp-scene');
   var inspMeta = document.getElementById('song-insp-meta');
+  var inspEmbedWrap = document.getElementById('song-insp-embed-wrap');
+  var inspIframe = document.getElementById('song-insp-iframe');
+  var inspNoEmbed = document.getElementById('song-insp-no-embed');
   var inspLink = document.getElementById('song-insp-link');
   var inspClose = document.getElementById('song-insp-close');
+
+  function extractVideoId(vid, url) {
+    if (vid && /^[a-zA-Z0-9_-]{6,20}$/.test(vid.trim())) {
+      return vid.trim();
+    }
+    if (!url) return '';
+    var m = url.match(/[?&]v=([a-zA-Z0-9_-]{6,20})/) || url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,20})/);
+    return m ? m[1] : '';
+  }
 
   function openDrawer() {
     backdropEl.style.display = 'block';
@@ -220,6 +243,7 @@ permalink: /wkrp/music/index.html
   function closeDrawer() {
     inspEl.style.display = 'none';
     backdropEl.style.display = 'none';
+    inspIframe.src = 'about:blank';
   }
 
   function applySongFilter() {
@@ -262,7 +286,20 @@ permalink: /wkrp/music/index.html
       inspEpisode.textContent = btn.getAttribute('data-episode') || '';
       inspScene.textContent = btn.getAttribute('data-scene') || '';
       inspMeta.textContent = btn.getAttribute('data-meta') || '';
+
       var url = btn.getAttribute('data-url') || '';
+      var vid = extractVideoId(btn.getAttribute('data-vid') || '', url);
+
+      if (vid) {
+        inspIframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?rel=0';
+        inspEmbedWrap.style.display = 'block';
+        inspNoEmbed.style.display = 'none';
+      } else {
+        inspIframe.src = 'about:blank';
+        inspEmbedWrap.style.display = 'none';
+        inspNoEmbed.style.display = 'block';
+      }
+
       if (url) {
         inspLink.href = url;
         inspLink.style.display = '';
