@@ -1,145 +1,141 @@
 ---
-title: "Episodes — WKRP in Cincinnati Archive"
+title: "Episodes"
 permalink: /wkrp/episodes/index.html
 ---
-<section class="ds-surface-alt wkrp-archive">
-  <div class="ds-card">
-    <span class="ds-badge">1490 / 550 AM · EPISODE GUIDE</span>
-    <h1 style="margin:0.5rem 0 0.25rem;">Episodes</h1>
-    <p>Seasons 1–4 broadcast guide. Defaults to 88 original broadcasts; toggle all showings to include rerun blocks.</p>
-    <nav aria-label="WKRP Archive Sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
-      {% for item in wkrp.routes %}
-        <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
-      {% endfor %}
-      <a class="ds-btn-secondary" href="/artists/">Artists</a>
-    </nav>
+<section class="ds-surface-alt" style="padding:2rem 0;">
+  <div class="container">
+    <div class="ds-card">
+      <span class="ds-badge">1490 / 550 AM · EPISODE GUIDE</span>
+      <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Broadcast Episode Guide</h1>
+      <p class="ds-muted">Seasons 1–4 · Defaults to {{ wkrp.counts.originalEpisodes }} original broadcasts; toggle all showings to include rerun blocks.</p>
 
-    <div class="ds-callout" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
-      <button type="button" class="ds-btn-primary" id="ep-mode-originals">Showing: 88 Original Broadcasts</button>
-      <button type="button" class="ds-btn-secondary" id="ep-mode-all">All Showings ({{ wkrp.counts.totalEpisodeRecords }})</button>
-      <select class="ds-input" id="ep-season-filter" aria-label="Filter by season" style="max-width:160px;">
-        <option value="all">All Seasons</option>
-        <option value="1">Season 1</option>
-        <option value="2">Season 2</option>
-        <option value="3">Season 3</option>
-        <option value="4">Season 4</option>
-      </select>
-      <select class="ds-input" id="ep-cast-filter" aria-label="Filter by featured cast" style="max-width:210px;">
-        <option value="">All Featured Cast</option>
-        <option value="Dr. Johnny Fever">Dr. Johnny Fever</option>
-        <option value="Venus Flytrap">Venus Flytrap</option>
-        <option value="Andy Travis">Andy Travis</option>
-        <option value="Arthur Carlson">Arthur Carlson</option>
-        <option value="Jennifer Marlowe">Jennifer Marlowe</option>
-        <option value="Bailey Quarters">Bailey Quarters</option>
-        <option value="Les Nessman">Les Nessman</option>
-        <option value="Herb Tarlek">Herb Tarlek</option>
-        <option value="Mama Carlson">Mama Carlson</option>
-      </select>
-      <input type="search" class="ds-input" id="ep-search" placeholder="Search title, cast, synopsis, notes..." aria-label="Search episodes" style="flex:1;min-width:220px;">
-      <select class="ds-input" id="ep-sort-order" aria-label="Sort episodes" style="max-width:190px;">
-        <option value="asc">Chronological Order</option>
-        <option value="desc">Reverse Order</option>
-      </select>
-      <button type="button" class="ds-btn-secondary" id="ep-clear-filters">Clear Filters</button>
-      <span class="ds-badge" id="ep-visible-count">{{ wkrp.counts.originalEpisodes }} shown</span>
-    </div>
-  </div>
-
-  <div id="ep-detail-inspector" class="ds-card" style="margin-top:1rem;" hidden>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-      <div>
-        <span class="ds-badge" id="ep-insp-code"></span>
-        <strong id="ep-insp-title" style="margin-left:0.35rem;"></strong>
+      <div class="ds-callout" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:1rem;">
+        <button type="button" class="ds-btn-primary" id="ep-mode-originals">Showing: 88 Original Broadcasts</button>
+        <button type="button" class="ds-btn-secondary" id="ep-mode-all">All Showings ({{ wkrp.counts.totalEpisodeRecords }})</button>
+        <select class="ds-input" id="ep-season-filter" aria-label="Filter by season" style="max-width:160px;">
+          <option value="all">All Seasons</option>
+          <option value="1">Season 1</option>
+          <option value="2">Season 2</option>
+          <option value="3">Season 3</option>
+          <option value="4">Season 4</option>
+        </select>
+        <select class="ds-input" id="ep-cast-filter" aria-label="Filter by featured cast" style="max-width:210px;">
+          <option value="">All Featured Cast</option>
+          <option value="Dr. Johnny Fever">Dr. Johnny Fever</option>
+          <option value="Venus Flytrap">Venus Flytrap</option>
+          <option value="Andy Travis">Andy Travis</option>
+          <option value="Arthur Carlson">Arthur Carlson</option>
+          <option value="Jennifer Marlowe">Jennifer Marlowe</option>
+          <option value="Bailey Quarters">Bailey Quarters</option>
+          <option value="Les Nessman">Les Nessman</option>
+          <option value="Herb Tarlek">Herb Tarlek</option>
+          <option value="Mama Carlson">Mama Carlson</option>
+        </select>
+        <input type="search" class="ds-input" id="ep-search" placeholder="Search title, cast, synopsis, notes..." aria-label="Search episodes" style="flex:1;min-width:220px;">
+        <select class="ds-input" id="ep-sort-order" aria-label="Sort episodes" style="max-width:190px;">
+          <option value="asc">Chronological Order</option>
+          <option value="desc">Reverse Order</option>
+        </select>
+        <button type="button" class="ds-btn-secondary" id="ep-clear-filters">Clear Filters</button>
+        <span class="ds-badge" id="ep-visible-count">{{ wkrp.counts.originalEpisodes }} shown</span>
       </div>
-      <button type="button" class="ds-btn-secondary" id="ep-insp-close">Close Inspector</button>
     </div>
-    <p id="ep-insp-meta" style="margin:0.5rem 0 0.25rem;"><small></small></p>
-    <p id="ep-insp-synopsis" style="margin:0.5rem 0;"></p>
-    <div id="ep-insp-notes" class="ds-callout" style="margin-top:0.5rem;" hidden></div>
-  </div>
 
-  <div id="episode-list" style="display:grid;gap:1rem;margin-top:1rem;">
-    {% for ep in wkrp.episodes %}
-      {% set isOriginal = (ep.episode_number > 0) %}
-      <article
-        class="ds-card episode-card"
-        data-index="{{ loop.index0 }}"
-        data-original="{{ 'true' if isOriginal else 'false' }}"
-        data-season="{{ ep.season }}"
-        data-cast="{{ (ep.featured_cast | join('|')) | lower | escape }}"
-        data-search="{{ (ep.season_episode + ' ' + ep.episode_title + ' ' + ep.synopsis + ' ' + (ep.featured_cast | join(' ')) + ' ' + ep.notes) | lower | escape }}"
-        {% if not isOriginal %}hidden{% endif %}
-      >
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <div>
-            <span class="ds-badge">{{ ep.season_episode }}</span>
-            {% if not isOriginal %}<span class="ds-badge">Rerun Block</span>{% endif %}
-            {% if ep.production_code %}<span class="ds-badge">Prod #{{ ep.production_code }}</span>{% endif %}
-          </div>
-          <small>{{ ep.original_air_date }}{% if ep.nielsen_rank %} · {{ ep.nielsen_rank }}{% endif %}{% if ep.rating_share %} ({{ ep.rating_share }}){% endif %}</small>
+    <div id="ep-detail-inspector" class="ds-card" style="margin-top:1rem;" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <div>
+          <span class="ds-badge" id="ep-insp-code"></span>
+          <strong id="ep-insp-title" style="margin-left:0.35rem;"></strong>
         </div>
+        <button type="button" class="ds-btn-secondary" id="ep-insp-close">Close</button>
+      </div>
+      <p id="ep-insp-meta" class="ds-muted" style="margin:0.5rem 0 0.25rem;font-size:0.85rem;"></p>
+      <p id="ep-insp-synopsis" style="margin:0.5rem 0;"></p>
+      <div id="ep-insp-notes" class="ds-callout" style="margin-top:0.5rem;" hidden></div>
+    </div>
 
-        <h2 style="margin:0.5rem 0;">{{ ep.episode_title }}</h2>
-
-        {% if ep.synopsis %}
-          <p>{{ ep.synopsis }}</p>
-        {% endif %}
-
-        {% if ep.featured_cast and ep.featured_cast.length %}
-          <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.5rem 0;">
-            {% for castMember in ep.featured_cast %}
-              <span class="ds-badge">{{ castMember }}</span>
-            {% endfor %}
+    <div id="episode-list" style="display:grid;gap:1rem;margin-top:1rem;">
+      {% for ep in wkrp.episodes %}
+        {% set isOriginal = (ep.episode_number > 0) %}
+        <article
+          class="ds-card episode-card"
+          data-index="{{ loop.index0 }}"
+          data-original="{{ 'true' if isOriginal else 'false' }}"
+          data-season="{{ ep.season }}"
+          data-cast="{{ (ep.featured_cast | join('|')) | lower | escape }}"
+          data-search="{{ (ep.season_episode + ' ' + ep.episode_title + ' ' + ep.synopsis + ' ' + (ep.featured_cast | join(' ')) + ' ' + ep.notes) | lower | escape }}"
+          {% if not isOriginal %}hidden{% endif %}
+        >
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <div>
+              <span class="ds-badge">{{ ep.season_episode }}</span>
+              {% if not isOriginal %}<span class="ds-badge">Rerun Block</span>{% endif %}
+              {% if ep.production_code %}<span class="ds-badge">Prod #{{ ep.production_code }}</span>{% endif %}
+            </div>
+            <small class="ds-mono ds-muted">{{ ep.original_air_date }}{% if ep.nielsen_rank %} · {{ ep.nielsen_rank }}{% endif %}{% if ep.rating_share %} ({{ ep.rating_share }}){% endif %}</small>
           </div>
-        {% endif %}
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
-          <button
-            type="button"
-            class="ds-btn-secondary ep-inspect-btn"
-            data-code="{{ ep.season_episode }}"
-            data-title="{{ ep.episode_title | escape }}"
-            data-meta="{{ ep.original_air_date | escape }}{% if ep.nielsen_rank %} · {{ ep.nielsen_rank | escape }}{% endif %}{% if ep.rating_share %} ({{ ep.rating_share | escape }}){% endif %}"
-            data-synopsis="{{ ep.synopsis | escape }}"
-            data-notes="{{ ep.notes | escape }}"
-          >Inspect Details</button>
-        </div>
+          <h2 class="ds-display" style="margin:0.5rem 0;">{{ ep.episode_title }}</h2>
 
-        {% if ep.airings and ep.airings.length > 1 %}
-          <details style="margin-top:0.5rem;">
-            <summary><strong>Broadcast Airings ({{ ep.airings.length }})</strong></summary>
-            <table class="ds-table" style="margin-top:0.5rem;">
-              <thead>
-                <tr>
-                  <th>Air Date</th>
-                  <th>Type</th>
-                  <th>Nielsen Rank</th>
-                  <th>Rating / Share</th>
-                </tr>
-              </thead>
-              <tbody>
-                {% for a in ep.airings %}
+          {% if ep.synopsis %}
+            <p>{{ ep.synopsis }}</p>
+          {% endif %}
+
+          {% if ep.featured_cast and ep.featured_cast.length %}
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.5rem 0;">
+              {% for castMember in ep.featured_cast %}
+                <span class="ds-badge">{{ castMember }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
+            <button
+              type="button"
+              class="ds-btn-secondary ep-inspect-btn"
+              data-code="{{ ep.season_episode }}"
+              data-title="{{ ep.episode_title | escape }}"
+              data-meta="{{ ep.original_air_date | escape }}{% if ep.nielsen_rank %} · {{ ep.nielsen_rank | escape }}{% endif %}{% if ep.rating_share %} ({{ ep.rating_share | escape }}){% endif %}"
+              data-synopsis="{{ ep.synopsis | escape }}"
+              data-notes="{{ ep.notes | escape }}"
+            >Inspect Episode</button>
+          </div>
+
+          {% if ep.airings and ep.airings.length > 1 %}
+            <details style="margin-top:0.75rem;">
+              <summary><strong>Broadcast Airings ({{ ep.airings.length }})</strong></summary>
+              <table class="ds-table" style="margin-top:0.5rem;">
+                <thead>
                   <tr>
-                    <td>{{ a.air_date }}</td>
-                    <td>{{ a.air_type }}</td>
-                    <td>{{ a.nielsen_rank }}</td>
-                    <td>{{ a.rating_share }}</td>
+                    <th>Air Date</th>
+                    <th>Type</th>
+                    <th>Nielsen Rank</th>
+                    <th>Rating / Share</th>
                   </tr>
-                {% endfor %}
-              </tbody>
-            </table>
-          </details>
-        {% endif %}
+                </thead>
+                <tbody>
+                  {% for a in ep.airings %}
+                    <tr>
+                      <td>{{ a.air_date }}</td>
+                      <td>{{ a.air_type }}</td>
+                      <td>{{ a.nielsen_rank }}</td>
+                      <td>{{ a.rating_share }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </details>
+          {% endif %}
 
-        {% if ep.notes %}
-          <details style="margin-top:0.5rem;">
-            <summary><strong>Cast Bios &amp; Broadcast Notes</strong></summary>
-            <div class="ds-callout" style="margin-top:0.5rem;">{{ ep.notes }}</div>
-          </details>
-        {% endif %}
-      </article>
-    {% endfor %}
+          {% if ep.notes %}
+            <details style="margin-top:0.5rem;">
+              <summary><strong>Cast Bios &amp; Broadcast Notes</strong></summary>
+              <div class="ds-callout" style="margin-top:0.5rem;">{{ ep.notes }}</div>
+            </details>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
@@ -198,7 +194,7 @@ permalink: /wkrp/episodes/index.html
     btn.addEventListener('click', function () {
       inspCode.textContent = btn.getAttribute('data-code') || '';
       inspTitle.textContent = btn.getAttribute('data-title') || '';
-      inspMeta.innerHTML = '<small>' + (btn.getAttribute('data-meta') || '') + '</small>';
+      inspMeta.textContent = btn.getAttribute('data-meta') || '';
       inspSynopsis.textContent = btn.getAttribute('data-synopsis') || 'No synopsis recorded for this entry.';
       var notesVal = btn.getAttribute('data-notes') || '';
       if (notesVal) {

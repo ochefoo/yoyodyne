@@ -1,65 +1,61 @@
 ---
-title: "Cast Bios, DVD Notes & Lore — WKRP in Cincinnati Archive"
+title: "Cast & Lore"
 permalink: /wkrp/lore/index.html
 ---
-<section class="ds-surface-alt wkrp-archive">
-  <div class="ds-card">
-    <span class="ds-badge">1490 / 550 AM · SYNDICATION &amp; LORE</span>
-    <h1 style="margin:0.5rem 0 0.25rem;">Cast Bios, DVD/Syndication Notes &amp; Lore</h1>
-    <p>Music-licensing replacements, episode broadcast notes, and character/actor profiles.</p>
-    <nav aria-label="WKRP Archive Sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
-      {% for item in wkrp.routes %}
-        <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
-      {% endfor %}
-      <a class="ds-btn-secondary" href="/artists/">Artists</a>
-    </nav>
-  </div>
+<section class="ds-surface-alt" style="padding:2rem 0;">
+  <div class="container">
+    <div class="ds-card">
+      <span class="ds-badge">1490 / 550 AM · SYNDICATION &amp; LORE</span>
+      <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Cast Bios, DVD/Syndication Notes &amp; Lore</h1>
+      <p class="ds-muted">Music-licensing replacements, episode broadcast notes, and character/actor profiles.</p>
+    </div>
 
-  <div class="ds-card" style="margin-top:1rem;">
-    <span class="ds-badge">{{ wkrp.counts.dvdNoteSongs }} Flagged Cues</span>
-    <h2>DVD &amp; Syndication Music Replacements</h2>
-    <table class="ds-table">
-      <thead>
-        <tr>
-          <th>Track ID</th>
-          <th>Episode</th>
-          <th>Track &amp; Artist</th>
-          <th>Flag</th>
-          <th>Licensing / Scene Note</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for song in wkrp.dvdNoteSongs %}
+    <div class="ds-card" style="margin-top:1rem;overflow-x:auto;">
+      <span class="ds-badge">{{ wkrp.counts.dvdNoteSongs }} Flagged Cues</span>
+      <h2 class="ds-display" style="margin:0.5rem 0;">DVD &amp; Syndication Music Replacements</h2>
+      <table class="ds-table">
+        <thead>
           <tr>
-            <td>{{ song.song_id }}</td>
-            <td>{{ song.season_episode }} — {{ song.episode_title }}</td>
-            <td><strong>{{ song.title }}</strong> — {{ song.artist }}</td>
-            <td><span class="ds-badge">{{ song.dvd_note_flag }}</span></td>
-            <td>{{ song.notes }} <small>({{ song.scene_context }})</small></td>
+            <th>Track ID</th>
+            <th>Episode</th>
+            <th>Track &amp; Artist</th>
+            <th>Flag</th>
+            <th>Licensing / Scene Note</th>
           </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+        </thead>
+        <tbody>
+          {% for song in wkrp.dvdNoteSongs %}
+            <tr>
+              <td class="ds-mono">{{ song.song_id }}</td>
+              <td>{{ song.season_episode }} — {{ song.episode_title }}</td>
+              <td><strong>{{ song.title }}</strong> — {{ song.artist }}</td>
+              <td><span class="ds-badge">{{ song.dvd_note_flag }}</span></td>
+              <td>{{ song.notes }} <small class="ds-muted">({{ song.scene_context }})</small></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
 
-  <div class="ds-card" style="margin-top:1rem;">
-    <h2>Episode Notes, Cast Bios &amp; Pop-Culture Lore</h2>
-    <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
-      {% for ep in wkrp.episodes %}
-        {% if ep.notes %}
-          {% set sections = ep.notes.split(" || ") %}
-          <article class="ds-callout">
-            <div style="margin-bottom:0.35rem;">
-              <span class="ds-badge">{{ ep.season_episode }}</span>
-              <strong>{{ ep.episode_title }}</strong>
-              <small>({{ ep.original_air_date }})</small>
-            </div>
-            {% for part in sections %}
-              <p style="margin:0.35rem 0;">{{ part }}</p>
-            {% endfor %}
-          </article>
-        {% endif %}
-      {% endfor %}
+    <div class="ds-card" style="margin-top:1rem;">
+      <h2 class="ds-display" style="margin-bottom:0.75rem;">Episode Notes, Cast Bios &amp; Pop-Culture Lore</h2>
+      <div style="display:grid;gap:0.75rem;">
+        {% for ep in wkrp.episodes %}
+          {% if ep.notes %}
+            {% set sections = ep.notes.split(" || ") %}
+            <article class="ds-callout" style="margin:0;">
+              <div style="margin-bottom:0.35rem;">
+                <span class="ds-badge">{{ ep.season_episode }}</span>
+                <strong>{{ ep.episode_title }}</strong>
+                <small class="ds-muted">({{ ep.original_air_date }})</small>
+              </div>
+              {% for part in sections %}
+                <p style="margin:0.35rem 0;">{{ part }}</p>
+              {% endfor %}
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>

@@ -1,171 +1,166 @@
 ---
-title: "Music & Chronological Log — WKRP in Cincinnati Archive"
+title: "Songs"
 permalink: /wkrp/music/index.html
 ---
-<section class="ds-surface-alt wkrp-archive">
-  <div class="ds-card">
-    <span class="ds-badge">1490 / 550 AM · CHRONOLOGICAL SONG LOG</span>
-    <h1 style="margin:0.5rem 0 0.25rem;">Music &amp; Song Cues</h1>
-    <p>
-      Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged cues · Playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.counts.playlistReadySongs }} ready, {{ wkrp.counts.reviewSongs }} review, {{ wkrp.counts.dvdNoteSongs }} DVD/syndication flags).
-    </p>
-    <nav aria-label="WKRP Archive Sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
-      {% for item in wkrp.routes %}
-        <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
-      {% endfor %}
-      <a class="ds-btn-secondary" href="/artists/">Artists</a>
-      <a class="ds-btn-primary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener">YT Music Playlist</a>
-    </nav>
+<section class="ds-surface-alt" style="padding:2rem 0;">
+  <div class="container">
+    <div class="ds-card">
+      <span class="ds-badge">1490 / 550 AM · CHRONOLOGICAL SONG LOG</span>
+      <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Songs &amp; Broadcast Cues</h1>
+      <p class="ds-muted">
+        Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged cues · Playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.counts.playlistReadySongs }} ready, {{ wkrp.counts.reviewSongs }} review, {{ wkrp.counts.dvdNoteSongs }} DVD/syndication flags).
+      </p>
 
-    <div class="ds-callout">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;">
-        <div class="ds-field">
-          <label for="song-search">Search</label>
-          <input type="search" class="ds-input" id="song-search" placeholder="Song title, artist, episode, cast, label, scene..." autocomplete="off">
+      <div class="ds-callout" style="margin-top:1rem;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;">
+          <div>
+            <label for="song-search" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">Search</label>
+            <input type="search" class="ds-input" id="song-search" placeholder="Song title, artist, episode, cast, label, scene..." autocomplete="off">
+          </div>
+
+          <div>
+            <label for="song-season-filter" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">Season</label>
+            <select class="ds-input" id="song-season-filter">
+              <option value="all">All Seasons</option>
+              <option value="1">Season 1</option>
+              <option value="2">Season 2</option>
+              <option value="3">Season 3</option>
+              <option value="4">Season 4</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="song-entry-type" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">Entry Type</label>
+            <select class="ds-input" id="song-entry-type">
+              <option value="">All Entry Types</option>
+              <option value="Commercial Recording">Commercial Recording</option>
+              <option value="Cast Performance / Spoken">Cast Performance / Spoken</option>
+              <option value="Unidentified Track">Unidentified Track</option>
+              <option value="Unidentified Background Music">Unidentified Background Music</option>
+              <option value="Commercial Recording (Uncredited Artist)">Commercial Recording (Uncredited Artist)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="song-scene-role" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">Scene / Role</label>
+            <select class="ds-input" id="song-scene-role">
+              <option value="">All Scene Roles</option>
+              <option value="On-Air / Station">On-Air / Station</option>
+              <option value="Cast Performance">Cast Performance</option>
+              <option value="Jukebox / Bar">Jukebox / Bar</option>
+              <option value="Live / Broadcast Event">Live / Broadcast Event</option>
+              <option value="DVD / Syndication Note">DVD / Syndication Note</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="song-sort-order" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">Order</label>
+            <select class="ds-input" id="song-sort-order">
+              <option value="asc">Chronological (Track #1–300)</option>
+              <option value="desc">Reverse Order</option>
+            </select>
+          </div>
         </div>
 
-        <div class="ds-field">
-          <label for="song-season-filter">Season</label>
-          <select class="ds-input" id="song-season-filter">
-            <option value="all">All Seasons</option>
-            <option value="1">Season 1</option>
-            <option value="2">Season 2</option>
-            <option value="3">Season 3</option>
-            <option value="4">Season 4</option>
-          </select>
-        </div>
-
-        <div class="ds-field">
-          <label for="song-entry-type">Entry Type</label>
-          <select class="ds-input" id="song-entry-type">
-            <option value="">All Entry Types</option>
-            <option value="Commercial Recording">Commercial Recording</option>
-            <option value="Cast Performance / Spoken">Cast Performance / Spoken</option>
-            <option value="Unidentified Track">Unidentified Track</option>
-            <option value="Unidentified Background Music">Unidentified Background Music</option>
-            <option value="Commercial Recording (Uncredited Artist)">Commercial Recording (Uncredited Artist)</option>
-          </select>
-        </div>
-
-        <div class="ds-field">
-          <label for="song-scene-role">Scene / Role</label>
-          <select class="ds-input" id="song-scene-role">
-            <option value="">All Scene Roles</option>
-            <option value="On-Air / Station">On-Air / Station</option>
-            <option value="Cast Performance">Cast Performance</option>
-            <option value="Jukebox / Bar">Jukebox / Bar</option>
-            <option value="Live / Broadcast Event">Live / Broadcast Event</option>
-            <option value="DVD / Syndication Note">DVD / Syndication Note</option>
-          </select>
-        </div>
-
-        <div class="ds-field">
-          <label for="song-sort-order">Order</label>
-          <select class="ds-input" id="song-sort-order">
-            <option value="asc">Chronological (Track #1–300)</option>
-            <option value="desc">Reverse Order</option>
-          </select>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:0.75rem;">
+          <label><input type="checkbox" id="song-only-dvd"> DVD / Syndication Notes ({{ wkrp.counts.dvdNoteSongs }})</label>
+          <label><input type="checkbox" id="song-only-ready"> Playlist Ready Only ({{ wkrp.counts.playlistReadySongs }})</label>
+          <label><input type="checkbox" id="song-only-non-ready"> Non-Ready / Review / Unidentified</label>
+          <button type="button" class="ds-btn-secondary" id="song-clear-filters">Clear Filters</button>
+          <span class="ds-badge" id="song-visible-count">{{ wkrp.counts.totalSongRecords }} shown</span>
         </div>
       </div>
+    </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:0.75rem;">
-        <label><input type="checkbox" id="song-only-dvd"> DVD / Syndication Notes ({{ wkrp.counts.dvdNoteSongs }})</label>
-        <label><input type="checkbox" id="song-only-ready"> Playlist Ready Only ({{ wkrp.counts.playlistReadySongs }})</label>
-        <label><input type="checkbox" id="song-only-non-ready"> Non-Ready / Review / Unidentified</label>
-        <button type="button" class="ds-btn-secondary" id="song-clear-filters">Clear Filters</button>
-        <span class="ds-badge" id="song-visible-count">{{ wkrp.counts.totalSongRecords }} shown</span>
+    <div id="song-detail-inspector" class="ds-card" style="margin-top:1rem;" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <div>
+          <span class="ds-badge" id="song-insp-id"></span>
+          <strong id="song-insp-title" style="margin-left:0.35rem;"></strong>
+        </div>
+        <button type="button" class="ds-btn-secondary" id="song-insp-close">Close</button>
+      </div>
+      <p id="song-insp-episode" class="ds-muted" style="margin:0.5rem 0 0.25rem;font-size:0.85rem;"></p>
+      <p id="song-insp-scene" style="margin:0.5rem 0;"></p>
+      <p id="song-insp-meta" class="ds-muted" style="margin:0.25rem 0;font-size:0.85rem;"></p>
+      <div style="margin-top:0.5rem;">
+        <a id="song-insp-link" class="ds-btn-primary" href="#" target="_blank" rel="noopener">Open on YouTube Music</a>
       </div>
     </div>
-  </div>
 
-  <div id="song-detail-inspector" class="ds-card" style="margin-top:1rem;" hidden>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-      <div>
-        <span class="ds-badge" id="song-insp-id"></span>
-        <strong id="song-insp-title" style="margin-left:0.35rem;"></strong>
-      </div>
-      <button type="button" class="ds-btn-secondary" id="song-insp-close">Close Inspector</button>
-    </div>
-    <p id="song-insp-episode" style="margin:0.5rem 0 0.25rem;"><small></small></p>
-    <p id="song-insp-scene" style="margin:0.5rem 0;"></p>
-    <p id="song-insp-meta" style="margin:0.25rem 0;"><small></small></p>
-    <div style="margin-top:0.5rem;">
-      <a id="song-insp-link" class="ds-btn-primary" href="#" target="_blank" rel="noopener">Open on YouTube Music</a>
-    </div>
-  </div>
-
-  <div class="ds-card" style="margin-top:1rem;overflow-x:auto;">
-    <table class="ds-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Track &amp; Artist</th>
-          <th>Episode</th>
-          <th>Scene Context &amp; Cast</th>
-          <th>Status</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="song-table-body">
-        {% for song in wkrp.songs %}
-          <tr
-            class="song-row"
-            data-track="{{ song.overall_track_number }}"
-            data-season="{{ song.season }}"
-            data-entry-type="{{ song.entry_type | escape }}"
-            data-scene-role="{{ song.scene_role | escape }}"
-            data-ready="{{ song.playlist_import_ready }}"
-            data-dvd="{{ 'true' if song.dvd_note_flag else 'false' }}"
-            data-search="{{ (song.song_id + ' ' + song.title + ' ' + song.artist + ' ' + song.album + ' ' + song.record_label + ' ' + song.season_episode + ' ' + song.episode_title + ' ' + song.scene_context + ' ' + song.scene_role + ' ' + song.entry_type + ' ' + song.notes + ' ' + (song.featured_cast | join(' '))) | lower | escape }}"
-          >
-            <td><strong>{{ song.overall_track_number }}</strong><br><small>{{ song.song_id }}</small></td>
-            <td>
-              <strong>{{ song.title or "(Unidentified Track)" }}</strong>
-              {% if song.artist %}<div>{{ song.artist }}</div>{% endif %}
-              {% if song.album or song.record_label %}
-                <div><small>{{ song.album }}{% if song.album and song.record_label %} · {% endif %}{{ song.record_label }}</small></div>
-              {% endif %}
-            </td>
-            <td>
-              <span class="ds-badge">{{ song.season_episode }}</span>
-              <div>{{ song.episode_title }}</div>
-              <small>{{ song.original_air_date }}</small>
-            </td>
-            <td>
-              {{ song.scene_context }}
-              {% if song.scene_role %}<div><small><strong>Role:</strong> {{ song.scene_role }}</small></div>{% endif %}
-              {% if song.featured_cast and song.featured_cast.length %}
-                <div><small><strong>Cast:</strong> {{ song.featured_cast | join(", ") }}</small></div>
-              {% endif %}
-            </td>
-            <td>
-              <span class="ds-badge">{{ song.entry_type }}</span>
-              <div><small>Playlist: {{ song.playlist_import_ready }}</small></div>
-              {% if song.dvd_note_flag %}
-                <div><span class="ds-badge">DVD: {{ song.dvd_note_flag }}</span></div>
-              {% endif %}
-            </td>
-            <td>
-              <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
-                {% if song.yt_music_url %}
-                  <a class="ds-btn-secondary" href="{{ song.yt_music_url }}" target="_blank" rel="noopener">Listen</a>
-                {% endif %}
-                <button
-                  type="button"
-                  class="ds-btn-secondary song-inspect-btn"
-                  data-id="{{ song.song_id }}"
-                  data-title="{{ (song.title or '(Unidentified Track)') | escape }}{% if song.artist %} — {{ song.artist | escape }}{% endif %}"
-                  data-episode="{{ song.season_episode }} · {{ song.episode_title | escape }} ({{ song.original_air_date | escape }})"
-                  data-scene="{{ song.scene_context | escape }}{% if song.notes %} | {{ song.notes | escape }}{% endif %}"
-                  data-meta="Track #{{ song.overall_track_number }} · Type: {{ song.entry_type | escape }} · Role: {{ song.scene_role | escape }} · Playlist: {{ song.playlist_import_ready }}{% if song.dvd_note_flag %} · DVD Flag: {{ song.dvd_note_flag | escape }}{% endif %}"
-                  data-url="{{ song.yt_music_url | escape }}"
-                >Details</button>
-              </div>
-            </td>
+    <div class="ds-card" style="margin-top:1rem;overflow-x:auto;">
+      <table class="ds-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Track &amp; Artist</th>
+            <th>Episode</th>
+            <th>Scene Context &amp; Cast</th>
+            <th>Status</th>
+            <th>Actions</th>
           </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody id="song-table-body">
+          {% for song in wkrp.songs %}
+            <tr
+              class="song-row"
+              data-track="{{ song.overall_track_number }}"
+              data-season="{{ song.season }}"
+              data-entry-type="{{ song.entry_type | escape }}"
+              data-scene-role="{{ song.scene_role | escape }}"
+              data-ready="{{ song.playlist_import_ready }}"
+              data-dvd="{{ 'true' if song.dvd_note_flag else 'false' }}"
+              data-search="{{ (song.song_id + ' ' + song.title + ' ' + song.artist + ' ' + song.album + ' ' + song.record_label + ' ' + song.season_episode + ' ' + song.episode_title + ' ' + song.scene_context + ' ' + song.scene_role + ' ' + song.entry_type + ' ' + song.notes + ' ' + (song.featured_cast | join(' '))) | lower | escape }}"
+            >
+              <td><strong>{{ song.overall_track_number }}</strong><br><small class="ds-mono ds-muted">{{ song.song_id }}</small></td>
+              <td>
+                <strong>{{ song.title or "(Unidentified Track)" }}</strong>
+                {% if song.artist %}<div>{{ song.artist }}</div>{% endif %}
+                {% if song.album or song.record_label %}
+                  <div><small class="ds-muted">{{ song.album }}{% if song.album and song.record_label %} · {% endif %}{{ song.record_label }}</small></div>
+                {% endif %}
+              </td>
+              <td>
+                <span class="ds-badge">{{ song.season_episode }}</span>
+                <div>{{ song.episode_title }}</div>
+                <small class="ds-muted">{{ song.original_air_date }}</small>
+              </td>
+              <td>
+                {{ song.scene_context }}
+                {% if song.scene_role %}<div><small class="ds-muted"><strong>Role:</strong> {{ song.scene_role }}</small></div>{% endif %}
+                {% if song.featured_cast and song.featured_cast.length %}
+                  <div><small class="ds-muted"><strong>Cast:</strong> {{ song.featured_cast | join(", ") }}</small></div>
+                {% endif %}
+              </td>
+              <td>
+                <span class="ds-badge">{{ song.entry_type }}</span>
+                <div><small class="ds-muted">Playlist: {{ song.playlist_import_ready }}</small></div>
+                {% if song.dvd_note_flag %}
+                  <div><span class="ds-badge">DVD: {{ song.dvd_note_flag }}</span></div>
+                {% endif %}
+              </td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                  {% if song.yt_music_url %}
+                    <a class="ds-btn-secondary" href="{{ song.yt_music_url }}" target="_blank" rel="noopener">Listen</a>
+                  {% endif %}
+                  <button
+                    type="button"
+                    class="ds-btn-secondary song-inspect-btn"
+                    data-id="{{ song.song_id }}"
+                    data-title="{{ (song.title or '(Unidentified Track)') | escape }}{% if song.artist %} — {{ song.artist | escape }}{% endif %}"
+                    data-episode="{{ song.season_episode }} · {{ song.episode_title | escape }} ({{ song.original_air_date | escape }})"
+                    data-scene="{{ song.scene_context | escape }}{% if song.notes %} | {{ song.notes | escape }}{% endif %}"
+                    data-meta="Track #{{ song.overall_track_number }} · Type: {{ song.entry_type | escape }} · Role: {{ song.scene_role | escape }} · Playlist: {{ song.playlist_import_ready }}{% if song.dvd_note_flag %} · DVD Flag: {{ song.dvd_note_flag | escape }}{% endif %}"
+                    data-url="{{ song.yt_music_url | escape }}"
+                  >Details</button>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -230,9 +225,9 @@ permalink: /wkrp/music/index.html
     btn.addEventListener('click', function () {
       inspId.textContent = btn.getAttribute('data-id') || '';
       inspTitle.textContent = btn.getAttribute('data-title') || '';
-      inspEpisode.innerHTML = '<small>' + (btn.getAttribute('data-episode') || '') + '</small>';
+      inspEpisode.textContent = btn.getAttribute('data-episode') || '';
       inspScene.textContent = btn.getAttribute('data-scene') || '';
-      inspMeta.innerHTML = '<small>' + (btn.getAttribute('data-meta') || '') + '</small>';
+      inspMeta.textContent = btn.getAttribute('data-meta') || '';
       var url = btn.getAttribute('data-url') || '';
       if (url) {
         inspLink.href = url;

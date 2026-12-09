@@ -1,74 +1,66 @@
 ---
-title: "WKRP in Cincinnati — Music & Broadcast Archive"
+title: "Overview"
 permalink: /wkrp/index.html
 ---
-<section class="ds-surface-alt wkrp-archive">
-  <div class="ds-card">
-    <span class="ds-badge">1490 / 550 AM · CINCINNATI SOUND &amp; EPISODE LOG</span>
-    <h1 style="margin:0.5rem 0 0.25rem;">{{ wkrp.siteTitle }}</h1>
-    <p>{{ wkrp.tagline }} · Seasons 1–4 (1978–1982)</p>
+<section class="ds-surface-alt" style="padding:2rem 0;">
+  <div class="container">
+    <div class="ds-card">
+      <span class="ds-badge">1490 / 550 AM · CINCINNATI SOUND &amp; EPISODE LOG</span>
+      <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
+      <p class="ds-muted">Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} Song Cues &amp; {{ wkrp.counts.originalEpisodes }} Original Broadcasts</p>
 
-    <nav aria-label="WKRP Archive Sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
-      {% for item in wkrp.routes %}
-        <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
-      {% endfor %}
-      <a class="ds-btn-secondary" href="/artists/">Artists</a>
-      <a class="ds-btn-primary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener">YT Music Playlist</a>
-    </nav>
+      <div class="ds-callout" style="margin-top:1rem;">
+        <strong>Playlist Sync (<code>{{ wkrp.playlistId }}</code>):</strong> {{ wkrp.counts.playlistReadySongs }} playlist-ready cues out of {{ wkrp.counts.totalSongRecords }} total catalog entries ({{ wkrp.counts.reviewSongs }} in review, {{ wkrp.counts.nonReadySongs }} cast/spoken/unidentified).
+      </div>
 
-    <div class="ds-callout">
-      <strong>Playlist Sync (<code>{{ wkrp.playlistId }}</code>):</strong> {{ wkrp.counts.playlistReadySongs }} playlist-ready cues out of {{ wkrp.counts.totalSongRecords }} total catalog entries ({{ wkrp.counts.reviewSongs }} in review, {{ wkrp.counts.nonReadySongs }} cast/spoken/unidentified).
-    </div>
-  </div>
-
-  <div class="ds-card" style="margin-top:1rem;">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;">
-      <div class="ds-callout" style="margin:0;">
-        <div><strong>{{ wkrp.counts.totalSongRecords }}</strong></div>
-        <small>Total Song Cues</small>
-      </div>
-      <div class="ds-callout" style="margin:0;">
-        <div><strong>{{ wkrp.counts.originalEpisodes }}</strong></div>
-        <small>Original Episodes</small>
-      </div>
-      <div class="ds-callout" style="margin:0;">
-        <div><strong>{{ wkrp.counts.rerunEntries }}</strong></div>
-        <small>Rerun Blocks</small>
-      </div>
-      <div class="ds-callout" style="margin:0;">
-        <div><strong>{{ wkrp.counts.playlistReadySongs }}</strong></div>
-        <small>Playlist Ready</small>
-      </div>
-      <div class="ds-callout" style="margin:0;">
-        <div><strong>{{ wkrp.counts.dvdNoteSongs }}</strong></div>
-        <small>DVD / Syndication Flags</small>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;margin-top:1rem;">
+        <div class="ds-callout" style="margin:0;">
+          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.totalSongRecords }}</div>
+          <small class="ds-muted">Song Cues</small>
+        </div>
+        <div class="ds-callout" style="margin:0;">
+          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.originalEpisodes }}</div>
+          <small class="ds-muted">Original Episodes</small>
+        </div>
+        <div class="ds-callout" style="margin:0;">
+          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.rerunEntries }}</div>
+          <small class="ds-muted">Rerun Blocks</small>
+        </div>
+        <div class="ds-callout" style="margin:0;">
+          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.playlistReadySongs }}</div>
+          <small class="ds-muted">Playlist Ready</small>
+        </div>
+        <div class="ds-callout" style="margin:0;">
+          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.dvdNoteSongs }}</div>
+          <small class="ds-muted">DVD / Syndication Flags</small>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem;">
-    <article class="ds-card">
-      <span class="ds-badge">Chronological Log</span>
-      <h2>Music &amp; Song Cues</h2>
-      <p>Search and filter all {{ wkrp.counts.totalSongRecords }} song appearances by season, artist, entry type, scene role, DVD flags, and YouTube Music links.</p>
-      <a class="ds-btn-primary" href="/music/">Open Song Log</a>
-    </article>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1rem;">
+      <article class="ds-card">
+        <span class="ds-badge">Chronological Log</span>
+        <h2 class="ds-display">Songs ({{ wkrp.counts.totalSongRecords }})</h2>
+        <p>Filter every song cue by season, artist, entry type, scene role, DVD/syndication flags, and YouTube Music links.</p>
+        <a class="ds-btn-primary" href="/music/">Browse Songs</a>
+      </article>
 
-    <article class="ds-card">
-      <span class="ds-badge">{{ wkrp.counts.originalEpisodes }} Originals</span>
-      <h2>Broadcast Episode Guide</h2>
-      <p>Browse Seasons 1–4 original airings or toggle all showings, complete with synopses, Nielsen ratings, featured cast, and airing logs.</p>
-      <a class="ds-btn-primary" href="/episodes/">Open Episodes</a>
-    </article>
+      <article class="ds-card">
+        <span class="ds-badge">{{ wkrp.counts.originalEpisodes }} Originals</span>
+        <h2 class="ds-display">Episodes</h2>
+        <p>Seasons 1–4 episode guide defaulting to 88 original broadcasts with a toggle for all showings, Nielsen ratings, and synopses.</p>
+        <a class="ds-btn-primary" href="/episodes/">Browse Episodes</a>
+      </article>
 
-    <article class="ds-card">
-      <span class="ds-badge">Artist &amp; Lore Index</span>
-      <h2>Artists, Cast &amp; Lore</h2>
-      <p>Explore repeat artists across the station catalog alongside DVD music replacements, actor bios, and pop-culture broadcast lore.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-        <a class="ds-btn-secondary" href="/artists/">Artists Index</a>
-        <a class="ds-btn-secondary" href="/lore/">Cast &amp; Lore</a>
-      </div>
-    </article>
+      <article class="ds-card">
+        <span class="ds-badge">Artists &amp; Lore</span>
+        <h2 class="ds-display">Artists, Cast &amp; Lore</h2>
+        <p>Explore repeat artists across the station log alongside DVD music replacements, cast bios, and broadcast lore.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <a class="ds-btn-secondary" href="/artists/">Artists Index</a>
+          <a class="ds-btn-secondary" href="/lore/">Cast &amp; Lore</a>
+        </div>
+      </article>
+    </div>
   </div>
 </section>

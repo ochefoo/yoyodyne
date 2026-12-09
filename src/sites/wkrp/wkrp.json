@@ -2,7 +2,18 @@
   "layout": "base.njk",
   "siteKey": "ochenas",
   "subdomainKey": "wkrp",
-  "siteDomain": "wkrp.ochenas.com",
-  "siteFolder": "wkrp",
-  "bodyClass": "theme-dark wkrp-site"
+  "siteTitle": "WKRP Music Archive",
+  "domain": "wkrp.ochenas.com",
+  "brandMonogram": "WK",
+  "description": "Seasons 1–4 (1978–1982) chronological song cues, broadcast episode guide, artist index, and DVD/syndication lore for WKRP in Cincinnati.",
+  "nav": [
+    { "label": "Overview", "href": "/" },
+    { "label": "Songs", "href": "/music/" },
+    { "label": "Episodes", "href": "/episodes/" },
+    { "label": "Artists", "href": "/artists/" },
+    { "label": "Cast & Lore", "href": "/lore/" }
+  ],
+  "ctaHref": "https://music.youtube.com/playlist?list=PLIPe9tOwQguU",
+  "ctaLabel": "YT Music Playlist",
+  "ctaExternal": true
 }
