@@ -72,22 +72,6 @@ permalink: /wkrp/music/index.html
       </div>
     </div>
 
-    <div id="song-detail-inspector" class="ds-card" style="display:none;margin-top:1rem;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-        <div>
-          <span class="ds-badge" id="song-insp-id"></span>
-          <strong id="song-insp-title" style="margin-left:0.35rem;"></strong>
-        </div>
-        <button type="button" class="ds-btn-secondary" id="song-insp-close">Close</button>
-      </div>
-      <p id="song-insp-episode" class="ds-muted" style="margin:0.5rem 0 0.25rem;font-size:0.85rem;"></p>
-      <p id="song-insp-scene" style="margin:0.5rem 0;"></p>
-      <p id="song-insp-meta" class="ds-muted" style="margin:0.25rem 0;font-size:0.85rem;"></p>
-      <div style="margin-top:0.5rem;">
-        <a id="song-insp-link" class="ds-btn-primary" href="#" target="_blank" rel="noopener">Open on YouTube Music</a>
-      </div>
-    </div>
-
     <details class="ds-callout" style="margin-top:1rem;">
       <summary><strong>Embedded Chronological Playlist Player (<code>{{ wkrp.playlistId }}</code>)</strong></summary>
       <p class="ds-muted" style="margin:0.5rem 0 0.75rem;font-size:0.85rem;">Listen directly or open in YouTube Music ({{ wkrp.counts.playlistReadySongs }} playlist-ready cues).</p>
@@ -179,6 +163,30 @@ permalink: /wkrp/music/index.html
   </div>
 </section>
 
+<div id="song-drawer-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:990;" aria-hidden="true"></div>
+<aside
+  id="song-detail-inspector"
+  class="ds-card"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="song-insp-title"
+  style="display:none;position:fixed;top:0;right:0;height:100vh;width:min(440px,94vw);max-width:100%;overflow-y:auto;z-index:1000;border-radius:0;box-shadow:-8px 0 28px rgba(0,0,0,0.28);"
+>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;">
+    <div>
+      <span class="ds-badge" id="song-insp-id"></span>
+      <h2 id="song-insp-title" class="ds-display" style="margin:0.4rem 0 0;font-size:1.25rem;"></h2>
+    </div>
+    <button type="button" class="ds-btn-secondary" id="song-insp-close">Close</button>
+  </div>
+  <p id="song-insp-episode" class="ds-muted" style="margin:0.75rem 0 0.25rem;font-size:0.85rem;"></p>
+  <div id="song-insp-scene" class="ds-callout" style="margin:0.75rem 0;"></div>
+  <p id="song-insp-meta" class="ds-muted" style="margin:0.5rem 0;font-size:0.85rem;"></p>
+  <div style="margin-top:1rem;">
+    <a id="song-insp-link" class="ds-btn-primary" href="#" target="_blank" rel="noopener">Open on YouTube Music</a>
+  </div>
+</aside>
+
 <script>
 (function () {
   var tbody = document.getElementById('song-table-body');
@@ -194,6 +202,7 @@ permalink: /wkrp/music/index.html
   var clearBtn = document.getElementById('song-clear-filters');
   var countEl = document.getElementById('song-visible-count');
 
+  var backdropEl = document.getElementById('song-drawer-backdrop');
   var inspEl = document.getElementById('song-detail-inspector');
   var inspId = document.getElementById('song-insp-id');
   var inspTitle = document.getElementById('song-insp-title');
@@ -202,6 +211,16 @@ permalink: /wkrp/music/index.html
   var inspMeta = document.getElementById('song-insp-meta');
   var inspLink = document.getElementById('song-insp-link');
   var inspClose = document.getElementById('song-insp-close');
+
+  function openDrawer() {
+    backdropEl.style.display = 'block';
+    inspEl.style.display = 'block';
+  }
+
+  function closeDrawer() {
+    inspEl.style.display = 'none';
+    backdropEl.style.display = 'none';
+  }
 
   function applySongFilter() {
     var q = (searchInp.value || '').trim().toLowerCase();
@@ -250,12 +269,18 @@ permalink: /wkrp/music/index.html
       } else {
         inspLink.style.display = 'none';
       }
-      inspEl.style.display = "block";
-      inspEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      openDrawer();
     });
   });
 
-  inspClose.addEventListener('click', function () { inspEl.style.display = "none"; });
+  inspClose.addEventListener('click', closeDrawer);
+  backdropEl.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && inspEl.style.display === 'block') {
+      closeDrawer();
+    }
+  });
+
   searchInp.addEventListener('input', applySongFilter);
   seasonSel.addEventListener('change', applySongFilter);
   typeSel.addEventListener('change', applySongFilter);
