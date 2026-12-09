@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\definecolor{codebg}{HTML}{F4F6F8}
+\definecolor{codeframe}{HTML}{D0D7DE}
+\definecolor{accent}{HTML}{1F4E78}
+
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.75em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true
+}
+
+\title{WKRP Subdomain (\texttt{wkrp.ochenas.com})\\Session Build, Data \& Deploy Guide}
+\author{Jonathan Cooper Ochenas (\texttt{ochenas@gmail.com})}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\vspace{1em}
+
+\section{Architecture and Protected Baseline Files}
+The multi-site repository builds static HTML with Eleventy v3 into \texttt{./\_site} and routes subdomain traffic through a Cloudflare Worker (\texttt{src/worker.js}) configured with \texttt{"run\_worker\_first": true}.
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Component} & \textbf{Path} & \textbf{Responsibility} \\
+\midrule
+Eleventy Config & \texttt{eleventy.config.js} & \textbf{Protected.} Compiles \texttt{src/} into \texttt{\_site/} using Nunjucks (\texttt{.njk}) and copies \texttt{src/assets} to \texttt{/assets}. \\
+Cloudflare Worker & \texttt{src/worker.js} & \textbf{Protected.} Maps \texttt{wkrp.ochenas.com} to \texttt{/wkrp} and appends \texttt{index.html} to extensionless directory paths. \\
+Wrangler Config & \texttt{wrangler.jsonc} & \textbf{Protected.} Binds \texttt{./\_site} to \texttt{env.ASSETS} and attaches custom domain triggers. \\
+Design Tokens \& Layout & \texttt{src/\_includes/base.njk}, \texttt{src/assets/css/tokens.css} & \textbf{Protected.} Enforces \texttt{--ds-*} tokens and \texttt{.ds-*} classes across all domains. \\
+WKRP Dataset & \texttt{src/\_data/wkrp.json} & Holds 92 episode records (88 originals, 4 reruns), 300 song cues, \texttt{castBios}, and \texttt{loreEntries}. \\
+Music Catalog Page & \texttt{src/sites/wkrp/music.njk} & Renders the searchable 300-track catalog and right-side slide-over detail drawer. \\
+Cast \& Lore Page & \texttt{src/sites/wkrp/lore.njk} & Renders the four-section Cast, Lore, Episode Guide, and Syndication Notes page. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Changes Implemented}
+\subsection{Right-Side Song Detail Drawer (/music/)}
+\begin{itemize}
+  \item \textbf{Individual Track Embed:} Clicking \textbf{Details} on a song row opens \texttt{\#song-detail-inspector} and loads a 16:9 YouTube \texttt{iframe} (\texttt{https://www.youtube.com/embed/<yt\_video\_id>?rel=0}) from \texttt{data-vid}.
+  \item \textbf{Full Playlist Action:} Places the \textbf{Full WKRP Playlist} button (\texttt{https://music.youtube.com/playlist?list=PLIPe9tOwQguU}) directly beneath the player embed.
+  \item \textbf{Playback Cleanup:} Closing the drawer via \textbf{Close}, backdrop click, or \texttt{Escape} sets \texttt{iframe.src = "about:blank"} to stop playback immediately.
+\end{itemize}
+
+\subsection{YouTube Video ID Enrichment (src/\_data/wkrp.json)}
+Queried YouTube Music playlist \texttt{PLIPe9tOwQguU} via Python (\texttt{ytmusicapi}) using authenticated headers and matched tracks against the 300 song records via normalized title/artist matching (\texttt{difflib.SequenceMatcher} fallback threshold \texttt{0.78}), writing \texttt{yt\_video\_id} and \texttt{yt\_music\_url}.
+
+\subsection{Four-Section Cast and Lore Restructure (/lore/)}
+Parsed \texttt{ep.notes} (delimited by \texttt{||} and \texttt{|}) into deduplicated \texttt{wkrp.castBios} and \texttt{wkrp.loreEntries}, and structured \texttt{src/sites/wkrp/lore.njk} with section jump links in exact order: (1) Cast \& Bios, (2) Lore, (3) Episode Guide (with search, season filter, and Originals Only toggle), and (4) Syndication Notes (\texttt{wkrp.dvdNoteSongs}).
+
+\section{Troubleshooting and Workarounds Log}
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{p{3.4cm} p{4.2cm} X}
+\toprule
+\textbf{Symptom / Error} & \textbf{Root Cause} & \textbf{Workaround / Resolution} \\
+\midrule
+No YouTube video ID linked on rows & \texttt{yt\_video\_id} remained empty in \texttt{src/\_data/wkrp.json}, rendering \texttt{data-vid=""}. & Synced playlist \texttt{PLIPe9tOwQguU} IDs into \texttt{src/\_data/wkrp.json} and rebuilt \texttt{\_site} prior to deploy. \\
+Python \texttt{SyntaxError} on line continuation & Escaped quotes inside single-quoted \texttt{python -c} f-strings broke parsing in Git Bash. & Used single-quoted heredocs (\texttt{python - << \x27EOF\x27}) so quotes pass verbatim. \\
+Live \texttt{404 Not Found} on \texttt{/music/} & Uploading assets without a fresh Eleventy build left \texttt{env.ASSETS} stale. & Always run \texttt{npm run build} before \texttt{npx wrangler deploy} and test locally with \texttt{wrangler dev}. \\
+Git Bash terminal hung or froze & Large heredoc pastes overflowed the terminal input buffer or a pager/editor held stdin. & Press \texttt{Ctrl+C} or \texttt{q}, remove \texttt{.git/index.lock}, and write files using compact \texttt{node -e} line arrays. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Standard Build, Verification, and Deploy Workflow}
+\begin{lstlisting}[language=bash]
+cd ~/projects/yoyodyne || exit 1
+npm run build
+npx wrangler deploy
+curl -sS -I "https://wkrp.ochenas.com/" | head -n 5
+curl -sS -I "https://wkrp.ochenas.com/music/" | head -n 5
+curl -sS -I "https://wkrp.ochenas.com/lore/" | head -n 5
+git status -s
+git add docs/wkrp-build-deploy-guide.tex
+git commit -m "Add WKRP build and deploy LaTeX guide"
+git push
+\end{lstlisting}
+
+\end{document}
