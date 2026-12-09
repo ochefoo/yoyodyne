@@ -2,36 +2,95 @@
 title: "Music & Chronological Log — WKRP in Cincinnati Archive"
 permalink: /wkrp/music/index.html
 ---
-<section class="ds-surface-alt">
+<section class="ds-surface-alt wkrp-archive">
   <div class="ds-card">
-    <span class="ds-badge">{{ wkrp.counts.totalSongRecords }} Catalog Cues</span>
-    <h1>Music &amp; Chronological Song Log</h1>
+    <span class="ds-badge">1490 / 550 AM · CHRONOLOGICAL SONG LOG</span>
+    <h1 style="margin:0.5rem 0 0.25rem;">Music &amp; Song Cues</h1>
     <p>
-      Connected to YouTube Music playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.counts.playlistReadySongs }} playlist-ready, {{ wkrp.counts.reviewSongs }} review, {{ wkrp.counts.dvdNoteSongs }} DVD/syndication notes).
+      Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged cues · Playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.counts.playlistReadySongs }} ready, {{ wkrp.counts.reviewSongs }} review, {{ wkrp.counts.dvdNoteSongs }} DVD/syndication flags).
     </p>
-    <nav aria-label="WKRP sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
+    <nav aria-label="WKRP Archive Sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
       {% for item in wkrp.routes %}
         <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
       {% endfor %}
-      <a class="ds-btn-primary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener">Open YouTube Music Playlist</a>
+      <a class="ds-btn-secondary" href="/artists/">Artists</a>
+      <a class="ds-btn-primary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener">YT Music Playlist</a>
     </nav>
 
-    <div class="ds-callout" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
-      <select class="ds-input" id="song-season-filter" aria-label="Filter songs by season" style="max-width:160px;">
-        <option value="all">All Seasons</option>
-        <option value="1">Season 1</option>
-        <option value="2">Season 2</option>
-        <option value="3">Season 3</option>
-        <option value="4">Season 4</option>
-      </select>
-      <select class="ds-input" id="song-status-filter" aria-label="Filter songs by status" style="max-width:220px;">
-        <option value="all">All Cues ({{ wkrp.counts.totalSongRecords }})</option>
-        <option value="ready">Playlist Ready ({{ wkrp.counts.playlistReadySongs }})</option>
-        <option value="non-ready">Cast / Review / Unidentified</option>
-        <option value="dvd">DVD / Syndication Flag ({{ wkrp.counts.dvdNoteSongs }})</option>
-      </select>
-      <input type="search" class="ds-input" id="song-search" placeholder="Search song, artist, episode, scene..." aria-label="Search songs" style="flex:1;min-width:220px;">
-      <span class="ds-badge" id="song-visible-count">{{ wkrp.counts.totalSongRecords }} shown</span>
+    <div class="ds-callout">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;">
+        <div class="ds-field">
+          <label for="song-search">Search</label>
+          <input type="search" class="ds-input" id="song-search" placeholder="Song title, artist, episode, cast, label, scene..." autocomplete="off">
+        </div>
+
+        <div class="ds-field">
+          <label for="song-season-filter">Season</label>
+          <select class="ds-input" id="song-season-filter">
+            <option value="all">All Seasons</option>
+            <option value="1">Season 1</option>
+            <option value="2">Season 2</option>
+            <option value="3">Season 3</option>
+            <option value="4">Season 4</option>
+          </select>
+        </div>
+
+        <div class="ds-field">
+          <label for="song-entry-type">Entry Type</label>
+          <select class="ds-input" id="song-entry-type">
+            <option value="">All Entry Types</option>
+            <option value="Commercial Recording">Commercial Recording</option>
+            <option value="Cast Performance / Spoken">Cast Performance / Spoken</option>
+            <option value="Unidentified Track">Unidentified Track</option>
+            <option value="Unidentified Background Music">Unidentified Background Music</option>
+            <option value="Commercial Recording (Uncredited Artist)">Commercial Recording (Uncredited Artist)</option>
+          </select>
+        </div>
+
+        <div class="ds-field">
+          <label for="song-scene-role">Scene / Role</label>
+          <select class="ds-input" id="song-scene-role">
+            <option value="">All Scene Roles</option>
+            <option value="On-Air / Station">On-Air / Station</option>
+            <option value="Cast Performance">Cast Performance</option>
+            <option value="Jukebox / Bar">Jukebox / Bar</option>
+            <option value="Live / Broadcast Event">Live / Broadcast Event</option>
+            <option value="DVD / Syndication Note">DVD / Syndication Note</option>
+          </select>
+        </div>
+
+        <div class="ds-field">
+          <label for="song-sort-order">Order</label>
+          <select class="ds-input" id="song-sort-order">
+            <option value="asc">Chronological (Track #1–300)</option>
+            <option value="desc">Reverse Order</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:0.75rem;">
+        <label><input type="checkbox" id="song-only-dvd"> DVD / Syndication Notes ({{ wkrp.counts.dvdNoteSongs }})</label>
+        <label><input type="checkbox" id="song-only-ready"> Playlist Ready Only ({{ wkrp.counts.playlistReadySongs }})</label>
+        <label><input type="checkbox" id="song-only-non-ready"> Non-Ready / Review / Unidentified</label>
+        <button type="button" class="ds-btn-secondary" id="song-clear-filters">Clear Filters</button>
+        <span class="ds-badge" id="song-visible-count">{{ wkrp.counts.totalSongRecords }} shown</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="song-detail-inspector" class="ds-card" style="margin-top:1rem;" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+      <div>
+        <span class="ds-badge" id="song-insp-id"></span>
+        <strong id="song-insp-title" style="margin-left:0.35rem;"></strong>
+      </div>
+      <button type="button" class="ds-btn-secondary" id="song-insp-close">Close Inspector</button>
+    </div>
+    <p id="song-insp-episode" style="margin:0.5rem 0 0.25rem;"><small></small></p>
+    <p id="song-insp-scene" style="margin:0.5rem 0;"></p>
+    <p id="song-insp-meta" style="margin:0.25rem 0;"><small></small></p>
+    <div style="margin-top:0.5rem;">
+      <a id="song-insp-link" class="ds-btn-primary" href="#" target="_blank" rel="noopener">Open on YouTube Music</a>
     </div>
   </div>
 
@@ -44,17 +103,20 @@ permalink: /wkrp/music/index.html
           <th>Episode</th>
           <th>Scene Context &amp; Cast</th>
           <th>Status</th>
-          <th>Link</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody id="song-table-body">
         {% for song in wkrp.songs %}
           <tr
             class="song-row"
+            data-track="{{ song.overall_track_number }}"
             data-season="{{ song.season }}"
+            data-entry-type="{{ song.entry_type | escape }}"
+            data-scene-role="{{ song.scene_role | escape }}"
             data-ready="{{ song.playlist_import_ready }}"
             data-dvd="{{ 'true' if song.dvd_note_flag else 'false' }}"
-            data-search="{{ (song.song_id + ' ' + song.title + ' ' + song.artist + ' ' + song.album + ' ' + song.record_label + ' ' + song.season_episode + ' ' + song.episode_title + ' ' + song.scene_context + ' ' + (song.featured_cast | join(' '))) | lower | escape }}"
+            data-search="{{ (song.song_id + ' ' + song.title + ' ' + song.artist + ' ' + song.album + ' ' + song.record_label + ' ' + song.season_episode + ' ' + song.episode_title + ' ' + song.scene_context + ' ' + song.scene_role + ' ' + song.entry_type + ' ' + song.notes + ' ' + (song.featured_cast | join(' '))) | lower | escape }}"
           >
             <td><strong>{{ song.overall_track_number }}</strong><br><small>{{ song.song_id }}</small></td>
             <td>
@@ -84,9 +146,21 @@ permalink: /wkrp/music/index.html
               {% endif %}
             </td>
             <td>
-              {% if song.yt_music_url %}
-                <a class="ds-btn-secondary" href="{{ song.yt_music_url }}" target="_blank" rel="noopener">Listen</a>
-              {% endif %}
+              <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                {% if song.yt_music_url %}
+                  <a class="ds-btn-secondary" href="{{ song.yt_music_url }}" target="_blank" rel="noopener">Listen</a>
+                {% endif %}
+                <button
+                  type="button"
+                  class="ds-btn-secondary song-inspect-btn"
+                  data-id="{{ song.song_id }}"
+                  data-title="{{ (song.title or '(Unidentified Track)') | escape }}{% if song.artist %} — {{ song.artist | escape }}{% endif %}"
+                  data-episode="{{ song.season_episode }} · {{ song.episode_title | escape }} ({{ song.original_air_date | escape }})"
+                  data-scene="{{ song.scene_context | escape }}{% if song.notes %} | {{ song.notes | escape }}{% endif %}"
+                  data-meta="Track #{{ song.overall_track_number }} · Type: {{ song.entry_type | escape }} · Role: {{ song.scene_role | escape }} · Playlist: {{ song.playlist_import_ready }}{% if song.dvd_note_flag %} · DVD Flag: {{ song.dvd_note_flag | escape }}{% endif %}"
+                  data-url="{{ song.yt_music_url | escape }}"
+                >Details</button>
+              </div>
             </td>
           </tr>
         {% endfor %}
@@ -97,29 +171,54 @@ permalink: /wkrp/music/index.html
 
 <script>
 (function () {
+  var tbody = document.getElementById('song-table-body');
   var rows = Array.prototype.slice.call(document.querySelectorAll('.song-row'));
-  var seasonSel = document.getElementById('song-season-filter');
-  var statusSel = document.getElementById('song-status-filter');
   var searchInp = document.getElementById('song-search');
+  var seasonSel = document.getElementById('song-season-filter');
+  var typeSel = document.getElementById('song-entry-type');
+  var roleSel = document.getElementById('song-scene-role');
+  var sortSel = document.getElementById('song-sort-order');
+  var dvdChk = document.getElementById('song-only-dvd');
+  var readyChk = document.getElementById('song-only-ready');
+  var nonReadyChk = document.getElementById('song-only-non-ready');
+  var clearBtn = document.getElementById('song-clear-filters');
   var countEl = document.getElementById('song-visible-count');
 
+  var inspEl = document.getElementById('song-detail-inspector');
+  var inspId = document.getElementById('song-insp-id');
+  var inspTitle = document.getElementById('song-insp-title');
+  var inspEpisode = document.getElementById('song-insp-episode');
+  var inspScene = document.getElementById('song-insp-scene');
+  var inspMeta = document.getElementById('song-insp-meta');
+  var inspLink = document.getElementById('song-insp-link');
+  var inspClose = document.getElementById('song-insp-close');
+
   function applySongFilter() {
-    var season = seasonSel.value;
-    var status = statusSel.value;
     var q = (searchInp.value || '').trim().toLowerCase();
+    var season = seasonSel.value;
+    var entryType = typeSel.value;
+    var sceneRole = roleSel.value;
+    var desc = sortSel.value === 'desc';
+
+    var sorted = rows.slice().sort(function (a, b) {
+      var ta = Number(a.getAttribute('data-track'));
+      var tb = Number(b.getAttribute('data-track'));
+      return desc ? (tb - ta) : (ta - tb);
+    });
+    sorted.forEach(function (r) { tbody.appendChild(r); });
+
     var shown = 0;
-
-    rows.forEach(function (row) {
+    sorted.forEach(function (row) {
       var matchSeason = season === 'all' || row.getAttribute('data-season') === season;
+      var matchType = !entryType || row.getAttribute('data-entry-type') === entryType;
+      var matchRole = !sceneRole || row.getAttribute('data-scene-role') === sceneRole;
+      var matchDvd = !dvdChk.checked || row.getAttribute('data-dvd') === 'true';
       var ready = row.getAttribute('data-ready');
-      var isDvd = row.getAttribute('data-dvd') === 'true';
-      var matchStatus = true;
-      if (status === 'ready') matchStatus = (ready === 'Yes');
-      else if (status === 'non-ready') matchStatus = (ready !== 'Yes');
-      else if (status === 'dvd') matchStatus = isDvd;
-
+      var matchReady = !readyChk.checked || ready === 'Yes';
+      var matchNonReady = !nonReadyChk.checked || ready !== 'Yes';
       var matchQuery = !q || row.getAttribute('data-search').indexOf(q) !== -1;
-      var visible = matchSeason && matchStatus && matchQuery;
+
+      var visible = matchSeason && matchType && matchRole && matchDvd && matchReady && matchNonReady && matchQuery;
       row.hidden = !visible;
       if (visible) shown += 1;
     });
@@ -127,8 +226,44 @@ permalink: /wkrp/music/index.html
     countEl.textContent = shown + ' shown';
   }
 
-  seasonSel.addEventListener('change', applySongFilter);
-  statusSel.addEventListener('change', applySongFilter);
+  document.querySelectorAll('.song-inspect-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      inspId.textContent = btn.getAttribute('data-id') || '';
+      inspTitle.textContent = btn.getAttribute('data-title') || '';
+      inspEpisode.innerHTML = '<small>' + (btn.getAttribute('data-episode') || '') + '</small>';
+      inspScene.textContent = btn.getAttribute('data-scene') || '';
+      inspMeta.innerHTML = '<small>' + (btn.getAttribute('data-meta') || '') + '</small>';
+      var url = btn.getAttribute('data-url') || '';
+      if (url) {
+        inspLink.href = url;
+        inspLink.style.display = '';
+      } else {
+        inspLink.style.display = 'none';
+      }
+      inspEl.hidden = false;
+      inspEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  inspClose.addEventListener('click', function () { inspEl.hidden = true; });
   searchInp.addEventListener('input', applySongFilter);
+  seasonSel.addEventListener('change', applySongFilter);
+  typeSel.addEventListener('change', applySongFilter);
+  roleSel.addEventListener('change', applySongFilter);
+  sortSel.addEventListener('change', applySongFilter);
+  dvdChk.addEventListener('change', applySongFilter);
+  readyChk.addEventListener('change', applySongFilter);
+  nonReadyChk.addEventListener('change', applySongFilter);
+  clearBtn.addEventListener('click', function () {
+    searchInp.value = '';
+    seasonSel.value = 'all';
+    typeSel.value = '';
+    roleSel.value = '';
+    sortSel.value = 'asc';
+    dvdChk.checked = false;
+    readyChk.checked = false;
+    nonReadyChk.checked = false;
+    applySongFilter();
+  });
 })();
 </script>

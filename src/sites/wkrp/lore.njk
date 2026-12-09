@@ -2,15 +2,16 @@
 title: "Cast Bios, DVD Notes & Lore — WKRP in Cincinnati Archive"
 permalink: /wkrp/lore/index.html
 ---
-<section class="ds-surface-alt">
+<section class="ds-surface-alt wkrp-archive">
   <div class="ds-card">
-    <span class="ds-badge">Syndication &amp; Lore</span>
-    <h1>Cast Bios, DVD/Syndication Notes &amp; Lore</h1>
+    <span class="ds-badge">1490 / 550 AM · SYNDICATION &amp; LORE</span>
+    <h1 style="margin:0.5rem 0 0.25rem;">Cast Bios, DVD/Syndication Notes &amp; Lore</h1>
     <p>Music-licensing replacements, episode broadcast notes, and character/actor profiles.</p>
-    <nav aria-label="WKRP sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
+    <nav aria-label="WKRP Archive Sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
       {% for item in wkrp.routes %}
         <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
       {% endfor %}
+      <a class="ds-btn-secondary" href="/artists/">Artists</a>
     </nav>
   </div>
 

@@ -1,0 +1,95 @@
+---
+title: "Artists Index — WKRP in Cincinnati Archive"
+permalink: /wkrp/artists/index.html
+---
+<section class="ds-surface-alt wkrp-archive">
+  <div class="ds-card">
+    <span class="ds-badge">1490 / 550 AM · ARTISTS INDEX</span>
+    <h1 style="margin:0.5rem 0 0.25rem;">Artists Across WKRP</h1>
+    <p>Artists, cast performers, and credited acts appearing across the {{ wkrp.counts.totalSongRecords }} catalog cues.</p>
+    <nav aria-label="WKRP Archive Sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
+      {% for item in wkrp.routes %}
+        <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
+      {% endfor %}
+      <a class="ds-btn-primary" href="/music/">Full Song Log</a>
+    </nav>
+
+    <div class="ds-callout" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+      <input type="search" class="ds-input" id="artist-search" placeholder="Filter artists or episodes..." aria-label="Filter artists" style="flex:1;min-width:220px;">
+      <label><input type="checkbox" id="artist-repeats-only"> Repeat Artists Only (2+ appearances)</label>
+      <span class="ds-badge" id="artist-count"></span>
+    </div>
+  </div>
+
+  <div class="ds-card" style="margin-top:1rem;overflow-x:auto;">
+    <table class="ds-table">
+      <thead>
+        <tr>
+          <th>Artist</th>
+          <th>Appearances</th>
+          <th>Episodes &amp; Tracks</th>
+        </tr>
+      </thead>
+      <tbody id="artist-table-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+(function () {
+  var songs = {{ wkrp.songs | dump | safe }};
+  var map = new Map();
+
+  songs.forEach(function (s) {
+    var artist = (s.artist || '').trim();
+    if (!artist) return;
+    if (!map.has(artist)) map.set(artist, []);
+    map.get(artist).push(s);
+  });
+
+  var artists = Array.from(map.entries())
+    .map(function (entry) { return { artist: entry[0], items: entry[1] }; })
+    .sort(function (a, b) {
+      return (b.items.length - a.items.length) || a.artist.localeCompare(b.artist);
+    });
+
+  var tbody = document.getElementById('artist-table-body');
+  var searchInp = document.getElementById('artist-search');
+  var repeatsChk = document.getElementById('artist-repeats-only');
+  var countBadge = document.getElementById('artist-count');
+
+  function renderArtists() {
+    var q = (searchInp.value || '').trim().toLowerCase();
+    var onlyRepeats = repeatsChk.checked;
+    var filtered = artists.filter(function (a) {
+      if (onlyRepeats && a.items.length < 2) return false;
+      if (!q) return true;
+      var hay = (a.artist + ' ' + a.items.map(function (i) {
+        return i.title + ' ' + i.season_episode + ' ' + i.episode_title;
+      }).join(' ')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    countBadge.textContent = filtered.length + ' artists';
+    tbody.innerHTML = filtered.map(function (a) {
+      var cuesHtml = a.items.map(function (i) {
+        var label = (i.season_episode || '') + ' (' + (i.title || 'Unidentified') + ')';
+        if (i.yt_music_url) {
+          return '<a href="' + i.yt_music_url + '" target="_blank" rel="noopener">' + label + '</a>';
+        }
+        return label;
+      }).join(' · ');
+
+      return '<tr>' +
+        '<td><strong>' + a.artist + '</strong></td>' +
+        '<td><span class="ds-badge">' + a.items.length + '</span></td>' +
+        '<td><small>' + cuesHtml + '</small></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  searchInp.addEventListener('input', renderArtists);
+  repeatsChk.addEventListener('change', renderArtists);
+  renderArtists();
+})();
+</script>

@@ -2,30 +2,61 @@
 title: "Episodes — WKRP in Cincinnati Archive"
 permalink: /wkrp/episodes/index.html
 ---
-<section class="ds-surface-alt">
+<section class="ds-surface-alt wkrp-archive">
   <div class="ds-card">
-    <span class="ds-badge">{{ wkrp.counts.originalEpisodes }} Originals / {{ wkrp.counts.totalEpisodeRecords }} Total</span>
-    <h1>Episodes</h1>
-    <p>Filter by broadcast run, season, or search by title, synopsis, cast, and notes.</p>
-    <nav aria-label="WKRP sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
+    <span class="ds-badge">1490 / 550 AM · EPISODE GUIDE</span>
+    <h1 style="margin:0.5rem 0 0.25rem;">Episodes</h1>
+    <p>Seasons 1–4 broadcast guide. Defaults to 88 original broadcasts; toggle all showings to include rerun blocks.</p>
+    <nav aria-label="WKRP Archive Sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
       {% for item in wkrp.routes %}
         <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
       {% endfor %}
+      <a class="ds-btn-secondary" href="/artists/">Artists</a>
     </nav>
 
     <div class="ds-callout" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
-      <button type="button" class="ds-btn-primary" id="ep-mode-originals">88 Originals ({{ wkrp.counts.originalEpisodes }})</button>
+      <button type="button" class="ds-btn-primary" id="ep-mode-originals">Showing: 88 Original Broadcasts</button>
       <button type="button" class="ds-btn-secondary" id="ep-mode-all">All Showings ({{ wkrp.counts.totalEpisodeRecords }})</button>
-      <select class="ds-input" id="ep-season-filter" aria-label="Filter by season" style="max-width:180px;">
+      <select class="ds-input" id="ep-season-filter" aria-label="Filter by season" style="max-width:160px;">
         <option value="all">All Seasons</option>
         <option value="1">Season 1</option>
         <option value="2">Season 2</option>
         <option value="3">Season 3</option>
         <option value="4">Season 4</option>
       </select>
-      <input type="search" class="ds-input" id="ep-search" placeholder="Search title, cast, synopsis..." aria-label="Search episodes" style="flex:1;min-width:220px;">
+      <select class="ds-input" id="ep-cast-filter" aria-label="Filter by featured cast" style="max-width:210px;">
+        <option value="">All Featured Cast</option>
+        <option value="Dr. Johnny Fever">Dr. Johnny Fever</option>
+        <option value="Venus Flytrap">Venus Flytrap</option>
+        <option value="Andy Travis">Andy Travis</option>
+        <option value="Arthur Carlson">Arthur Carlson</option>
+        <option value="Jennifer Marlowe">Jennifer Marlowe</option>
+        <option value="Bailey Quarters">Bailey Quarters</option>
+        <option value="Les Nessman">Les Nessman</option>
+        <option value="Herb Tarlek">Herb Tarlek</option>
+        <option value="Mama Carlson">Mama Carlson</option>
+      </select>
+      <input type="search" class="ds-input" id="ep-search" placeholder="Search title, cast, synopsis, notes..." aria-label="Search episodes" style="flex:1;min-width:220px;">
+      <select class="ds-input" id="ep-sort-order" aria-label="Sort episodes" style="max-width:190px;">
+        <option value="asc">Chronological Order</option>
+        <option value="desc">Reverse Order</option>
+      </select>
+      <button type="button" class="ds-btn-secondary" id="ep-clear-filters">Clear Filters</button>
       <span class="ds-badge" id="ep-visible-count">{{ wkrp.counts.originalEpisodes }} shown</span>
     </div>
+  </div>
+
+  <div id="ep-detail-inspector" class="ds-card" style="margin-top:1rem;" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+      <div>
+        <span class="ds-badge" id="ep-insp-code"></span>
+        <strong id="ep-insp-title" style="margin-left:0.35rem;"></strong>
+      </div>
+      <button type="button" class="ds-btn-secondary" id="ep-insp-close">Close Inspector</button>
+    </div>
+    <p id="ep-insp-meta" style="margin:0.5rem 0 0.25rem;"><small></small></p>
+    <p id="ep-insp-synopsis" style="margin:0.5rem 0;"></p>
+    <div id="ep-insp-notes" class="ds-callout" style="margin-top:0.5rem;" hidden></div>
   </div>
 
   <div id="episode-list" style="display:grid;gap:1rem;margin-top:1rem;">
@@ -33,8 +64,10 @@ permalink: /wkrp/episodes/index.html
       {% set isOriginal = (ep.episode_number > 0) %}
       <article
         class="ds-card episode-card"
+        data-index="{{ loop.index0 }}"
         data-original="{{ 'true' if isOriginal else 'false' }}"
         data-season="{{ ep.season }}"
+        data-cast="{{ (ep.featured_cast | join('|')) | lower | escape }}"
         data-search="{{ (ep.season_episode + ' ' + ep.episode_title + ' ' + ep.synopsis + ' ' + (ep.featured_cast | join(' ')) + ' ' + ep.notes) | lower | escape }}"
         {% if not isOriginal %}hidden{% endif %}
       >
@@ -60,6 +93,18 @@ permalink: /wkrp/episodes/index.html
             {% endfor %}
           </div>
         {% endif %}
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
+          <button
+            type="button"
+            class="ds-btn-secondary ep-inspect-btn"
+            data-code="{{ ep.season_episode }}"
+            data-title="{{ ep.episode_title | escape }}"
+            data-meta="{{ ep.original_air_date | escape }}{% if ep.nielsen_rank %} · {{ ep.nielsen_rank | escape }}{% endif %}{% if ep.rating_share %} ({{ ep.rating_share | escape }}){% endif %}"
+            data-synopsis="{{ ep.synopsis | escape }}"
+            data-notes="{{ ep.notes | escape }}"
+          >Inspect Details</button>
+        </div>
 
         {% if ep.airings and ep.airings.length > 1 %}
           <details style="margin-top:0.5rem;">
@@ -101,23 +146,45 @@ permalink: /wkrp/episodes/index.html
 <script>
 (function () {
   var originalsOnly = true;
+  var listEl = document.getElementById('episode-list');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.episode-card'));
   var btnOrig = document.getElementById('ep-mode-originals');
   var btnAll = document.getElementById('ep-mode-all');
   var seasonSel = document.getElementById('ep-season-filter');
+  var castSel = document.getElementById('ep-cast-filter');
   var searchInp = document.getElementById('ep-search');
+  var sortSel = document.getElementById('ep-sort-order');
+  var clearBtn = document.getElementById('ep-clear-filters');
   var countEl = document.getElementById('ep-visible-count');
+
+  var inspEl = document.getElementById('ep-detail-inspector');
+  var inspCode = document.getElementById('ep-insp-code');
+  var inspTitle = document.getElementById('ep-insp-title');
+  var inspMeta = document.getElementById('ep-insp-meta');
+  var inspSynopsis = document.getElementById('ep-insp-synopsis');
+  var inspNotes = document.getElementById('ep-insp-notes');
+  var inspClose = document.getElementById('ep-insp-close');
 
   function applyFilter() {
     var season = seasonSel.value;
+    var cast = (castSel.value || '').trim().toLowerCase();
     var q = (searchInp.value || '').trim().toLowerCase();
-    var shown = 0;
+    var desc = sortSel.value === 'desc';
 
-    cards.forEach(function (card) {
+    var sorted = cards.slice().sort(function (a, b) {
+      var ia = Number(a.getAttribute('data-index'));
+      var ib = Number(b.getAttribute('data-index'));
+      return desc ? (ib - ia) : (ia - ib);
+    });
+    sorted.forEach(function (card) { listEl.appendChild(card); });
+
+    var shown = 0;
+    sorted.forEach(function (card) {
       var matchOrig = !originalsOnly || card.getAttribute('data-original') === 'true';
       var matchSeason = season === 'all' || card.getAttribute('data-season') === season;
+      var matchCast = !cast || card.getAttribute('data-cast').indexOf(cast) !== -1;
       var matchQuery = !q || card.getAttribute('data-search').indexOf(q) !== -1;
-      var visible = matchOrig && matchSeason && matchQuery;
+      var visible = matchOrig && matchSeason && matchCast && matchQuery;
       card.hidden = !visible;
       if (visible) shown += 1;
     });
@@ -127,10 +194,41 @@ permalink: /wkrp/episodes/index.html
     btnAll.className = originalsOnly ? 'ds-btn-secondary' : 'ds-btn-primary';
   }
 
+  document.querySelectorAll('.ep-inspect-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      inspCode.textContent = btn.getAttribute('data-code') || '';
+      inspTitle.textContent = btn.getAttribute('data-title') || '';
+      inspMeta.innerHTML = '<small>' + (btn.getAttribute('data-meta') || '') + '</small>';
+      inspSynopsis.textContent = btn.getAttribute('data-synopsis') || 'No synopsis recorded for this entry.';
+      var notesVal = btn.getAttribute('data-notes') || '';
+      if (notesVal) {
+        inspNotes.textContent = notesVal;
+        inspNotes.hidden = false;
+      } else {
+        inspNotes.textContent = '';
+        inspNotes.hidden = true;
+      }
+      inspEl.hidden = false;
+      inspEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  inspClose.addEventListener('click', function () { inspEl.hidden = true; });
   btnOrig.addEventListener('click', function () { originalsOnly = true; applyFilter(); });
   btnAll.addEventListener('click', function () { originalsOnly = false; applyFilter(); });
   seasonSel.addEventListener('change', applyFilter);
+  castSel.addEventListener('change', applyFilter);
   searchInp.addEventListener('input', applyFilter);
+  sortSel.addEventListener('change', applyFilter);
+  clearBtn.addEventListener('click', function () {
+    originalsOnly = true;
+    seasonSel.value = 'all';
+    castSel.value = '';
+    searchInp.value = '';
+    sortSel.value = 'asc';
+    applyFilter();
+  });
+
   applyFilter();
 })();
 </script>
