@@ -1,0 +1,262 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2cm, bottom=2cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[english, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Set default/Latin font to Sans Serif in the main (rm) slot
+\babelfont{rm}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% --- STYLING & CODE BLOCK CONFIGURATION ---
+\definecolor{codebg}{HTML}{F4F6F8}
+\definecolor{codeborder}{HTML}{CBD5E1}
+\definecolor{accent}{HTML}{1E3A8A}
+\definecolor{muted}{HTML}{475569}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeborder},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=6pt,
+  belowskip=8pt
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent,
+  pdftitle={Yoyodyne Multi-Site Deployment Workflow},
+  pdfauthor={Yoyodyne Network}
+}
+
+\title{\textbf{\color{accent}Yoyodyne Multi-Site Deployment Workflow}\\
+\large From Cloudflare DNS Lockdown to Eleventy v3 \& Workers Static Assets}
+\author{Domains: \texttt{coachwrightrv.com} $\cdot$ \texttt{campsilvia.com} $\cdot$ \texttt{ochenas.com} (\texttt{wkrp}, \texttt{concerts})}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent This guide documents the end-to-end static architecture for deploying five distinct websites across three root domains and two subdomains from a single repository. It includes exact, Windows-safe scripts and configurations that prevent Git Bash / MSYS2 terminal hangs, line-ending issues, and GitHub push blocks.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5cm}
+
+% ==============================================================================
+\section{Windows Git Bash / MSYS2 Pitfalls \& Fixes}
+% ==============================================================================
+Running Node, npm, and Bash scripts inside Windows Git Bash (UCRT64/MSYS2) introduces specific edge cases. Always apply these rules:
+
+\begin{center}
+\begin{tabular}{@{} p{4.2cm} p{5.2cm} p{6.2cm} @{}}
+\toprule
+\textbf{Symptom} & \textbf{Root Cause} & \textbf{Permanent Fix} \\
+\midrule
+\texttt{syntax error near unexpected token '('} & Windows CRLF (\texttt{\textbackslash r\textbackslash n}) line endings or associative arrays in Bash. & Strip CRLF via \texttt{sed -i 's/\textbackslash r\$//'} and use standard indexed arrays. \\
+\addlinespace
+\texttt{cat << 'EOF'} waits at \texttt{>} prompt & Leading spaces before closing delimiter, or nested \texttt{EOF} inside document. & Use a unique delimiter (\texttt{END\_LATEX\_DOC}) at column 0 with zero spaces. \\
+\addlinespace
+\texttt{npm install} or \texttt{approve} hangs silently & Interactive TTY spinners/menus freeze in non-TTY MSYS2 subshells. & Use \texttt{--loglevel info} and run \texttt{node node\_modules/<pkg>/install.js} directly. \\
+\addlinespace
+Files written to \texttt{\textasciitilde/} missing in Explorer & MSYS2 maps \texttt{\textasciitilde/} to \texttt{C:\textbackslash msphome} instead of \texttt{C:\textbackslash Users\textbackslash jon}. & Target \texttt{/c/Users/jon/...} explicitly when sharing files with Windows apps. \\
+\addlinespace
+GitHub rejects push ($>$100 MB / secrets) & Missing \texttt{.gitignore} stages \texttt{workerd.exe} (108 MB) or temp token scripts. & Ignore \texttt{node\_modules/}, \texttt{\_site/}, and \texttt{.wrangler/}; never commit API tokens. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+\section{Step 1: Cloudflare Onboarding \& Email Spoofing Lockdown}
+% ==============================================================================
+\begin{enumerate}
+  \item \textbf{Add Domains \& Update Nameservers:} Add \texttt{campsilvia.com}, \texttt{coachwrightrv.com}, and \texttt{ochenas.com} to Cloudflare (Free plan) and point Namecheap Custom DNS to your assigned Cloudflare nameservers (e.g., \texttt{laura.ns.cloudflare.com} and \texttt{neil.ns.cloudflare.com}).
+  \item \textbf{Scrub Old DNS Records:} In each domain's \textbf{DNS $\rightarrow$ Records} table, delete all imported \texttt{A}, \texttt{CNAME}, \texttt{MX}, and \texttt{TXT} records. \textit{Do not keep imported proxied \texttt{A} records}, or Wrangler will fail to bind custom domains.
+  \item \textbf{Import Strict SPF \& DMARC Lockdown:} Generate the 2-line BIND zone snippet directly on your Windows Desktop and upload it via \textbf{DNS $\rightarrow$ Records $\rightarrow$ Import and Export} for each of the three zones:
+\end{enumerate}
+
+\begin{lstlisting}[caption={Generate BIND SPF/DMARC Lockdown File (\texttt{spf-dmarc.txt})}]
+cat << 'EOF' > /c/Users/jon/Desktop/spf-dmarc.txt
+@       1   IN  TXT "v=spf1 -all"
+_dmarc  1   IN  TXT "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;"
+EOF
+\end{lstlisting}
+
+\begin{enumerate}
+  \setcounter{enumi}{3}
+  \item \textbf{Verify Propagation:} Confirm authoritative nameservers and anti-spoofing TXT records from Git Bash (delete \texttt{spf-dmarc.txt} afterward):
+\end{enumerate}
+
+\begin{lstlisting}[caption={Verify Cloudflare NS, SPF, and DMARC Records}]
+for d in campsilvia.com coachwrightrv.com ochenas.com; do
+  echo "=== $d ==="
+  nslookup -type=NS "$d" 1.1.1.1 | grep "nameserver"
+  nslookup -type=TXT "$d" 1.1.1.1 | grep "v=spf1"
+  nslookup -type=TXT "_dmarc.$d" 1.1.1.1 | grep "v=DMARC1"
+done
+\end{lstlisting}
+
+% ==============================================================================
+\section{Step 2: Project Architecture \& Eleventy v3 Configuration}
+% ==============================================================================
+All five sites share one CSS design token stylesheet (\texttt{src/assets/css/tokens.css}) and one Nunjucks base layout (\texttt{src/\_includes/base.njk}), differentiated via \texttt{data-site} and \texttt{data-subdomain} attributes on \texttt{<html>}.
+
+\begin{center}
+\begin{tabular}{@{} l l l @{}}
+\toprule
+\textbf{Source Directory} & \textbf{Compiled Output} & \textbf{Live Hostname(s)} \\
+\midrule
+\texttt{src/sites/coachwright/} & \texttt{\_site/coachwright/index.html} & \texttt{coachwrightrv.com}, \texttt{www.coachwrightrv.com} \\
+\texttt{src/sites/campsilvia/} & \texttt{\_site/campsilvia/index.html} & \texttt{campsilvia.com}, \texttt{www.campsilvia.com} \\
+\texttt{src/sites/ochenas/} & \texttt{\_site/ochenas/index.html} & \texttt{ochenas.com}, \texttt{www.ochenas.com} \\
+\texttt{src/sites/wkrp/} & \texttt{\_site/wkrp/index.html} & \texttt{wkrp.ochenas.com} \\
+\texttt{src/sites/concerts/} & \texttt{\_site/concerts/index.html} & \texttt{concerts.ochenas.com} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Repository Dependencies (\texttt{package.json}) \& Eleventy Config}
+\begin{lstlisting}[caption={\texttt{package.json} (Eleventy v3 + Wrangler v4)}]
+{
+  "name": "yoyodyne-multisite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": { "@11ty/eleventy": "^3.0.0" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={\texttt{eleventy.config.js} (Copies shared CSS/assets and compiles Nunjucks sites)}]
+export default function (eleventyConfig) {
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  return {
+    dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
+    templateFormats: ["njk", "md", "html"],
+    htmlTemplateEngine: "njk",
+    markdownTemplateEngine: "njk"
+  };
+}
+\end{lstlisting}
+
+\subsection{Non-Hanging Dependency Installation on Windows}
+Because npm v11+ pauses interactive binary approvals in MSYS2, run the postinstall scripts explicitly:
+\begin{lstlisting}[caption={Install Eleventy \& Wrangler v4 Without Hanging}]
+npm install --loglevel info
+node node_modules/esbuild/install.js
+node node_modules/workerd/install.js
+\end{lstlisting}
+
+% ==============================================================================
+\section{Step 3: Multi-Host Worker Routing \& Deployment}
+% ==============================================================================
+Cloudflare Workers Static Assets serves files directly from \texttt{\_site/} unless \texttt{"run\_worker\_first": true} is enabled. Setting \texttt{run\_worker\_first} ensures \texttt{src/worker.js} inspects the incoming \texttt{Host} header first and rewrites requests to each site's subfolder.
+
+\subsection{Edge Hostname Router (\texttt{src/worker.js})}
+\begin{lstlisting}[caption={\texttt{src/worker.js} — Maps 8 hostnames to compiled \texttt{\_site/} directories}]
+const HOST_PREFIX_MAP = {
+  "coachwrightrv.com": "/coachwright",
+  "www.coachwrightrv.com": "/coachwright",
+  "campsilvia.com": "/campsilvia",
+  "www.campsilvia.com": "/campsilvia",
+  "ochenas.com": "/ochenas",
+  "www.ochenas.com": "/ochenas",
+  "wkrp.ochenas.com": "/wkrp",
+  "concerts.ochenas.com": "/concerts"
+};
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const host = (request.headers.get("host") || url.hostname).split(":")[0].toLowerCase();
+
+    if (url.pathname.startsWith("/assets/")) {
+      return env.ASSETS.fetch(request);
+    }
+
+    const prefix = HOST_PREFIX_MAP[host] || "/ochenas";
+    const targetPath = url.pathname === "/" ? `${prefix}/index.html` : `${prefix}${url.pathname}`;
+    const assetUrl = new URL(targetPath, url.origin);
+
+    return env.ASSETS.fetch(new Request(assetUrl, {
+      method: request.method,
+      headers: request.headers
+    }));
+  }
+};
+\end{lstlisting}
+
+\subsection{Wrangler v4 Configuration (\texttt{wrangler.jsonc})}
+\begin{lstlisting}[caption={\texttt{wrangler.jsonc} — Static Assets binding, \texttt{run\_worker\_first}, and Custom Domains}]
+{
+  "name": "yoyodyne-multisite",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "coachwrightrv.com", "custom_domain": true },
+    { "pattern": "www.coachwrightrv.com", "custom_domain": true },
+    { "pattern": "campsilvia.com", "custom_domain": true },
+    { "pattern": "www.campsilvia.com", "custom_domain": true },
+    { "pattern": "ochenas.com", "custom_domain": true },
+    { "pattern": "www.ochenas.com", "custom_domain": true },
+    { "pattern": "wkrp.ochenas.com", "custom_domain": true },
+    { "pattern": "concerts.ochenas.com", "custom_domain": true }
+  ]
+}
+\end{lstlisting}
+
+% ==============================================================================
+\section{Step 4: Routine Build, Deploy \& Safe Git Push}
+% ==============================================================================
+Always maintain a \texttt{.gitignore} file so compiled artifacts and large Wrangler binaries (\texttt{workerd.exe}) are never committed to GitHub.
+
+\begin{lstlisting}[caption={\texttt{.gitignore} and Standard Update Workflow}]
+cat << 'EOF' > .gitignore
+node_modules/
+_site/
+.wrangler/
+.env
+.DS_Store
+EOF
+
+# Build all 5 sites and deploy to Cloudflare Workers
+npm run deploy
+
+# Commit and push clean source changes to GitHub
+git add .
+git commit -m "Update multi-site content"
+git push
+\end{lstlisting}
+
+\end{document}
