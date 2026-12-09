@@ -189,12 +189,11 @@ permalink: /wkrp/music/index.html
   </div>
 
   <p id="song-insp-no-embed" class="ds-muted" style="display:none;margin:0.75rem 0;font-size:0.82rem;">
-    No direct YouTube video ID is stored for this individual track yet. Open the full WKRP playlist below or use the track link to search YouTube Music.
+    No YouTube video ID is linked to this track yet.
   </p>
 
-  <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.75rem;">
-    <a class="ds-btn-primary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener" style="text-align:center;">Full WKRP Playlist</a>
-    <a id="song-insp-link" class="ds-btn-secondary" href="#" target="_blank" rel="noopener" style="text-align:center;">Open Song on YouTube Music</a>
+  <div style="margin-top:0.75rem;">
+    <a class="ds-btn-primary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener" style="display:block;text-align:center;">Full WKRP Playlist</a>
   </div>
 </aside>
 
@@ -223,7 +222,6 @@ permalink: /wkrp/music/index.html
   var inspEmbedWrap = document.getElementById('song-insp-embed-wrap');
   var inspIframe = document.getElementById('song-insp-iframe');
   var inspNoEmbed = document.getElementById('song-insp-no-embed');
-  var inspLink = document.getElementById('song-insp-link');
   var inspClose = document.getElementById('song-insp-close');
 
   function extractVideoId(vid, url) {
@@ -300,12 +298,6 @@ permalink: /wkrp/music/index.html
         inspNoEmbed.style.display = 'block';
       }
 
-      if (url) {
-        inspLink.href = url;
-        inspLink.style.display = '';
-      } else {
-        inspLink.style.display = 'none';
-      }
       openDrawer();
     });
   });
