@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-site="{{ siteKey }}"{% if subdomainKey %} data-subdomain="{{ subdomainKey }}"{% endif %}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }} | {{ siteTitle }}</title>
+  <meta name="description" content="{{ description }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-lockup">
+        <span class="brand-mark">{{ brandMonogram }}</span>
+        <div>
+          <div class="ds-display" style="font-weight:700; font-size:1.05rem;">{{ siteTitle }}</div>
+          <div class="ds-mono ds-muted" style="font-size:0.7rem;">{{ domain }}</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        {% for item in nav %}
+          <a href="{{ item.href }}">{{ item.label }}</a>
+        {% endfor %}
+        {% if ctaHref %}
+          <a href="{{ ctaHref }}" class="ds-btn-primary" style="padding:0.45rem 0.9rem; font-size:0.8rem;" {% if ctaExternal %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ ctaLabel }}</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>{{ siteTitle }}</strong> <span class="ds-muted">· {{ domain }}</span>
+      </div>
+      <div class="footer-network">
+        <a href="https://coachwrightrv.com">coachwrightrv.com</a>
+        <span>·</span>
+        <a href="https://campsilvia.com">campsilvia.com</a>
+        <span>·</span>
+        <a href="https://ochenas.com">ochenas.com</a>
+        <span>·</span>
+        <a href="https://wkrp.ochenas.com">wkrp.ochenas.com</a>
+        <span>·</span>
+        <a href="https://concerts.ochenas.com">concerts.ochenas.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

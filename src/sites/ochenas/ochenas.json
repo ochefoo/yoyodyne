@@ -1,0 +1,14 @@
+{
+  "layout": "base.njk",
+  "siteKey": "ochenas",
+  "siteTitle": "Ochenas",
+  "brandMonogram": "OC",
+  "domain": "ochenas.com",
+  "ctaLabel": "WKRP Index",
+  "ctaHref": "https://wkrp.ochenas.com",
+  "nav": [
+    { "label": "WKRP Radio Index", "href": "https://wkrp.ochenas.com" },
+    { "label": "Concert Archive", "href": "https://concerts.ochenas.com" },
+    { "label": "Architecture", "href": "#matrix" }
+  ]
+}

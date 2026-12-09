@@ -1,1 +1,5 @@
-dns-hardening.sh
+node_modules/
+_site/
+.wrangler/
+.env
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "layout": "base.njk",
+  "siteKey": "campsilvia",
+  "siteTitle": "Camp Silvia",
+  "brandMonogram": "CS",
+  "domain": "campsilvia.com",
+  "ctaLabel": "Inquire Stay",
+  "ctaHref": "#specs",
+  "nav": [
+    { "label": "Wooded Sites", "href": "#sites" },
+    { "label": "Amenities", "href": "#amenities" },
+    { "label": "Pad Specs & Rates", "href": "#specs" }
+  ]
+}

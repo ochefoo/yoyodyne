@@ -1,0 +1,287 @@
+/* ==========================================================================
+   YOYODYNE MULTI-SITE DESIGN SYSTEM (tokens.css)
+   1 Architecture · 5 Sites (coachwrightrv, campsilvia, ochenas, wkrp, concerts)
+   ========================================================================== */
+:root {
+  --ds-accent: #C86D2D;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #1E242B;
+  --ds-surface: #F7F4EE;
+  --ds-card: #FFFFFF;
+  --ds-surface-alt: #EFEAE0;
+  --ds-ink: #1A1D20;
+  --ds-ink-muted: #575E66;
+  --ds-border: #D5CEC2;
+  --ds-font-display: 'Bitter', Georgia, serif;
+  --ds-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-radius: 6px;
+  --ds-border-width: 1px;
+  --ds-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* Site 01: Coachwright RV (coachwrightrv.com) */
+[data-site="coachwright"] {
+  --ds-accent: #C86D2D;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #1E242B;
+  --ds-surface: #F7F4EE;
+  --ds-card: #FFFFFF;
+  --ds-surface-alt: #EFEAE0;
+  --ds-ink: #1A1D20;
+  --ds-ink-muted: #575E66;
+  --ds-border: #D5CEC2;
+  --ds-font-display: 'Bitter', Georgia, serif;
+  --ds-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-radius: 6px;
+  --ds-border-width: 1px;
+}
+
+/* Site 02: Camp Silvia (campsilvia.com) */
+[data-site="campsilvia"] {
+  --ds-accent: #265C4B;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #8C5E35;
+  --ds-surface: #F4F6F3;
+  --ds-card: #FFFFFF;
+  --ds-surface-alt: #E7ECE6;
+  --ds-ink: #1A2420;
+  --ds-ink-muted: #4E5D56;
+  --ds-border: #C8D3CA;
+  --ds-font-display: 'Fraunces', Georgia, serif;
+  --ds-font-body: 'Inter', system-ui, sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-radius: 10px;
+  --ds-border-width: 1px;
+}
+
+/* Site 03: Ochenas Hub & Subdomain Network (*.ochenas.com) */
+[data-site="ochenas"] {
+  --ds-accent: #D9534F;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #38BDF8;
+  --ds-surface: #121619;
+  --ds-card: #1B2126;
+  --ds-surface-alt: #232B32;
+  --ds-ink: #F1F5F9;
+  --ds-ink-muted: #94A3B8;
+  --ds-border: #334155;
+  --ds-font-display: 'Space Grotesk', system-ui, sans-serif;
+  --ds-font-body: 'Inter', system-ui, sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-radius: 4px;
+  --ds-border-width: 1px;
+}
+
+/* Subdomain Accent Overrides */
+[data-site="ochenas"][data-subdomain="wkrp"] {
+  --ds-accent: #D97706;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #292524;
+}
+
+[data-site="ochenas"][data-subdomain="concerts"] {
+  --ds-accent: #8B5CF6;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #312E81;
+}
+
+/* Base Layout & Shared Components */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--ds-surface);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+.ds-display { font-family: var(--ds-font-display); letter-spacing: -0.02em; line-height: 1.15; }
+.ds-mono { font-family: var(--ds-font-mono); }
+.ds-muted { color: var(--ds-ink-muted); }
+
+/* Header */
+.site-header {
+  background-color: var(--ds-card);
+  border-bottom: var(--ds-border-width) solid var(--ds-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.brand-lockup { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.brand-mark {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ds-accent);
+  color: var(--ds-accent-contrast);
+  font-family: var(--ds-font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: var(--ds-radius);
+}
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; font-size: 0.875rem; font-weight: 500; }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--ds-accent); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Buttons & Badges */
+.ds-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--ds-accent);
+  color: var(--ds-accent-contrast);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--ds-radius);
+  border: var(--ds-border-width) solid var(--ds-accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ds-btn-primary:hover { filter: brightness(1.08); }
+.ds-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--ds-card);
+  color: var(--ds-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--ds-radius);
+  border: var(--ds-border-width) solid var(--ds-border);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ds-btn-secondary:hover { border-color: var(--ds-accent); }
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.6rem;
+  border-radius: calc(var(--ds-radius) * 0.75);
+  border: var(--ds-border-width) solid var(--ds-border);
+  background-color: var(--ds-surface-alt);
+}
+.ds-badge-accent {
+  background-color: color-mix(in srgb, var(--ds-accent) 14%, var(--ds-card));
+  border-color: color-mix(in srgb, var(--ds-accent) 45%, var(--ds-border));
+  color: var(--ds-accent);
+}
+
+/* Hero */
+.hero-section {
+  border-bottom: var(--ds-border-width) solid var(--ds-border);
+  padding: 4rem 0;
+  background: radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--ds-accent) 12%, transparent), transparent 55%);
+}
+.hero-grid { max-width: 44rem; }
+.hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin: 1rem 0; }
+.hero-lead { font-size: 1.05rem; color: var(--ds-ink-muted); margin-bottom: 1.75rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Sections, Cards & Specs */
+.page-section { padding: 3rem 0; border-bottom: var(--ds-border-width) solid var(--ds-border); }
+.section-kicker { font-family: var(--ds-font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ds-ink-muted); margin-bottom: 1.25rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.ds-card {
+  background-color: var(--ds-card);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  padding: 1.25rem;
+  box-shadow: var(--ds-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ds-surface-alt {
+  background-color: var(--ds-surface-alt);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  padding: 1rem;
+}
+.ds-callout {
+  border-left: 4px solid var(--ds-accent);
+  background-color: color-mix(in srgb, var(--ds-accent) 10%, var(--ds-card));
+  border-top: var(--ds-border-width) solid var(--ds-border);
+  border-right: var(--ds-border-width) solid var(--ds-border);
+  border-bottom: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  padding: 1rem 1.25rem;
+}
+
+/* Table & Filter Controls */
+.table-wrap {
+  background-color: var(--ds-card);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  overflow-x: auto;
+}
+.ds-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.ds-table th {
+  text-align: left;
+  font-family: var(--ds-font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ds-ink-muted);
+  background-color: var(--ds-surface-alt);
+  padding: 0.75rem 1rem;
+  border-bottom: var(--ds-border-width) solid var(--ds-border);
+}
+.ds-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: var(--ds-border-width) solid var(--ds-border);
+}
+.ds-table tr:last-child td { border-bottom: none; }
+.ds-input {
+  width: 100%;
+  background-color: var(--ds-card);
+  color: var(--ds-ink);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  padding: 0.6rem 0.85rem;
+  font-family: var(--ds-font-body);
+  font-size: 0.9rem;
+}
+.ds-input:focus { outline: 2px solid var(--ds-accent); border-color: var(--ds-accent); }
+
+/* Footer */
+.site-footer {
+  background-color: var(--ds-surface-alt);
+  padding: 2rem 0;
+  font-size: 0.82rem;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.footer-network { display: flex; flex-wrap: wrap; gap: 0.85rem; font-family: var(--ds-font-mono); font-size: 0.75rem; }
+.footer-network a { text-decoration: none; color: var(--ds-ink-muted); }
+.footer-network a:hover { color: var(--ds-accent); text-decoration: underline; }

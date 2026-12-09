@@ -1,0 +1,15 @@
+{
+  "layout": "base.njk",
+  "siteKey": "ochenas",
+  "subdomainKey": "concerts",
+  "siteTitle": "Ochenas // Concert Archive",
+  "brandMonogram": "CA",
+  "domain": "concerts.ochenas.com",
+  "ctaLabel": "Show Log",
+  "ctaHref": "#shows",
+  "nav": [
+    { "label": "← Ochenas Hub", "href": "https://ochenas.com" },
+    { "label": "Show Log", "href": "#shows" },
+    { "label": "Venues", "href": "#venues" }
+  ]
+}

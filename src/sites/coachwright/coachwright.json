@@ -1,0 +1,15 @@
+{
+  "layout": "base.njk",
+  "siteKey": "coachwright",
+  "siteTitle": "Coachwright RV",
+  "brandMonogram": "CW",
+  "domain": "coachwrightrv.com",
+  "ctaLabel": "Request Service",
+  "ctaHref": "#intake",
+  "nav": [
+    { "label": "Diagnostics", "href": "#services" },
+    { "label": "Lithium & Solar", "href": "#services" },
+    { "label": "Dispatch Zones", "href": "#zones" },
+    { "label": "Intake", "href": "#intake" }
+  ]
+}
