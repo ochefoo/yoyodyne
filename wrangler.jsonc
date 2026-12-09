@@ -4,7 +4,8 @@
   "compatibility_date": "2026-12-09",
   "assets": {
     "directory": "./_site",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
   "routes": [
     { "pattern": "coachwrightrv.com", "custom_domain": true },
