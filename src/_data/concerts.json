@@ -14,7 +14,11 @@
     "withSetlistfm": 65,
     "withArchiveOrg": 6,
     "withSongCounts": 47,
-    "totalLoggedSongs": 870
+    "totalLoggedSongs": 870,
+    "showsWithSetlists": 47,
+    "showsWithOpenerSetlists": 20,
+    "showsWithNotes": 46,
+    "unverifiedTbdShows": 17
   },
   "facets": {
     "years": [
@@ -240,7 +244,31 @@
       "tour": "Afterburner",
       "setlistfmUrl": "https://www.setlist.fm/setlist/zz-top/1986/centennial-hall-toledo-oh-43c21f17.html",
       "archiveUrl": "",
-      "songCount": 19
+      "songCount": 19,
+      "archiveCode": "S001",
+      "notes": "",
+      "setlist": [
+        "Got Me Under Pressure",
+        "Sleeping Bag",
+        "Waitin' for the Bus",
+        "Jesus Just Left Chicago",
+        "Gimme All Your Lovin'",
+        "Ten Foot Pole",
+        "Manic Mechanic",
+        "Heard It on the X",
+        "Rough Boy",
+        "Cheap Sunglasses",
+        "Arrested for Driving While Blind",
+        "Legs",
+        "Sharp Dressed Man",
+        "Can't Stop Rockin'",
+        "Stages",
+        "Velcro Fly",
+        "Tube Snake Boogie",
+        "La Grange (with Sloppy Drunk Jam)",
+        "Tush"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-002",
@@ -258,7 +286,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S002",
+      "notes": "Venue expanded from 'Joe Louis' [VERIFY]",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-003",
@@ -280,7 +312,77 @@
       "tour": "Monsters of Rock 1988",
       "setlistfmUrl": "https://www.setlist.fm/setlist/van-halen/1988/pontiac-silverdome-pontiac-mi-3d26927.html",
       "archiveUrl": "",
-      "songCount": 20
+      "songCount": 20,
+      "archiveCode": "S003",
+      "notes": "Fixed typo 'Pontiac Siverdome'",
+      "setlist": [
+        "A.F.U. (Naturally Wired)",
+        "Summer Nights",
+        "There's Only One Way to Rock [Sammy Hagar cover]",
+        "Panama",
+        "Bass Solo",
+        "Runnin' With the Devil",
+        "Why Can't This Be Love",
+        "Mine All Mine",
+        "Drum Solo",
+        "You Really Got Me [The Kinks cover]",
+        "Sucker in a 3 Piece",
+        "When It's Love",
+        "Eagles Fly [Sammy Hagar cover]",
+        "I Can't Drive 55 [Sammy Hagar cover]",
+        "Best of Both Worlds",
+        "Guitar Solo",
+        "Black and Blue",
+        "Ain't Talkin' 'bout Love",
+        "Superstition [Stevie Wonder cover]",
+        "Rock and Roll [Led Zeppelin cover]"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Metallica",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/metallica/1988/pontiac-silverdome-pontiac-mi-bd6d572.html",
+          "songs": [
+            "The Ecstasy of Gold [Ennio Morricone cover]",
+            "Creeping Death",
+            "For Whom the Bell Tolls",
+            "Welcome Home (Sanitarium)",
+            "Harvester of Sorrow",
+            "Whiplash",
+            "Fade to Black",
+            "Seek & Destroy",
+            "Master of Puppets",
+            "Last Caress [Misfits cover]",
+            "Am I Evil? [Diamond Head cover]",
+            "Battery"
+          ]
+        },
+        {
+          "artist": "Scorpions",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/scorpions/1988/pontiac-silverdome-pontiac-mi-13d17101.html",
+          "songs": [
+            "Blackout",
+            "Big City Nights",
+            "Every Minute Every Day",
+            "Rhythm of Love",
+            "Bad Boys Running Wild",
+            "Make It Real",
+            "Coast to Coast",
+            "Still Loving You",
+            "Don't Stop at the Top",
+            "Can't Live Without You",
+            "Coming Home",
+            "The Zoo",
+            "No One Like You",
+            "Rock You Like a Hurricane",
+            "Dynamite"
+          ]
+        },
+        {
+          "artist": "Dokken",
+          "setlistfmUrl": "",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-004",
@@ -298,7 +400,31 @@
       "tour": "Damaged Justice",
       "setlistfmUrl": "https://www.setlist.fm/setlist/metallica/1988/toledo-sports-arena-toledo-oh-13d6d53d.html",
       "archiveUrl": "",
-      "songCount": 19
+      "songCount": 19,
+      "archiveCode": "S004",
+      "notes": "",
+      "setlist": [
+        "The Ecstasy of Gold [Ennio Morricone cover]",
+        "Blackened",
+        "For Whom the Bell Tolls",
+        "Welcome Home (Sanitarium)",
+        "Leper Messiah",
+        "Harvester of Sorrow",
+        "Eye of the Beholder",
+        "Bass Solo (Jason Newsted; with \"To Live Is to Die\" snippet)",
+        "Master of Puppets",
+        "One",
+        "Seek & Destroy",
+        "...And Justice for All",
+        "Creeping Death",
+        "Fade to Black",
+        "Guitar Solo (Kirk Hammett)",
+        "Battery",
+        "Last Caress [Misfits cover]",
+        "Am I Evil? [Diamond Head cover] (half)",
+        "Whiplash"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-005",
@@ -318,7 +444,27 @@
       "tour": "Manic Nirvana",
       "setlistfmUrl": "https://www.setlist.fm/setlist/robert-plant/1990/orlando-arena-orlando-fl-3bd0803c.html",
       "archiveUrl": "",
-      "songCount": 15
+      "songCount": 15,
+      "archiveCode": "S005",
+      "notes": "Missing venue & crew, Venue filled high-confidence (was '[MISSING VENUE]')",
+      "setlist": [
+        "Watching You",
+        "Nobody's Fault but Mine [Blind Willie Johnson cover]",
+        "Billy's Revenge",
+        "Hurting Kind (I've Got My Eyes on You)",
+        "Nirvana",
+        "Tie Dye on the Highway",
+        "Anniversary",
+        "Liars Dance",
+        "Going to California [Led Zeppelin cover]",
+        "In the Mood",
+        "Little by Little",
+        "Immigrant Song [Led Zeppelin cover]",
+        "Ship of Fools",
+        "Living Loving Maid (She's Just a Woman) [Led Zeppelin cover]",
+        "Tall Cool One"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-006",
@@ -336,7 +482,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-007",
@@ -356,7 +506,31 @@
       "tour": "Ten",
       "setlistfmUrl": "https://www.setlist.fm/setlist/pearl-jam/1992/mesa-amphitheatre-mesa-az-3d64963.html",
       "archiveUrl": "",
-      "songCount": 13
+      "songCount": 13,
+      "archiveCode": "S006",
+      "notes": "Note: Yellow Ledbetter?",
+      "setlist": [
+        "Even Flow",
+        "Why Go",
+        "Jeremy",
+        "Suggestion [Fugazi cover]",
+        "Leash",
+        "Alive",
+        "Black",
+        "State of Love and Trust",
+        "I'm Not Crazy",
+        "Once",
+        "Porch",
+        "Garden",
+        "Rockin' in the Free World [Neil Young cover]"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Tribe after Tribe",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/tribe-after-tribe/1992/mesa-amphitheatre-mesa-az-7badfe88.html",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-008",
@@ -378,7 +552,78 @@
       "tour": "Blood Sugar Sex Magik",
       "setlistfmUrl": "https://www.setlist.fm/setlist/red-hot-chili-peppers/1992/desert-sky-pavilion-phoenix-az-1bdafde8.html",
       "archiveUrl": "",
-      "songCount": 19
+      "songCount": 19,
+      "archiveCode": "S007",
+      "notes": "Moved from 'Not sure of'; date fixed from '9/81992'; confirmed attendance",
+      "setlist": [
+        "Give It Away",
+        "Organic Anti-Beat Box Band",
+        "Bullet Proof [George Clinton cover]",
+        "Anarchy in the U.K. [Sex Pistols cover]",
+        "Suck My Kiss",
+        "Subterranean Homesick Blues [Bob Dylan cover]",
+        "My Lovely Man",
+        "Nobody Weird Like Me",
+        "If You Have to Ask",
+        "Stone Cold Bush",
+        "Blood Sugar Sex Magik",
+        "Higher Ground [Stevie Wonder cover]",
+        "Magic Johnson",
+        "Under the Bridge",
+        "Fopp / Party on Your Pussy / Red Hot Mama",
+        "The Needle and the Damage Done [Neil Young cover]",
+        "Me & My Friends",
+        "Mommy, Where's Daddy?",
+        "Crosstown Traffic [The Jimi Hendrix Experience cover]"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Soundgarden",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/soundgarden/1992/desert-sky-pavilion-phoenix-az-4bdf578a.html",
+          "songs": [
+            "Face Pollution",
+            "Outshined",
+            "Gun",
+            "Jesus Christ Pose",
+            "Cop Killer [Body Count cover]",
+            "Hands All Over",
+            "Rusty Cage",
+            "Slaves & Bulldozers"
+          ]
+        },
+        {
+          "artist": "Pearl Jam",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/pearl-jam/1992/desert-sky-pavilion-phoenix-az-23d64cdf.html",
+          "songs": [
+            "Sonic Reducer [Dead Boys cover]",
+            "Even Flow",
+            "Why Go",
+            "Deep",
+            "Jeremy",
+            "Improvisation (Some People)",
+            "Alive",
+            "Black (with “Tearing” tease)",
+            "Porch",
+            "Baba O'Riley [The Who cover]"
+          ]
+        },
+        {
+          "artist": "Ministry",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/ministry/1992/desert-sky-pavilion-phoenix-az-23d1786f.html",
+          "songs": [
+            "N.W.O.",
+            "The Missing",
+            "Deity",
+            "Supernaut [Black Sabbath cover]",
+            "Just One Fix",
+            "Thieves",
+            "So What",
+            "Stigmata",
+            "Hero",
+            "Breathe"
+          ]
+        }
+      ]
     },
     {
       "id": "show-009",
@@ -398,7 +643,39 @@
       "tour": "Angel Dust",
       "setlistfmUrl": "https://www.setlist.fm/setlist/faith-no-more/1993/club-rio-tempe-az-13c5556d.html",
       "archiveUrl": "",
-      "songCount": 21
+      "songCount": 21,
+      "archiveCode": "S008",
+      "notes": "",
+      "setlist": [
+        "Caffeine",
+        "Death March",
+        "Land of Sunshine",
+        "The Crab Song",
+        "Midlife Crisis",
+        "Chinese Arithmetic",
+        "RV",
+        "Surprise! You're Dead!",
+        "Be Aggressive",
+        "Introduce Yourself",
+        "Easy [Commodores cover]",
+        "Crack Hitler",
+        "We Care a Lot",
+        "Woodpecker From Mars",
+        "Jizzlobber",
+        "Epic",
+        "Kindergarten",
+        "Sweet Dreams [Lloyd Landesman cover]",
+        "Edge of the World",
+        "Let's Lynch the Landlord [Dead Kennedys cover]",
+        "A Small Victory"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Supersuckers",
+          "setlistfmUrl": "",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-010",
@@ -416,7 +693,11 @@
       "tour": "Dirt",
       "setlistfmUrl": "https://www.setlist.fm/setlist/alice-in-chains/1993/tcc-music-hall-tucson-az-43dad343.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S009",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-011",
@@ -434,7 +715,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-012",
@@ -452,7 +737,11 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/dread-zeppelin/1993/fiesta-bowl-block-party-tempe-az-235f440b.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S010",
+      "notes": "Crew has '???'",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-013",
@@ -470,7 +759,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-014",
@@ -492,7 +785,27 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S011",
+      "notes": "Moved 'Worst. Set. Ever.' note from Opener 3 to Notes",
+      "setlist": [],
+      "openerSetlists": [
+        {
+          "artist": "Course of Empire",
+          "setlistfmUrl": "",
+          "songs": []
+        },
+        {
+          "artist": "Prong",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/prong/1994/club-babyhead-providence-ri-6bf2ae0e.html",
+          "songs": []
+        },
+        {
+          "artist": "Battery Club - Rikki Rachtman",
+          "setlistfmUrl": "",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-015",
@@ -510,7 +823,11 @@
       "tour": "Fall 1994",
       "setlistfmUrl": "https://www.setlist.fm/setlist/311/1994/downtown-jazz-and-blues-club-orlando-fl-3bedb0dc.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S012",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-016",
@@ -528,7 +845,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S014",
+      "notes": "Headliner spelled 'Bo Didley' in original; missing venue & specific FL city",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-017",
@@ -548,7 +869,31 @@
       "tour": "King for a Day",
       "setlistfmUrl": "https://www.setlist.fm/setlist/faith-no-more/1995/club-rio-tempe-az-4bd527ee.html",
       "archiveUrl": "",
-      "songCount": 19
+      "songCount": 19,
+      "archiveCode": "S015",
+      "notes": "",
+      "setlist": [
+        "Digging the Grave",
+        "Be Aggressive",
+        "Midlife Crisis",
+        "The Crab Song",
+        "Evidence",
+        "What a Day",
+        "We Care a Lot",
+        "Easy [Commodores cover]",
+        "Introduce Yourself",
+        "Get Out",
+        "Glory Box [Portishead cover]",
+        "King for a Day",
+        "Epic",
+        "Ricochet",
+        "Just a Man",
+        "Land of Sunshine",
+        "I Started a Joke [Bee Gees cover]",
+        "The Gentle Art of Making Enemies",
+        "Take This Bottle"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-018",
@@ -568,7 +913,17 @@
       "tour": "Quadraphonic Tour",
       "setlistfmUrl": "https://www.setlist.fm/setlist/beastie-boys/1995/compton-terrace-chandler-az-13d561e1.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S016",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": [
+        {
+          "artist": "Bad Brains",
+          "setlistfmUrl": "",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-019",
@@ -586,7 +941,27 @@
       "tour": "Disco Volante",
       "setlistfmUrl": "https://www.setlist.fm/setlist/mr-bungle/1995/gibsons-tempe-az-1bd535f4.html",
       "archiveUrl": "",
-      "songCount": 15
+      "songCount": 15,
+      "archiveCode": "S017",
+      "notes": "Crew has '???'",
+      "setlist": [
+        "Cold War [Siege cover]",
+        "Carry Stress in the Jaw",
+        "Chemical Marriage",
+        "Love in Space [Peter Thomas cover]",
+        "Ma Meeshka Mow Skwoz",
+        "I Sin for a Living [The Meatmen cover]",
+        "La lucertola [Ennio Morricone cover]",
+        "Travolta",
+        "Love Dance of the Saroos [Joe Meek cover]",
+        "Panic in Blue",
+        "Loss for Words [Corrosion of Conformity cover]",
+        "Desert Search for Techno Allah",
+        "Let Me Out [Kenyon Hopkins cover]",
+        "Working for the Weekend [Loverboy cover]",
+        "Phlegmatics"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-020",
@@ -604,7 +979,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-021",
@@ -625,7 +1004,36 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/cypress-hill/1996/mesa-amphitheatre-mesa-az-53548ba5.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S018",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": [
+        {
+          "artist": "311",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/311/1996/mesa-amphitheatre-mesa-az-13d0ada1.html",
+          "songs": [
+            "Homebrew",
+            "Offbeat Bare Ass",
+            "Lucky",
+            "Misdirected Hostility",
+            "Freak Out",
+            "Nix Hex",
+            "Plain",
+            "Applied Science",
+            "Down",
+            "Silver",
+            "Hive",
+            "Hydroponic",
+            "Feels So Good"
+          ]
+        },
+        {
+          "artist": "Pharcyde",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/the-pharcyde/1996/mesa-amphitheatre-mesa-az-5b548ba0.html",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-022",
@@ -645,7 +1053,17 @@
       "tour": "Baja Sessions Tour 1996",
       "setlistfmUrl": "https://www.setlist.fm/setlist/chris-isaak/1996/arizona-veterans-memorial-coliseum-phoenix-az-3bf3e81c.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S019",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": [
+        {
+          "artist": "The Tilt-A-Whirl",
+          "setlistfmUrl": "",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-023",
@@ -663,7 +1081,13 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/henry-rollins/1996/electric-ballroom-tempe-az-33dde8ad.html",
       "archiveUrl": "",
-      "songCount": 1
+      "songCount": 1,
+      "archiveCode": "S020",
+      "notes": "Trailing comma in crew cleaned",
+      "setlist": [
+        "Spoken Word"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-024",
@@ -681,7 +1105,31 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/morphine/1997/gibsons-tempe-az-33d52c89.html",
       "archiveUrl": "",
-      "songCount": 19
+      "songCount": 19,
+      "archiveCode": "S021",
+      "notes": "Missing city/state (likely Tempe, AZ) [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [
+        "Good",
+        "I'm Free Now",
+        "Honey White",
+        "Mona's Sister [Mark Sandman cover]",
+        "Sharks",
+        "Empty Box",
+        "Yes",
+        "All Your Way",
+        "The Saddest Song",
+        "I Know You (Pt. III)",
+        "Wishing Well",
+        "Free Love",
+        "Virgin Bride",
+        "Cure for Pain",
+        "Early to Bed",
+        "French Fries With Pepper",
+        "Buena",
+        "Radar",
+        "In Spite of Me"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-025",
@@ -702,7 +1150,43 @@
       "tour": "Brown Tour",
       "setlistfmUrl": "https://www.setlist.fm/setlist/primus/1997/blockbuster-desert-sky-pavilion-phoenix-az-4bd53b42.html",
       "archiveUrl": "",
-      "songCount": 9
+      "songCount": 9,
+      "archiveCode": "S022",
+      "notes": "Was Row 24 in sheet (placed after 1/17/1998)",
+      "setlist": [
+        "Duchess and the Proverbial Mind Spread",
+        "Those Damned Blue-Collar Tweekers",
+        "My Name Is Mud",
+        "Jerry Was a Race Car Driver",
+        "Shake Hands With Beef",
+        "Seas of Cheese",
+        "Over the Falls",
+        "Groundhog's Day",
+        "Tommy the Cat"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Morphine",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/morphine/1997/blockbuster-desert-sky-pavilion-phoenix-az-3c6fdc3.html",
+          "songs": [
+            "Early to Bed",
+            "Thursday",
+            "It's Not Like That Anymore (Poetry)",
+            "Sharks",
+            "Wishing Well",
+            "Eleven O'Clock",
+            "Lilah",
+            "French Fries With Pepper",
+            "Cure for Pain",
+            "Buena"
+          ]
+        },
+        {
+          "artist": "Squirrel Nut Zippers",
+          "setlistfmUrl": "",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-026",
@@ -720,7 +1204,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "U003",
+      "notes": "Original date window 'Aug-Nov 1997'; exact date unverified [VERIFY]",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-027",
@@ -738,7 +1226,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S023",
+      "notes": "Was Row 23; missing city/state & crew [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-028",
@@ -756,7 +1248,25 @@
       "tour": "The Other Side",
       "setlistfmUrl": "https://www.setlist.fm/setlist/morphine/1998/celebrity-theatre-phoenix-az-2bd52c8e.html",
       "archiveUrl": "",
-      "songCount": 13
+      "songCount": 13,
+      "archiveCode": "S024",
+      "notes": "Missing crew",
+      "setlist": [
+        "Good",
+        "All Wrong",
+        "Honey White",
+        "Super Sex",
+        "Sharks",
+        "Wishing Well",
+        "Murder for the Money",
+        "Have a Lucky Day",
+        "The Other Side",
+        "Thursday",
+        "Cure for Pain",
+        "French Fries With Pepper",
+        "You Look Like Rain"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-029",
@@ -774,7 +1284,41 @@
       "tour": "Hello Nasty",
       "setlistfmUrl": "https://www.setlist.fm/setlist/beastie-boys/1998/america-west-arena-phoenix-az-5bd53b50.html",
       "archiveUrl": "",
-      "songCount": 29
+      "songCount": 29,
+      "archiveCode": "S025",
+      "notes": "",
+      "setlist": [
+        "The Move",
+        "Alright Hear This",
+        "Pass the Mic",
+        "Skills to Pay the Bills",
+        "Body Movin'",
+        "Tough Guy",
+        "Egg Raid on Mojo",
+        "Remote Control",
+        "Song for Junior",
+        "Super Disco Breakin'",
+        "Sure Shot",
+        "Time to Get Ill",
+        "Putting Shame in Your Game",
+        "Shake Your Rump",
+        "Sabrosa",
+        "Lighten Up",
+        "The Maestro",
+        "Brand New",
+        "Time for Livin'",
+        "Root Down",
+        "Three MC's and One DJ",
+        "Paul Revere",
+        "Flute Loop",
+        "Something's Got to Give",
+        "Gratitude",
+        "Heart Attack Man",
+        "So What'cha Want",
+        "Intergalactic",
+        "Sabotage"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-030",
@@ -792,7 +1336,13 @@
       "tour": "Think Tank",
       "setlistfmUrl": "https://www.setlist.fm/setlist/henry-rollins/1998/celebrity-theatre-phoenix-az-7bdddec8.html",
       "archiveUrl": "",
-      "songCount": 1
+      "songCount": 1,
+      "archiveCode": "S026",
+      "notes": "Missing crew",
+      "setlist": [
+        "Spoken Word"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-031",
@@ -810,7 +1360,11 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/ray-charles/1999/celebrity-theatre-phoenix-az-53c5a719.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S027",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-032",
@@ -828,7 +1382,40 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/ween/1999/alice-cooperstown-phoenix-az-5bc0a794.html",
       "archiveUrl": "https://archive.org/details/ween1999-08-10",
-      "songCount": 28
+      "songCount": 28,
+      "archiveCode": "S028",
+      "notes": "",
+      "setlist": [
+        "Captain Fantasy",
+        "Freedom of '76",
+        "Now I'm Freaking Out",
+        "The Golden Eel",
+        "What Deaner Was Talkin' About",
+        "Take Me Away",
+        "Waving My Dick in the Wind",
+        "Fat Lenny",
+        "Mister, Would You Please Help My Pony?",
+        "Sweet Texas Fire",
+        "Buckingham Green",
+        "Spinal Meningitis (Got Me Down)",
+        "Roses Are Free",
+        "Mutilated Lips",
+        "Dr. Rock",
+        "Don't Get 2 Close (2 My Fantasy)",
+        "Puerto Rican Power",
+        "Bananas and Blow",
+        "Voodoo Lady (With a cover of Kiss integrated.)",
+        "1999 [Prince cover]",
+        "Purple Rain [Prince cover]",
+        "The Stallion, Part 3",
+        "The HIV Song",
+        "The Blarney Stone",
+        "You Fucked Up",
+        "Tick",
+        "Poopship Destroyer",
+        "L.M.L.Y.P."
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-033",
@@ -846,7 +1433,32 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/the-brian-setzer-orchestra/1999/celebrity-theatre-phoenix-az-3bf718e0.html",
       "archiveUrl": "",
-      "songCount": 20
+      "songCount": 20,
+      "archiveCode": "S029",
+      "notes": "",
+      "setlist": [
+        "Hawaii Five-O [Mort Stevens and His Orchestra cover]",
+        "Hoodoo Voodoo Doll",
+        "This Cat's on a Hot Tin Roof",
+        "Let the Good Times Roll [Louis Jordan and His Tympany Five cover]",
+        "Guitar Rag [Stray Cats cover] (solo)",
+        "Let's Live It Up",
+        "Gloria [The Cadillacs cover]",
+        "The Dirty Boogie",
+        "Drive Like Lightning (Crash Like Thunder)",
+        "Sleep Walk [Santo & Johnny cover]",
+        "Stray Cat Strut [Stray Cats cover]",
+        "Jump, Jive, an' Wail [Louis Prima cover]",
+        "'49 Mercury Blues",
+        "(Every Time I Hear) That Mellow Saxophone [Roy Montrell cover]",
+        "Rumble in Brighton [Stray Cats cover]",
+        "Rock This Town [Stray Cats cover]",
+        "Die Moritat von Mackie Messer (\"Mack the Knife\") [Kurt Weill cover]",
+        "Jumpin' East of Java",
+        "Malagueña [Ernesto Lecuona cover] (solo)",
+        "Brand New Cadillac [Vince Taylor & The Playboys cover]"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-034",
@@ -866,7 +1478,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-035",
@@ -884,7 +1500,32 @@
       "tour": "Midnite Vultures",
       "setlistfmUrl": "https://www.setlist.fm/setlist/beck/2000/mesa-amphitheatre-mesa-az-1bddd978.html",
       "archiveUrl": "",
-      "songCount": 20
+      "songCount": 20,
+      "archiveCode": "S030",
+      "notes": "",
+      "setlist": [
+        "Put Your Hands Where My Eyes Could See [Busta Rhymes cover]",
+        "Devils Haircut",
+        "Mixed Bizness",
+        "Novacane",
+        "Milk & Honey",
+        "Sissyneck",
+        "Loser",
+        "Pressure Zone",
+        "Nicotine & Gravy",
+        "Debra",
+        "Tropicalia",
+        "Pay No Mind (Snoozer)",
+        "Sing It Again",
+        "Nobody's Fault but My Own",
+        "Jack-Ass",
+        "The New Pollution",
+        "DJ Swamp Solo",
+        "Where It's At",
+        "Beercan",
+        "Minus"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-036",
@@ -902,7 +1543,44 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/ween/2000/alice-cooperstown-phoenix-az-33c03ca1.html",
       "archiveUrl": "https://archive.org/details/ween2000-07-02",
-      "songCount": 32
+      "songCount": 32,
+      "archiveCode": "S031",
+      "notes": "",
+      "setlist": [
+        "Don't Get 2 Close (2 My Fantasy)",
+        "Mister Richard Smoker",
+        "Take Me Away",
+        "Waving My Dick in the Wind",
+        "Even If You Don't",
+        "The Golden Eel",
+        "The Stallion, Part 3",
+        "Bananas and Blow",
+        "Voodoo Lady",
+        "Exactly Where I'm At",
+        "Baby Bitch",
+        "Sketches of Winkle",
+        "Tick",
+        "You Fucked Up",
+        "Buckingham Green",
+        "Back to Basom",
+        "Beacon Light",
+        "Roses Are Free",
+        "Piss Up a Rope",
+        "Touch My Tooter",
+        "I'll Be Your Jonny on the Spot",
+        "Mister, Would You Please Help My Pony?",
+        "Pandy Fackler",
+        "Ocean Man",
+        "The HIV Song",
+        "Spinal Meningitis (Got Me Down)",
+        "Dr. Rock",
+        "Strap On That Jammy Pac",
+        "The Mollusk",
+        "The Enabler [Instant Death cover]",
+        "The Blarney Stone",
+        "L.M.L.Y.P."
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-037",
@@ -920,7 +1598,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-038",
@@ -938,7 +1620,43 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/ween/2002/missouri-theatre-columbia-mo-bc295ba.html",
       "archiveUrl": "https://archive.org/details/Ween2002-04-26",
-      "songCount": 31
+      "songCount": 31,
+      "archiveCode": "S032",
+      "notes": "",
+      "setlist": [
+        "The HIV Song",
+        "The Golden Eel",
+        "The Stallion, Part 3",
+        "Don't Get 2 Close (2 My Fantasy)",
+        "Waving My Dick in the Wind",
+        "Nan",
+        "Dr. Rock",
+        "Voodoo Lady",
+        "Springtheme",
+        "Take Me Away",
+        "Mister Richard Smoker",
+        "Mister, Would You Please Help My Pony?",
+        "Puerto Rican Power",
+        "Touch My Tooter",
+        "Pandy Fackler",
+        "Ocean Man",
+        "Roses Are Free",
+        "Zoloft",
+        "Bananas and Blow",
+        "Sorry Charlie",
+        "The Mollusk",
+        "Buckingham Green",
+        "What Deaner Was Talkin' About",
+        "Right to the Ways and the Rules of the World",
+        "I'll Be Your Jonny on the Spot",
+        "You Fucked Up",
+        "Homo Rainbow",
+        "Exactly Where I'm At",
+        "Spinal Meningitis (Got Me Down)",
+        "Joppa Road",
+        "Never Squeal (19-minute Rendition)"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-039",
@@ -958,7 +1676,17 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/reverend-horton-heat/2002/beaumont-club-kansas-city-mo-1bc6dd40.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S033",
+      "notes": "Missing state [DEFERRED], City filled high-confidence (was 'Kansas City [STATE?]')",
+      "setlist": [],
+      "openerSetlists": [
+        {
+          "artist": "Nashville Pussy",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/nashville-pussy/2002/beaumont-club-kansas-city-mo-3c6dd47.html",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-040",
@@ -976,7 +1704,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-041",
@@ -994,7 +1726,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-042",
@@ -1012,7 +1748,11 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/the-greyboy-allstars/2004/4th-and-b-san-diego-ca-73535e7d.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S034",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-043",
@@ -1030,7 +1770,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S035",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-044",
@@ -1048,7 +1792,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S036",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-045",
@@ -1066,7 +1814,44 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/ween/2004/canes-bar-and-grill-san-diego-ca-33c2941d.html",
       "archiveUrl": "https://archive.org/details/Ween2004-10-17",
-      "songCount": 32
+      "songCount": 32,
+      "archiveCode": "S037",
+      "notes": "",
+      "setlist": [
+        "Take Me Away",
+        "Nan",
+        "Don't Get 2 Close (2 My Fantasy)",
+        "Even If You Don't",
+        "Buckingham Green",
+        "Spinal Meningitis (Got Me Down)",
+        "Happy Colored Marbles",
+        "The Stallion, Part 3",
+        "Bananas and Blow",
+        "Voodoo Lady",
+        "Springtheme",
+        "Piss Up a Rope",
+        "Back to Basom",
+        "Mister, Would You Please Help My Pony?",
+        "Waving My Dick in the Wind",
+        "The Stallion, Part 5",
+        "Fat Lenny",
+        "Common Bitch",
+        "Dr. Rock",
+        "Zoloft",
+        "Pandy Fackler",
+        "Ocean Man",
+        "The HIV Song",
+        "Frank",
+        "The Mollusk",
+        "Touch My Tooter",
+        "Put the Coke on My Dick",
+        "Never Squeal",
+        "You Fucked Up",
+        "It's Gonna Be a Long Night",
+        "The Blarney Stone",
+        "Poopship Destroyer"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-046",
@@ -1084,7 +1869,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S038",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-047",
@@ -1104,7 +1893,17 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/iron-and-wine-and-calexico/2005/wiltern-theatre-los-angeles-ca-13942951.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S039",
+      "notes": "Missing state [DEFERRED], City filled high-confidence (was 'Los Angeles [STATE?]')",
+      "setlist": [],
+      "openerSetlists": [
+        {
+          "artist": "Iron & Wine",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/iron-and-wine/2005/wiltern-theatre-los-angeles-ca-3b845478.html",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-048",
@@ -1122,7 +1921,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-049",
@@ -1140,7 +1943,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S041",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-050",
@@ -1158,7 +1965,32 @@
       "tour": "Only By The Night",
       "setlistfmUrl": "https://www.setlist.fm/setlist/kings-of-leon/2009/sprint-center-kansas-city-mo-43d7eb1b.html",
       "archiveUrl": "",
-      "songCount": 20
+      "songCount": 20,
+      "archiveCode": "S042",
+      "notes": "",
+      "setlist": [
+        "Crawl",
+        "Be Somebody",
+        "Taper Jean Girl",
+        "Molly's Chambers",
+        "Fans",
+        "Revelry",
+        "I Want You",
+        "My Party",
+        "Charmer",
+        "Four Kicks",
+        "The Bucket",
+        "Sex on Fire",
+        "Notion",
+        "Manhattan",
+        "On Call",
+        "Cold Desert",
+        "Slow Night, So Long",
+        "Knocked Up",
+        "Use Somebody",
+        "Black Thumbnail"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-051",
@@ -1176,7 +2008,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-052",
@@ -1194,7 +2030,31 @@
       "tour": "High Violet",
       "setlistfmUrl": "https://www.setlist.fm/setlist/the-national/2010/uptown-theater-kansas-city-mo-5bd53b74.html",
       "archiveUrl": "",
-      "songCount": 19
+      "songCount": 19,
+      "archiveCode": "S043",
+      "notes": "",
+      "setlist": [
+        "Runaway",
+        "Anyone's Ghost",
+        "Mistaken for Strangers",
+        "Bloodbuzz Ohio",
+        "Brainy",
+        "Slow Show",
+        "Squalor Victoria",
+        "Afraid of Everyone",
+        "Available",
+        "Cardinal Song",
+        "Conversation 16",
+        "Apartment Story",
+        "Abel",
+        "Daughters of the Soho Riots",
+        "England",
+        "Fake Empire",
+        "All the Wine",
+        "Mr. November",
+        "Terrible Love"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-053",
@@ -1214,7 +2074,33 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/fishbone/2011/yucca-tap-room-tempe-az-3cf719b.html",
       "archiveUrl": "",
-      "songCount": 15
+      "songCount": 15,
+      "archiveCode": "S044",
+      "notes": "",
+      "setlist": [
+        "Unyielding Conditioning",
+        "The Suffering",
+        "I Wish I Had a Date",
+        "Cholly",
+        "Everyday Sunshine",
+        "Ma and Pa",
+        "Date Rape [Sublime cover]",
+        "'Simon Says' The Kingpin",
+        "Deep Inside",
+        "Bonin' in the Boneyard",
+        "Question of Life",
+        "A Selection",
+        "Behind Closed Doors",
+        "What Have I Done",
+        "Alcoholic"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Dry River Yacht Club",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/dry-river-yacht-club/2011/yucca-tap-room-tempe-az-6bf6e2ce.html",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-054",
@@ -1235,7 +2121,77 @@
       "tour": "Recovery Tour",
       "setlistfmUrl": "https://www.setlist.fm/setlist/eminem/2011/kansas-speedway-kansas-city-ks-73d09249.html",
       "archiveUrl": "",
-      "songCount": 28
+      "songCount": 28,
+      "archiveCode": "S045",
+      "notes": "Missing state [DEFERRED], City filled high-confidence (was 'Kansas City [STATE?]')",
+      "setlist": [
+        "Won't Back Down",
+        "3 a.m.",
+        "Square Dance",
+        "W.T.P.",
+        "Kill You",
+        "No Love",
+        "So Bad",
+        "Cleanin' Out My Closet",
+        "The Way I Am",
+        "Fight Music [D12 cover]",
+        "Purple Pills [D12 cover]",
+        "Fast Lane [Bad Meets Evil cover]",
+        "Lighters [Bad Meets Evil cover]",
+        "Airplanes, Part II [B.o.B cover]",
+        "Stan",
+        "Sing for the Moment",
+        "Like Toy Soldiers",
+        "Forever [Drake cover]",
+        "Space Bound",
+        "'Till I Collapse (With Nate Dogg tribute)",
+        "Cinderella Man",
+        "Love the Way You Lie",
+        "I Need a Doctor [Dr. Dre cover]",
+        "My Name Is",
+        "The Real Slim Shady",
+        "Without Me",
+        "Not Afraid",
+        "Lose Yourself"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Ween",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/ween/2011/kansas-speedway-kansas-city-ks-43d08f47.html",
+          "songs": [
+            "Fiesta",
+            "Take Me Away",
+            "Transdermal Celebration",
+            "Stroker Ace",
+            "Spinal Meningitis (Got Me Down)",
+            "Did You See Me?",
+            "My Own Bare Hands",
+            "Learnin' to Love",
+            "Voodoo Lady",
+            "Let's Dance [David Bowie cover]",
+            "Your Party",
+            "Buckingham Green",
+            "Roses Are Free"
+          ]
+        },
+        {
+          "artist": "Flaming Lips",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/the-flaming-lips/2011/kansas-speedway-kansas-city-ks-63d09263.html",
+          "songs": [
+            "In Excelsior Vaginalistic",
+            "The Fear",
+            "Worm Mountain",
+            "She Don't Use Jelly",
+            "Yoshimi Battles the Pink Robots, Pt. 1",
+            "See the Leaves",
+            "Laser Hands",
+            "Pompeii Am Götterdämmerung",
+            "What Is the Light?",
+            "The Observer",
+            "Do You Realize??"
+          ]
+        }
+      ]
     },
     {
       "id": "show-055",
@@ -1253,7 +2209,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-056",
@@ -1271,7 +2231,13 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/supersuckers/2012/the-bottleneck-lawrence-ks-73eae299.html",
       "archiveUrl": "",
-      "songCount": 1
+      "songCount": 1,
+      "archiveCode": "S046",
+      "notes": "",
+      "setlist": [
+        "Cowboy Song [Thin Lizzy cover]"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-057",
@@ -1289,7 +2255,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S047",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-058",
@@ -1307,7 +2277,29 @@
       "tour": "Lex Hives",
       "setlistfmUrl": "https://www.setlist.fm/setlist/the-hives/2013/the-vogue-indianapolis-in-4bdb7b5a.html",
       "archiveUrl": "",
-      "songCount": 17
+      "songCount": 17,
+      "archiveCode": "S048",
+      "notes": "Fixed state typo 'Indianapolis, KA' -> 'IN'",
+      "setlist": [
+        "Come On!",
+        "Try It Again",
+        "Take Back the Toys",
+        "1000 Answers",
+        "Main Offender",
+        "Walk Idiot Walk",
+        "My Time Is Coming",
+        "No Pun Intended",
+        "Wait a Minute",
+        "Die, All Right!",
+        "I Want More",
+        "Won't Be Long",
+        "Hate to Say I Told You So",
+        "Patrolling Days",
+        "Go Right Ahead",
+        "Insane",
+        "Tick Tick Boom"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-059",
@@ -1325,7 +2317,39 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/ween/2017/us-cellular-center-asheville-nc-63e636e7.html",
       "archiveUrl": "https://archive.org/details/Ween2017-04-21.spc4s",
-      "songCount": 27
+      "songCount": 27,
+      "archiveCode": "S049",
+      "notes": "",
+      "setlist": [
+        "Did You See Me?",
+        "Transdermal Celebration",
+        "Dr. Rock",
+        "Ooh Vah La",
+        "The Stallion, Part 1",
+        "Piss Up a Rope",
+        "Learnin' to Love",
+        "Frank",
+        "Voodoo Lady",
+        "Baby Bitch",
+        "Never Squeal",
+        "Freedom of '76",
+        "Exactly Where I'm At",
+        "Mutilated Lips",
+        "Buckingham Green",
+        "Ode to Rene (First known performance since 2002)",
+        "How High Can You Fly",
+        "The Enabler [Instant Death cover]",
+        "Touch My Tooter",
+        "You Fucked Up",
+        "Japanese Cowboy",
+        "The Argus",
+        "Lullaby (First known performance since 2008)",
+        "Ocean Man",
+        "Squelch the Weasel",
+        "Your Party",
+        "Buenas tardes amigo"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-060",
@@ -1346,7 +2370,51 @@
       "tour": "The Getaway World Tour",
       "setlistfmUrl": "https://www.setlist.fm/setlist/red-hot-chili-peppers/2017/value-city-arena-columbus-oh-4be78f5a.html",
       "archiveUrl": "",
-      "songCount": 19
+      "songCount": 19,
+      "archiveCode": "S050",
+      "notes": "",
+      "setlist": [
+        "Intro Jam",
+        "Can't Stop",
+        "Snow ((Hey Oh))",
+        "Otherside",
+        "Dark Necessities",
+        "The Adventures of Rain Dance Maggie",
+        "Nobody Weird Like Me",
+        "Brandy (You're a Fine Girl) [Looking Glass cover]",
+        "Go Robot",
+        "Californication",
+        "Tell Me Baby",
+        "Dreams of a Samurai",
+        "Suck My Kiss",
+        "I Could Have Lied",
+        "By the Way",
+        "Heaven [Talking Heads cover] (Josh Klinghoffer solo; live debut)",
+        "Goodbye Angels",
+        "Give It Away",
+        "Michigan Fight Song (Chad Smith solo)"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Jack Irons",
+          "setlistfmUrl": "",
+          "songs": []
+        },
+        {
+          "artist": "Irontom",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/irontom/2017/value-city-arena-columbus-oh-5be7fb28.html",
+          "songs": [
+            "More to Explore",
+            "Live Like This",
+            "Hookers",
+            "No Matter What",
+            "Not In Front of My Eyes",
+            "Brain Go",
+            "Partners",
+            "Be Bold Like Elijah"
+          ]
+        }
+      ]
     },
     {
       "id": "show-061",
@@ -1366,7 +2434,17 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S051",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": [
+        {
+          "artist": "Helado Negro",
+          "setlistfmUrl": "",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-062",
@@ -1386,7 +2464,17 @@
       "tour": "Ruby Vroom 25th Anniversary",
       "setlistfmUrl": "https://www.setlist.fm/setlist/mike-doughty/2019/visulite-theatre-charlotte-nc-3928dff.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S052",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": [
+        {
+          "artist": "Wheatus",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/wheatus/2019/visulite-theatre-charlotte-nc-7bbccabc.html",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-063",
@@ -1406,7 +2494,32 @@
       "tour": "20th Anniversary",
       "setlistfmUrl": "https://www.setlist.fm/setlist/gogol-bordello/2019/the-fillmore-charlotte-nc-739246ed.html",
       "archiveUrl": "",
-      "songCount": 14
+      "songCount": 14,
+      "archiveCode": "S053",
+      "notes": "",
+      "setlist": [
+        "Through the Roof 'n' Underground",
+        "When the Trickster Starts A-Poking (Bordello Kind of Guy)",
+        "Immigrant Punk",
+        "Saboteur Blues",
+        "I Would Never Wanna Be Young Again",
+        "Alcohol",
+        "Can't Find My Mind [The Cramps cover]",
+        "Real Wild Child (Wild One) [The Dee Jays cover]",
+        "Heartbreak Hotel [Elvis Presley cover]",
+        "Start Wearing Purple",
+        "Immigraniada (We Comin' Rougher)",
+        "60 Revolutions",
+        "Passport",
+        "Undestructable"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Nu Folk Rebel Alliance",
+          "setlistfmUrl": "",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-064",
@@ -1426,7 +2539,58 @@
       "tour": "Father of the Bride",
       "setlistfmUrl": "https://www.setlist.fm/setlist/vampire-weekend/2019/charlotte-metro-credit-union-amphitheatre-charlotte-nc-5b912b50.html",
       "archiveUrl": "",
-      "songCount": 29
+      "songCount": 29,
+      "archiveCode": "S054",
+      "notes": "Fixed spelling 'Charlott'",
+      "setlist": [
+        "Flower Moon",
+        "White Sky",
+        "Cape Cod Kwassa Kwassa",
+        "This Life",
+        "Bambina",
+        "Unbelievers",
+        "How Long?",
+        "Bryn",
+        "Run",
+        "Sunflower",
+        "Sympathy",
+        "Peace Frog [The Doors cover] (Live debut by VW)",
+        "My Mistake",
+        "Horchata",
+        "New Dorp. New York [SBTRKT cover]",
+        "Hannah Hunt",
+        "Hold You Now",
+        "Harmony Hall",
+        "Diane Young",
+        "Cousins",
+        "A-Punk",
+        "Oxford Comma",
+        "2021",
+        "California English (first time since 2014)",
+        "Don't Dream It's Over [Crowded House cover]",
+        "Stranger",
+        "Ottoman (request from “Frog on the Buckethat”)",
+        "The Kids Don't Stand a Chance (request from child wearing bucket hat)",
+        "Walcott"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "Chicano Batman",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/chicano-batman/2019/charlotte-metro-credit-union-amphitheatre-charlotte-nc-4b9113fa.html",
+          "songs": [
+            "Cycles of Existential Rhyme",
+            "Jealousy",
+            "Flecha al sol",
+            "Run",
+            "It's a Balloon",
+            "Freedom Is Free",
+            "Friendship (Is a Small Boat in a Storm)",
+            "Háblame",
+            "Black Lipstick",
+            "Magma"
+          ]
+        }
+      ]
     },
     {
       "id": "show-065",
@@ -1444,7 +2608,25 @@
       "tour": "Now, Not Yet",
       "setlistfmUrl": "https://www.setlist.fm/setlist/halfalive/2019/the-fillmore-charlotte-nc-2b9c28de.html",
       "archiveUrl": "",
-      "songCount": 13
+      "songCount": 13,
+      "archiveCode": "S055",
+      "notes": "",
+      "setlist": [
+        "ok ok?",
+        "RUNAWAY",
+        "The Fall",
+        "Maybe",
+        "Pure Gold",
+        "TrusT",
+        "Rest",
+        "arrow",
+        "still feel.",
+        "BREAKFAST",
+        "ice cold.",
+        "Aawake at Night",
+        "creature"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-066",
@@ -1464,7 +2646,17 @@
       "tour": "Babylon Falling",
       "setlistfmUrl": "https://www.setlist.fm/setlist/thievery-corporation/2019/the-fillmore-charlotte-nc-639bbeb3.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S056",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": [
+        {
+          "artist": "Brazilian Girls",
+          "setlistfmUrl": "",
+          "songs": []
+        }
+      ]
     },
     {
       "id": "show-067",
@@ -1482,7 +2674,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S057",
+      "notes": "",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-068",
@@ -1500,7 +2696,25 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/khruangbin/2021/red-hat-amphitheater-raleigh-nc-338d60cd.html",
       "archiveUrl": "",
-      "songCount": 13
+      "songCount": 13,
+      "archiveCode": "S058",
+      "notes": "Crew started as Tanya; venue/city [DEFERRED], Venue inferred (was 'outside [DEFERRED]'), City inferred (was '[MISSING CITY]')",
+      "setlist": [
+        "First Class",
+        "Time (You and I)",
+        "August 10",
+        "So We Won't Forget",
+        "Lady and Man",
+        "Evan Finds the Third Room",
+        "The Infamous Bill",
+        "Pelota",
+        "Back in Black / Bennie and the Jets",
+        "María también",
+        "White Gloves",
+        "Dern Kala",
+        "People Everywhere (Still Alive)"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-069",
@@ -1518,7 +2732,28 @@
       "tour": "Death of a Tour",
       "setlistfmUrl": "https://www.setlist.fm/setlist/grandson/2022/the-crocodile-seattle-wa-7b899620.html",
       "archiveUrl": "",
-      "songCount": 16
+      "songCount": 16,
+      "archiveCode": "S059",
+      "notes": "Crew started as Tanya; venue/city [DEFERRED], Venue inferred (was 'Underground [DEFERRED]'), City inferred (was '[MISSING CITY]')",
+      "setlist": [
+        "6:00",
+        "Darkside",
+        "Overdose",
+        "Apologize",
+        "Dirty",
+        "KULT [Steve Aoki & grandson ft. Jasiah cover]",
+        "Bury Me Face Down (A Cappella (no vocoder due to technical difficulties))",
+        "Rain",
+        "The Ballad of G and X (Acoustic)",
+        "Identity (costume change)",
+        "WWIII",
+        "Despicable",
+        "Stick Up",
+        "Best Friends",
+        "Stigmata",
+        "Blood // Water"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-070",
@@ -1536,7 +2771,36 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/chris-isaak/2022/carolina-theatre-durham-nc-33b39ce5.html",
       "archiveUrl": "",
-      "songCount": 24
+      "songCount": 24,
+      "archiveCode": "S060",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [
+        "American Boy",
+        "Somebody's Crying",
+        "Live It Up",
+        "Big Wide Wonderful World",
+        "Wicked Game",
+        "Go Walking Down There",
+        "I Want Your Love",
+        "Ring of Fire [Merle Kilgore cover]",
+        "Forever Blue",
+        "Two Hearts",
+        "Livin' for Your Lover",
+        "Only the Lonely [Roy Orbison cover]",
+        "Dancin'",
+        "Killing the Blues [Rowland Salley cover]",
+        "Caldonia [Woody Herman and His Orchestra cover] (sung as 'Durham Boogie')",
+        "Can't Help Falling in Love [Elvis Presley cover]",
+        "Blue Hotel",
+        "San Francisco Days",
+        "Notice the Ring",
+        "Baby Did a Bad Bad Thing / Bye Bye Baby (includes snippet of James Bond theme by Monty Norman)",
+        "Can't Do a Thing (To Stop Me)",
+        "I'll Go Crazy [James Brown & The Famous Flames cover]",
+        "La tumba será el final [Flaco Jiménez cover] (Abandoned after 30 seconds)",
+        "The Way Things Really Are"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-071",
@@ -1554,7 +2818,47 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/ween/2022/rabbit-rabbit-asheville-nc-43b02b83.html",
       "archiveUrl": "https://archive.org/details/ween2022-09-15.flac.24",
-      "songCount": 35
+      "songCount": 35,
+      "archiveCode": "S061",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [
+        "Birthday Boy",
+        "Chocolate Town",
+        "Help Me Scrape the Mucus Off My Brain",
+        "The Mollusk",
+        "The Golden Eel",
+        "Spinal Meningitis (Got Me Down)",
+        "Light Me Up",
+        "Piss Up a Rope",
+        "I Wuz Nothing",
+        "How High Can You Fly",
+        "I Don't Want to Leave You on the Farm",
+        "Roses Are Free",
+        "Frank",
+        "Puerto Rican Power",
+        "Touch My Tooter",
+        "Mister Richard Smoker",
+        "Gabrielle",
+        "Common Bitch",
+        "Zoloft",
+        "Pandy Fackler",
+        "Final Alarm",
+        "Polka Dot Tail",
+        "Exactly Where I'm At",
+        "Push th' Little Daisies",
+        "Tender Situation",
+        "Transdermal Celebration",
+        "Tick",
+        "Suckin the Blood From the Devil's Dick",
+        "I Gots a Weasel",
+        "Boys Club",
+        "Voodoo Lady",
+        "Your Party",
+        "You Fucked Up",
+        "Stroker Ace",
+        "I Can't Put My Finger on It"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-072",
@@ -1572,7 +2876,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S062",
+      "notes": "Was Row 81; crew started as Tanya; city [DEFERRED]",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-073",
@@ -1590,7 +2898,29 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/calexico/2022/visulite-theatre-charlotte-nc-bb1617a.html",
       "archiveUrl": "",
-      "songCount": 17
+      "songCount": 17,
+      "archiveCode": "S063",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [
+        "El mirador",
+        "Cumbia del polvo",
+        "Harness the Wind",
+        "Across the Wire",
+        "Then You Might See",
+        "Inspiración",
+        "Under the Wheels",
+        "Frank's Tavern [Chris Gaffney cover]",
+        "Bisbee Blue",
+        "Minas de cobre (For Better Metal)",
+        "Cariñito [Los Hijos del Sol cover]",
+        "Caldera",
+        "Flores y tamales",
+        "writer in ny [Ada Lea cover]",
+        "Alone Again Or [Love cover]",
+        "Cumbia de donde",
+        "Crystal Frontier"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-074",
@@ -1608,7 +2938,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S064",
+      "notes": "Crew started as Tanya; venue/city [DEFERRED], City inferred (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-075",
@@ -1626,7 +2960,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S065",
+      "notes": "Crew started as Tanya; venue/city [DEFERRED], Venue inferred (was 'Underground [DEFERRED]'), City inferred (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-076",
@@ -1646,7 +2984,33 @@
       "tour": "I Love You, I'm Trying",
       "setlistfmUrl": "https://www.setlist.fm/setlist/grandson/2023/the-fillmore-charlotte-nc-73acfab1.html",
       "archiveUrl": "",
-      "songCount": 12
+      "songCount": 12,
+      "archiveCode": "S066",
+      "notes": "Crew started as Tanya; venue/city [DEFERRED], Venue inferred (was 'Underground [DEFERRED]'), City inferred (was '[MISSING CITY]')",
+      "setlist": [
+        "Something to Hide",
+        "Bury Me Face Down",
+        "Overdose",
+        "Rain",
+        "Stigmata",
+        "Stick Up",
+        "Best Friends",
+        "Heather",
+        "Zen [X Ambassadors cover]",
+        "Peaches",
+        "We Did It!!!",
+        "Blood // Water"
+      ],
+      "openerSetlists": [
+        {
+          "artist": "K-Flay",
+          "setlistfmUrl": "https://www.setlist.fm/setlist/kflay/2023/the-fillmore-charlotte-nc-73acfaa9.html",
+          "songs": [
+            "Blood in the Cut / Bulls on Parade",
+            "Make Me Fade"
+          ]
+        }
+      ]
     },
     {
       "id": "show-077",
@@ -1664,7 +3028,33 @@
       "tour": "No Rules",
       "setlistfmUrl": "https://www.setlist.fm/setlist/sylvan-esso/2023/rabbit-rabbit-asheville-nc-7ba6c65c.html",
       "archiveUrl": "",
-      "songCount": 21
+      "songCount": 21,
+      "archiveCode": "S067",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [
+        "Alarm",
+        "Look at Me",
+        "Kick Jump Twist",
+        "Die Young",
+        "PARAD(w/m)E",
+        "Didn't Care",
+        "How Did You Know",
+        "Signal",
+        "Happy Birthday to You [Mildred J. Hill & Patty Hill cover] (Happy birthday to Morgan - Amelia solo)",
+        "Numb",
+        "Your Reality",
+        "Jam",
+        "Cloud Walker",
+        "Rooftop Dancing",
+        "Sunburn",
+        "Hey Mami",
+        "Radio",
+        "Coffee",
+        "Echo Party",
+        "Coming Back to You (With Nick on acoustic guitar)",
+        "Make It Easy"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-078",
@@ -1682,7 +3072,31 @@
       "tour": "Let the Bad Times Roll Tour",
       "setlistfmUrl": "https://www.setlist.fm/setlist/the-offspring/2023/pnc-music-pavilion-charlotte-nc-53a58bdd.html",
       "archiveUrl": "",
-      "songCount": 19
+      "songCount": 19,
+      "archiveCode": "S068",
+      "notes": "Crew started as Tanya; venue/city [DEFERRED], Venue inferred (was 'outside [DEFERRED]'), City inferred (was '[MISSING CITY]')",
+      "setlist": [
+        "Come Out and Play",
+        "All I Want",
+        "Want You Bad",
+        "Let the Bad Times Roll",
+        "Staring at the Sun",
+        "Original Prankster",
+        "Hammerhead",
+        "Bad Habit",
+        "Iron Man / The Trooper / Sweet Child o' Mine / In the Hall of the Mountain King (Instrumental)",
+        "Blitzkrieg Bop [Ramones cover]",
+        "Gotta Get Away",
+        "Gone Away (Piano version)",
+        "Why Don't You Get a Job?",
+        "(Can't Get My) Head Around You",
+        "Pretty Fly (for a White Guy)",
+        "The Kids Aren't Alright",
+        "Lullaby",
+        "You're Gonna Go Far, Kid",
+        "Self Esteem"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-079",
@@ -1700,7 +3114,26 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/dope-lemon/2023/the-underground-charlotte-nc-43a1fbdf.html",
       "archiveUrl": "",
-      "songCount": 14
+      "songCount": 14,
+      "archiveCode": "S069",
+      "notes": "Crew started as Tanya; venue/city [DEFERRED], Venue inferred (was 'Underground [DEFERRED]'), City inferred (was '[MISSING CITY]')",
+      "setlist": [
+        "Intro / Stonecutters",
+        "How Many Times",
+        "Marinade",
+        "Miami Baby",
+        "Hey You",
+        "Honey Bones",
+        "Derby Raceway",
+        "Hey Man, Don't Look at Me Like That",
+        "Coyote",
+        "Slinging Dimes",
+        "Rose Pink Cadillac",
+        "Uptown Folks",
+        "Home Soon",
+        "Kids Fallin' in Love"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-080",
@@ -1718,7 +3151,11 @@
       "tour": "",
       "setlistfmUrl": "",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S070",
+      "notes": "Headliner was '?' ('I think that was calexico'); crew started as Tanya, Venue inferred (was 'Fillmore [DEFERRED]'), City inferred (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-081",
@@ -1736,7 +3173,11 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/prof/2024/the-orange-peel-asheville-nc-6ba9d22e.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S071",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-082",
@@ -1754,7 +3195,11 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/gogol-bordello/2024/the-orange-peel-asheville-nc-6b560a92.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S072",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-083",
@@ -1772,7 +3217,29 @@
       "tour": "The Death of Randy Fitzsimmons",
       "setlistfmUrl": "https://www.setlist.fm/setlist/the-hives/2024/tabernacle-atlanta-ga-43abc76b.html",
       "archiveUrl": "",
-      "songCount": 17
+      "songCount": 17,
+      "archiveCode": "S073",
+      "notes": "Was Row 74; crew started as Tanya; missing venue, Venue filled high-confidence (was '[MISSING VENUE]')",
+      "setlist": [
+        "Bogus Operandi",
+        "Main Offender",
+        "Rigor Mortis Radio",
+        "Walk Idiot Walk",
+        "Good Samaritan",
+        "Go Right Ahead",
+        "Stick Up",
+        "Try It Again",
+        "Hate to Say I Told You So",
+        "Trapdoor Solution",
+        "Take Back the Toys",
+        "I'm Alive",
+        "Bigger Hole to Fill",
+        "Countdown to Shutdown",
+        "Come On!",
+        "Smoke & Mirrors",
+        "Tick Tick Boom"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-084",
@@ -1790,7 +3257,29 @@
       "tour": "The BREAD Tour",
       "setlistfmUrl": "https://www.setlist.fm/setlist/sofi-tukker/2024/the-anthem-washington-dc-1350add5.html",
       "archiveUrl": "",
-      "songCount": 17
+      "songCount": 17,
+      "archiveCode": "S074",
+      "notes": "Crew started as Tanya",
+      "setlist": [
+        "Bread",
+        "Best Friend",
+        "Summer in New York",
+        "Spiral",
+        "Original Sin",
+        "Throw Some Ass",
+        "Goddess in Disguise",
+        "Hey Homie",
+        "Perfect Someone",
+        "Jacaré",
+        "Emergency [Sofi Tukker, Novak & YAX.X cover]",
+        "Swing",
+        "Batshit",
+        "Woof",
+        "Purple Hat",
+        "Brazilian Soul [The Knocks cover]",
+        "Drinkee"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-085",
@@ -1808,7 +3297,11 @@
       "tour": "All In Tour",
       "setlistfmUrl": "https://www.setlist.fm/setlist/marc-maron/2025/the-orange-peel-asheville-nc-7b560a30.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S075",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-086",
@@ -1826,7 +3319,27 @@
       "tour": "GOLDEN WOLF",
       "setlistfmUrl": "https://www.setlist.fm/setlist/dope-lemon/2025/the-fillmore-charlotte-nc-5b58d340.html",
       "archiveUrl": "",
-      "songCount": 15
+      "songCount": 15,
+      "archiveCode": "S076",
+      "notes": "Crew started as Tanya; venue/city [DEFERRED], Venue inferred (was 'Underground [DEFERRED]'), City inferred (was '[MISSING CITY]')",
+      "setlist": [
+        "Intro / Stonecutters",
+        "How Many Times",
+        "John Belushi",
+        "Marinade",
+        "Hey You",
+        "Little Whiskey [Angus & Julia Stone cover]",
+        "Golden Wolf",
+        "Slinging Dimes",
+        "Honey Bones",
+        "Electric Green Lambo",
+        "Coyote",
+        "Rose Pink Cadillac",
+        "Uptown Folks",
+        "Yamasuki - Yama Yama",
+        "Home Soon"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-087",
@@ -1844,7 +3357,11 @@
       "tour": "Dirty Work",
       "setlistfmUrl": "https://www.setlist.fm/setlist/prof/2025/the-orange-peel-asheville-nc-1343f535.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S077",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-088",
@@ -1862,7 +3379,29 @@
       "tour": "viagr aboys: the infinite anxiety tour of 2025 europe & north america",
       "setlistfmUrl": "https://www.setlist.fm/setlist/viagra-boys/2025/the-orange-peel-asheville-nc-635f2ed3.html",
       "archiveUrl": "",
-      "songCount": 17
+      "songCount": 17,
+      "archiveCode": "S078",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [
+        "Man Made of Meat",
+        "Slow Learner",
+        "Waterboy",
+        "Punk Rock Loser",
+        "Uno II",
+        "Therapy",
+        "Ain't No Thief",
+        "Pyramid of Health",
+        "Troglodyte",
+        "You N33d Me",
+        "ADD",
+        "Medicine for Horses",
+        "Sports (Preceded by improvised sad songs about Asheville and touring)",
+        "Research Chemicals",
+        "The Bog Body",
+        "Worms",
+        "Up Where We Belong [Joe Cocker & Jennifer Warnes cover]"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-089",
@@ -1880,7 +3419,28 @@
       "tour": "The Hives Forever Forever The Hives",
       "setlistfmUrl": "https://www.setlist.fm/setlist/the-hives/2026/the-orange-peel-asheville-nc-534eff15.html",
       "archiveUrl": "",
-      "songCount": 16
+      "songCount": 16,
+      "archiveCode": "S079",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [
+        "Enough Is Enough",
+        "Walk Idiot Walk",
+        "Rigor Mortis Radio",
+        "Paint a Picture",
+        "Main Offender",
+        "Born a Rebel",
+        "Roll Out the Red Carpet",
+        "Stick Up",
+        "Bogus Operandi",
+        "Hate to Say I Told You So",
+        "Countdown to Shutdown",
+        "Come On!",
+        "Tick Tick Boom",
+        "Legalize Living",
+        "Smoke & Mirrors",
+        "The Hives Forever Forever The Hives"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-090",
@@ -1898,7 +3458,11 @@
       "tour": "The Mountain Tour",
       "setlistfmUrl": "https://www.setlist.fm/setlist/deltron-3030/2026/the-orange-peel-asheville-nc-4b72731a.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S080",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
     },
     {
       "id": "show-091",
@@ -1916,7 +3480,32 @@
       "tour": "Ow ∞",
       "setlistfmUrl": "https://www.setlist.fm/setlist/sylvan-esso/2026/the-orange-peel-asheville-nc-437273cb.html",
       "archiveUrl": "",
-      "songCount": 20
+      "songCount": 20,
+      "archiveCode": "S081",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [
+        "Alarm",
+        "Flood Season",
+        "Hot Slob",
+        "Jessica",
+        "Rooftop Dancing",
+        "Die Young",
+        "WDID",
+        "Concrete Glen",
+        "Numb",
+        "Back Again",
+        "Play It Right",
+        "Come Down",
+        "Uncatena",
+        "Sledge",
+        "Coffee",
+        "Plastic Sword",
+        "H.S.K.T.",
+        "Make It Easy",
+        "Hey Mami",
+        "Funeral Singers [Califone cover]"
+      ],
+      "openerSetlists": []
     },
     {
       "id": "show-092",
@@ -1934,7 +3523,264 @@
       "tour": "",
       "setlistfmUrl": "https://www.setlist.fm/setlist/dope-lemon/2026/the-orange-peel-asheville-nc-2b71a0c2.html",
       "archiveUrl": "",
-      "songCount": 0
+      "songCount": 0,
+      "archiveCode": "S082",
+      "notes": "Crew started as Tanya; city [DEFERRED], City filled high-confidence (was '[MISSING CITY]')",
+      "setlist": [],
+      "openerSetlists": []
+    }
+  ],
+  "unverifiedShows": [
+    {
+      "archiveCode": "S013",
+      "unverified": false,
+      "date": "1994-10-24",
+      "headliner": "Dada",
+      "venueRaw": "Electric Ballroom — Tempe, AZ",
+      "crew": "Tom, J9",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "",
+      "setlistfmUrl": "https://www.setlist.fm/setlist/dada/1994/electric-ballroom-tempe-az-4b8cd7e2.html",
+      "setlist": [
+        "Dim",
+        "Feet to the Sun",
+        "Here Today, Gone Tomorrow",
+        "All I Am",
+        "Pretty Girls Make Graves",
+        "Scum",
+        "S.F. Bar '63",
+        "Feel Me Don't You",
+        "Ask the Dust",
+        "Heaven and Nowhere",
+        "Dizz Knee Land",
+        "Real Soon"
+      ],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "S040",
+      "unverified": false,
+      "date": "2006-11-02",
+      "headliner": "Calexico",
+      "venueRaw": "The Bottleneck — Lawrence, KS",
+      "crew": "??? DId we even go to this?",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "In 'Sure of' list, but crew cell questions attendance",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U001",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "The Big F",
+      "venueRaw": "Library Cafe — Phoenix, AZ",
+      "crew": "Jon, Tom, Mark, Wardell",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Date unknown ('?')",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U004",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Robert Plant",
+      "venueRaw": "[MISSING] — [MISSING]",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "Black Crowes",
+      "notes": "Missing date, venue, city, crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U005",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Fear",
+      "venueRaw": "[MISSING] — [MISSING]",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Missing date, venue, city, crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U006",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Calexico",
+      "venueRaw": "Liberty Hall? — Lawrence, KS",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Venue has '?'; missing date & crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U007",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "G. Love and Special Sauce",
+      "venueRaw": "Alice Cooperstown — Phoenix, AZ",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "Maktub",
+      "notes": "Originally 'Glove'; updated per confirmation; missing date & crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U008",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "G. Love and Special Sauce",
+      "venueRaw": "River Market — Kansas City [STATE?]",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Originally 'Glove'; updated per confirmation; missing date, state & crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U009",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Thievery Corporation",
+      "venueRaw": "[MISSING] — San Diego, CA",
+      "crew": "Jon, Tanya, Shamal, Simone",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Missing date & venue",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U010",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Ted Nugent",
+      "venueRaw": "Toledo Sports Arena — Toledo, OH",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Missing date & crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U011",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Supersuckers",
+      "venueRaw": "[MISSING] — [MISSING]",
+      "crew": "Jon, Tanya",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Missing date, venue, city",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U012",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "The Devil's Marmalade",
+      "venueRaw": "The Voodoo Lounge — Kansas City, MO",
+      "crew": "Jon, Tanya",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Missing date & crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U013",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Kongo Shock",
+      "venueRaw": "[MISSING] — [MISSING]",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Missing date, venue, city, crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U014",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Foo Fighters?",
+      "venueRaw": "Electric Ballroom — [MISSING]",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Headliner has '?'; missing date, city, crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U015",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Monster Magnet?",
+      "venueRaw": "Electric Ballroom — [MISSING]",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Headliner has '?'; missing date, city, crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U016",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Jack Johnson",
+      "venueRaw": "[MISSING] — [MISSING]",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Missing date, venue, city, crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
+    },
+    {
+      "archiveCode": "U017",
+      "unverified": true,
+      "date": "Date TBD",
+      "headliner": "Mark Farina",
+      "venueRaw": "Bowling Alley — Kansas City, MO",
+      "crew": "[MISSING]",
+      "tour": "",
+      "openersRaw": "",
+      "notes": "Missing date & crew",
+      "setlistfmUrl": "",
+      "setlist": [],
+      "openerSetlists": []
     }
   ]
 }
