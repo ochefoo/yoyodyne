@@ -1,0 +1,11 @@
+{
+  "name": "yoyodyne-campsilvia",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "campsilvia.com", "custom_domain": true },
+    { "pattern": "www.campsilvia.com", "custom_domain": true }
+  ]
+}
