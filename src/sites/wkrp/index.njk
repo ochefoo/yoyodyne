@@ -7,17 +7,36 @@ permalink: /wkrp/index.html
     <span class="ds-badge">1260 AM Archive</span>
     <h1>{{ wkrp.siteTitle }}</h1>
     <p>{{ wkrp.tagline }}</p>
-    <nav aria-label="WKRP sections">
+    <nav aria-label="WKRP sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
       {% for item in wkrp.routes %}
         <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
       {% endfor %}
     </nav>
     <div class="ds-callout">
-      <strong>Archive Summary:</strong> {{ wkrp.counts.originalEpisodes }} original episodes (+ {{ wkrp.counts.rerunEntries }} rerun blocks) and {{ wkrp.counts.totalSongRecords }} catalog tracks ({{ wkrp.counts.playlistReadySongs }} playlist-ready, {{ wkrp.counts.reviewSongs }} in review, {{ wkrp.counts.dvdNoteSongs }} with DVD/syndication flags).
+      <strong>Chronological Playlist Sync:</strong> YouTube Music playlist <code>{{ wkrp.playlistId }}</code> covers {{ wkrp.counts.playlistReadySongs }} playlist-ready tracks out of {{ wkrp.counts.totalSongRecords }} logged cues ({{ wkrp.counts.reviewSongs }} in review, {{ wkrp.counts.nonReadySongs }} cast/unidentified).
     </div>
-    <p>
-      <a class="ds-btn-primary" href="/music/">Browse Music ({{ wkrp.counts.totalSongRecords }})</a>
-      <a class="ds-btn-secondary" href="/episodes/">Browse Episodes ({{ wkrp.counts.originalEpisodes }} Originals)</a>
-    </p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem;">
+    <article class="ds-card">
+      <span class="ds-badge">Episodes</span>
+      <h2>{{ wkrp.counts.originalEpisodes }} Original Episodes</h2>
+      <p>Complete Season 1–4 episode guide plus {{ wkrp.counts.rerunEntries }} rerun airing blocks, Nielsen rankings, synopses, and featured cast.</p>
+      <a class="ds-btn-primary" href="/episodes/">Open Episode Guide</a>
+    </article>
+
+    <article class="ds-card">
+      <span class="ds-badge">Music Log</span>
+      <h2>{{ wkrp.counts.totalSongRecords }} Song Cues</h2>
+      <p>Filterable chronological track log with scene context, station roles, record labels, and YouTube Music links.</p>
+      <a class="ds-btn-primary" href="/music/">Explore Music Log</a>
+    </article>
+
+    <article class="ds-card">
+      <span class="ds-badge">Syndication &amp; Bios</span>
+      <h2>{{ wkrp.counts.dvdNoteSongs }} DVD / Licensing Flags</h2>
+      <p>Track music replacements, syndication edits, character/actor bios, and pop-culture broadcast lore.</p>
+      <a class="ds-btn-secondary" href="/lore/">View Lore &amp; DVD Notes</a>
+    </article>
   </div>
 </section>

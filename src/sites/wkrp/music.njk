@@ -4,48 +4,84 @@ permalink: /wkrp/music/index.html
 ---
 <section class="ds-surface-alt">
   <div class="ds-card">
-    <span class="ds-badge">{{ wkrp.counts.totalSongRecords }} Tracks</span>
+    <span class="ds-badge">{{ wkrp.counts.totalSongRecords }} Catalog Cues</span>
     <h1>Music &amp; Chronological Song Log</h1>
     <p>
-      Chronological song appearances across WKRP in Cincinnati. Playlist <code>{{ wkrp.playlistId }}</code> has {{ wkrp.counts.playlistReadySongs }} tracks marked <code>Yes</code> and {{ wkrp.counts.reviewSongs }} marked <code>Review</code>.
+      Connected to YouTube Music playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.counts.playlistReadySongs }} playlist-ready, {{ wkrp.counts.reviewSongs }} review, {{ wkrp.counts.dvdNoteSongs }} DVD/syndication notes).
     </p>
-    <nav aria-label="WKRP sections">
+    <nav aria-label="WKRP sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;">
       {% for item in wkrp.routes %}
         <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
       {% endfor %}
-    </nav>
-    <p>
       <a class="ds-btn-primary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener">Open YouTube Music Playlist</a>
-    </p>
+    </nav>
+
+    <div class="ds-callout" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+      <select class="ds-input" id="song-season-filter" aria-label="Filter songs by season" style="max-width:160px;">
+        <option value="all">All Seasons</option>
+        <option value="1">Season 1</option>
+        <option value="2">Season 2</option>
+        <option value="3">Season 3</option>
+        <option value="4">Season 4</option>
+      </select>
+      <select class="ds-input" id="song-status-filter" aria-label="Filter songs by status" style="max-width:220px;">
+        <option value="all">All Cues ({{ wkrp.counts.totalSongRecords }})</option>
+        <option value="ready">Playlist Ready ({{ wkrp.counts.playlistReadySongs }})</option>
+        <option value="non-ready">Cast / Review / Unidentified</option>
+        <option value="dvd">DVD / Syndication Flag ({{ wkrp.counts.dvdNoteSongs }})</option>
+      </select>
+      <input type="search" class="ds-input" id="song-search" placeholder="Search song, artist, episode, scene..." aria-label="Search songs" style="flex:1;min-width:220px;">
+      <span class="ds-badge" id="song-visible-count">{{ wkrp.counts.totalSongRecords }} shown</span>
+    </div>
+  </div>
+
+  <div class="ds-card" style="margin-top:1rem;overflow-x:auto;">
     <table class="ds-table">
       <thead>
         <tr>
           <th>#</th>
           <th>Track &amp; Artist</th>
           <th>Episode</th>
-          <th>Scene Context &amp; Role</th>
-          <th>Playlist / DVD</th>
+          <th>Scene Context &amp; Cast</th>
+          <th>Status</th>
           <th>Link</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="song-table-body">
         {% for song in wkrp.songs %}
-          <tr>
-            <td>{{ song.overall_track_number }}</td>
+          <tr
+            class="song-row"
+            data-season="{{ song.season }}"
+            data-ready="{{ song.playlist_import_ready }}"
+            data-dvd="{{ 'true' if song.dvd_note_flag else 'false' }}"
+            data-search="{{ (song.song_id + ' ' + song.title + ' ' + song.artist + ' ' + song.album + ' ' + song.record_label + ' ' + song.season_episode + ' ' + song.episode_title + ' ' + song.scene_context + ' ' + (song.featured_cast | join(' '))) | lower | escape }}"
+          >
+            <td><strong>{{ song.overall_track_number }}</strong><br><small>{{ song.song_id }}</small></td>
             <td>
-              <strong>{{ song.title }}</strong>{% if song.artist %} — {{ song.artist }}{% endif %}
+              <strong>{{ song.title or "(Unidentified Track)" }}</strong>
+              {% if song.artist %}<div>{{ song.artist }}</div>{% endif %}
               {% if song.album or song.record_label %}
                 <div><small>{{ song.album }}{% if song.album and song.record_label %} · {% endif %}{{ song.record_label }}</small></div>
               {% endif %}
             </td>
-            <td>{{ song.season_episode }} — {{ song.episode_title }}</td>
             <td>
-              {{ song.scene_context }}
-              {% if song.scene_role %}<div><small>Role: {{ song.scene_role }}</small></div>{% endif %}
+              <span class="ds-badge">{{ song.season_episode }}</span>
+              <div>{{ song.episode_title }}</div>
+              <small>{{ song.original_air_date }}</small>
             </td>
             <td>
-              {{ song.playlist_import_ready }}
-              {% if song.dvd_note_flag %}<div><span class="ds-badge">DVD: {{ song.dvd_note_flag }}</span></div>{% endif %}
+              {{ song.scene_context }}
+              {% if song.scene_role %}<div><small><strong>Role:</strong> {{ song.scene_role }}</small></div>{% endif %}
+              {% if song.featured_cast and song.featured_cast.length %}
+                <div><small><strong>Cast:</strong> {{ song.featured_cast | join(", ") }}</small></div>
+              {% endif %}
+            </td>
+            <td>
+              <span class="ds-badge">{{ song.entry_type }}</span>
+              <div><small>Playlist: {{ song.playlist_import_ready }}</small></div>
+              {% if song.dvd_note_flag %}
+                <div><span class="ds-badge">DVD: {{ song.dvd_note_flag }}</span></div>
+              {% endif %}
             </td>
             <td>
               {% if song.yt_music_url %}
@@ -58,3 +94,41 @@ permalink: /wkrp/music/index.html
     </table>
   </div>
 </section>
+
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.song-row'));
+  var seasonSel = document.getElementById('song-season-filter');
+  var statusSel = document.getElementById('song-status-filter');
+  var searchInp = document.getElementById('song-search');
+  var countEl = document.getElementById('song-visible-count');
+
+  function applySongFilter() {
+    var season = seasonSel.value;
+    var status = statusSel.value;
+    var q = (searchInp.value || '').trim().toLowerCase();
+    var shown = 0;
+
+    rows.forEach(function (row) {
+      var matchSeason = season === 'all' || row.getAttribute('data-season') === season;
+      var ready = row.getAttribute('data-ready');
+      var isDvd = row.getAttribute('data-dvd') === 'true';
+      var matchStatus = true;
+      if (status === 'ready') matchStatus = (ready === 'Yes');
+      else if (status === 'non-ready') matchStatus = (ready !== 'Yes');
+      else if (status === 'dvd') matchStatus = isDvd;
+
+      var matchQuery = !q || row.getAttribute('data-search').indexOf(q) !== -1;
+      var visible = matchSeason && matchStatus && matchQuery;
+      row.hidden = !visible;
+      if (visible) shown += 1;
+    });
+
+    countEl.textContent = shown + ' shown';
+  }
+
+  seasonSel.addEventListener('change', applySongFilter);
+  statusSel.addEventListener('change', applySongFilter);
+  searchInp.addEventListener('input', applySongFilter);
+})();
+</script>
