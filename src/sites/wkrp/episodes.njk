@@ -41,7 +41,7 @@ permalink: /wkrp/episodes/index.html
       </div>
     </div>
 
-    <div id="ep-detail-inspector" class="ds-card" style="margin-top:1rem;" hidden>
+    <div id="ep-detail-inspector" class="ds-card" style="display:none;margin-top:1rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
         <div>
           <span class="ds-badge" id="ep-insp-code"></span>
@@ -204,12 +204,12 @@ permalink: /wkrp/episodes/index.html
         inspNotes.textContent = '';
         inspNotes.hidden = true;
       }
-      inspEl.hidden = false;
+      inspEl.style.display = "block";
       inspEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   });
 
-  inspClose.addEventListener('click', function () { inspEl.hidden = true; });
+  inspClose.addEventListener('click', function () { inspEl.style.display = "none"; });
   btnOrig.addEventListener('click', function () { originalsOnly = true; applyFilter(); });
   btnAll.addEventListener('click', function () { originalsOnly = false; applyFilter(); });
   seasonSel.addEventListener('change', applyFilter);

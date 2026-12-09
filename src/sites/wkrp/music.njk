@@ -72,7 +72,7 @@ permalink: /wkrp/music/index.html
       </div>
     </div>
 
-    <div id="song-detail-inspector" class="ds-card" style="margin-top:1rem;" hidden>
+    <div id="song-detail-inspector" class="ds-card" style="display:none;margin-top:1rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
         <div>
           <span class="ds-badge" id="song-insp-id"></span>
@@ -87,6 +87,21 @@ permalink: /wkrp/music/index.html
         <a id="song-insp-link" class="ds-btn-primary" href="#" target="_blank" rel="noopener">Open on YouTube Music</a>
       </div>
     </div>
+
+    <details class="ds-callout" style="margin-top:1rem;">
+      <summary><strong>Embedded Chronological Playlist Player (<code>{{ wkrp.playlistId }}</code>)</strong></summary>
+      <p class="ds-muted" style="margin:0.5rem 0 0.75rem;font-size:0.85rem;">Listen directly or open in YouTube Music ({{ wkrp.counts.playlistReadySongs }} playlist-ready cues).</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:0.5rem;">
+        <iframe
+          src="https://www.youtube.com/embed/videoseries?list={{ wkrp.playlistId }}"
+          title="WKRP in Cincinnati Chronological Playlist"
+          style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    </details>
 
     <div class="ds-card" style="margin-top:1rem;overflow-x:auto;">
       <table class="ds-table">
@@ -235,12 +250,12 @@ permalink: /wkrp/music/index.html
       } else {
         inspLink.style.display = 'none';
       }
-      inspEl.hidden = false;
+      inspEl.style.display = "block";
       inspEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   });
 
-  inspClose.addEventListener('click', function () { inspEl.hidden = true; });
+  inspClose.addEventListener('click', function () { inspEl.style.display = "none"; });
   searchInp.addEventListener('input', applySongFilter);
   seasonSel.addEventListener('change', applySongFilter);
   typeSel.addEventListener('change', applySongFilter);
