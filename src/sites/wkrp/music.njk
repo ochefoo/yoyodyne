@@ -1,0 +1,39 @@
+---
+title: "Music & Playlist — WKRP in Cincinnati Archive"
+permalink: /wkrp/music/index.html
+---
+<section class="ds-surface-alt">
+  <div class="ds-card">
+    <span class="ds-badge">88 Originals Default</span>
+    <h1>Music &amp; Chronological Playlist</h1>
+    <p>
+      Connected to YouTube Music playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.stats.matchedTracks }}/{{ wkrp.stats.totalCatalogTracks }} matched).
+    </p>
+    <nav aria-label="WKRP sections">
+      {% for item in wkrp.routes %}
+        <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+    <p>
+      <a class="ds-btn-primary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener">Open YouTube Music Playlist</a>
+    </p>
+    <table class="ds-table">
+      <thead>
+        <tr>
+          <th>Track</th>
+          <th>Artist</th>
+          <th>Catalog Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for track in wkrp.featuredTracks %}
+          <tr>
+            <td>{{ track.title }}</td>
+            <td>{{ track.artist }}</td>
+            <td>{{ track.status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>

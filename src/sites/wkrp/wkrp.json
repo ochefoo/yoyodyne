@@ -2,15 +2,7 @@
   "layout": "base.njk",
   "siteKey": "ochenas",
   "subdomainKey": "wkrp",
-  "siteTitle": "WKRP // Music & Episode Index",
-  "brandMonogram": "WK",
-  "domain": "wkrp.ochenas.com",
-  "ctaLabel": "YT Music Playlist ↗",
-  "ctaHref": "https://music.youtube.com/playlist?list=PLIOdZ41dLaLs",
-  "ctaExternal": true,
-  "nav": [
-    { "label": "← Ochenas Hub", "href": "https://ochenas.com" },
-    { "label": "Song Index", "href": "#songs" },
-    { "label": "DJs & Highlights", "href": "#highlights" }
-  ]
+  "siteDomain": "wkrp.ochenas.com",
+  "siteFolder": "wkrp",
+  "bodyClass": "theme-dark wkrp-site"
 }

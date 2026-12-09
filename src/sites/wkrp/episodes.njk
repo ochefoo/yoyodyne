@@ -1,0 +1,36 @@
+---
+title: "Episodes — WKRP in Cincinnati Archive"
+permalink: /wkrp/episodes/index.html
+---
+<section class="ds-surface-alt">
+  <div class="ds-card">
+    <span class="ds-badge">Episode Guide</span>
+    <h1>Episodes</h1>
+    <p>Episode notes, broadcast context, and original air-date cues.</p>
+    <nav aria-label="WKRP sections">
+      {% for item in wkrp.routes %}
+        <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+    <table class="ds-table">
+      <thead>
+        <tr>
+          <th>Episode</th>
+          <th>Title</th>
+          <th>Notes</th>
+          <th>88 Originals</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ep in wkrp.featuredEpisodes %}
+          <tr>
+            <td>{{ ep.code }}</td>
+            <td>{{ ep.title }}</td>
+            <td>{{ ep.summary }}</td>
+            <td>{% if ep.originalBroadcast %}Yes{% else %}No{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>

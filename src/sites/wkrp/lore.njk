@@ -1,0 +1,21 @@
+---
+title: "Broadcast & Pop-Culture Lore — WKRP in Cincinnati Archive"
+permalink: /wkrp/lore/index.html
+---
+<section class="ds-surface-alt">
+  <div class="ds-card">
+    <span class="ds-badge">Station Lore</span>
+    <h1>Broadcast &amp; Pop-Culture Lore</h1>
+    <p>Background notes on broadcast history, syndication rights, and archive curation.</p>
+    <nav aria-label="WKRP sections">
+      {% for item in wkrp.routes %}
+        <a class="ds-btn-secondary" href="{{ item.path }}">{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+    {% for note in wkrp.loreNotes %}
+      <div class="ds-callout">
+        <strong>{{ note.topic }}:</strong> {{ note.detail }}
+      </div>
+    {% endfor %}
+  </div>
+</section>

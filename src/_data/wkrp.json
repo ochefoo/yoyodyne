@@ -1,0 +1,56 @@
+{
+  "siteTitle": "WKRP in Cincinnati Archive",
+  "tagline": "1260 AM — Music, episode logs, cast notes, and broadcast lore",
+  "playlistId": "PLIPe9tOwQguU",
+  "playlistUrl": "https://music.youtube.com/playlist?list=PLIPe9tOwQguU",
+  "defaultFilter": "88-originals",
+  "stats": {
+    "matchedTracks": 250,
+    "totalCatalogTracks": 253,
+    "remainingManualSwaps": 3
+  },
+  "routes": [
+    { "label": "Overview", "path": "/" },
+    { "label": "Episodes", "path": "/episodes/" },
+    { "label": "Music", "path": "/music/" },
+    { "label": "Lore", "path": "/lore/" }
+  ],
+  "featuredEpisodes": [
+    {
+      "code": "S01E01",
+      "title": "Pilot",
+      "summary": "Andy Travis arrives to shake up a stagnant rock station and reimagines the on-air sound.",
+      "originalBroadcast": true
+    },
+    {
+      "code": "S01E21",
+      "title": "Turkeys Away",
+      "summary": "The Thanksgiving promotion that became television history.",
+      "originalBroadcast": true
+    }
+  ],
+  "featuredTracks": [
+    {
+      "title": "Dogs",
+      "artist": "Pink Floyd",
+      "status": "Matched in playlist PLIPe9tOwQguU",
+      "originalBroadcast": true
+    },
+    {
+      "title": "Superstition",
+      "artist": "Stevie Wonder",
+      "status": "Matched in playlist PLIPe9tOwQguU",
+      "originalBroadcast": true
+    }
+  ],
+  "loreNotes": [
+    {
+      "topic": "88 Originals vs. Syndication",
+      "detail": "Original broadcast airings featured period rock and pop tracks later replaced in many syndication runs due to music licensing."
+    },
+    {
+      "topic": "Manual Track Queue",
+      "detail": "3 remaining tracks from the 253-track index are queued for manual verification and link replacement."
+    }
+  ]
+}
