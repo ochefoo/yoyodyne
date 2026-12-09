@@ -5,11 +5,28 @@
   "siteTitle": "Ochenas // Concert Archive",
   "brandMonogram": "CA",
   "domain": "concerts.ochenas.com",
-  "ctaLabel": "Show Log",
-  "ctaHref": "#shows",
+  "ctaLabel": "All Shows →",
+  "ctaHref": "/shows/",
   "nav": [
-    { "label": "← Ochenas Hub", "href": "https://ochenas.com" },
-    { "label": "Show Log", "href": "#shows" },
-    { "label": "Venues", "href": "#venues" }
+    {
+      "label": "← Ochenas Hub",
+      "href": "https://ochenas.com"
+    },
+    {
+      "label": "Overview",
+      "href": "/"
+    },
+    {
+      "label": "Shows",
+      "href": "/shows/"
+    },
+    {
+      "label": "Venues",
+      "href": "/venues/"
+    },
+    {
+      "label": "Artists",
+      "href": "/artists/"
+    }
   ]
 }
