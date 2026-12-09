@@ -15,23 +15,18 @@ export default {
     const host = (request.headers.get("host") || url.hostname).split(":")[0].toLowerCase();
 
     if (url.pathname.startsWith("/assets/")) {
-      return env.ASSETS.fetch(request);
+      return env.ASSETS.fetch(new Request(new URL(url.pathname, "https://assets.local")));
     }
 
     const prefix = HOST_PREFIX_MAP[host] || "/ochenas";
     let cleanPath = url.pathname;
-    if (cleanPath.endsWith("/")) {
-      cleanPath += "index.html";
-    } else if (!cleanPath.split("/").pop().includes(".")) {
-      cleanPath += "/index.html";
+    if (cleanPath.endsWith("/index.html")) {
+      cleanPath = cleanPath.slice(0, -"index.html".length);
+    } else if (!cleanPath.endsWith("/") && !cleanPath.split("/").pop().includes(".")) {
+      cleanPath += "/";
     }
 
     const targetPath = `${prefix}${cleanPath}`;
-    const assetUrl = new URL(targetPath, url.origin);
-
-    return env.ASSETS.fetch(new Request(assetUrl, {
-      method: request.method,
-      headers: request.headers
-    }));
+    return env.ASSETS.fetch(new Request(new URL(targetPath, "https://assets.local")));
   }
 };

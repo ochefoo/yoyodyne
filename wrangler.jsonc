@@ -5,16 +5,41 @@
   "assets": {
     "directory": "./_site",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash"
   },
   "routes": [
-    { "pattern": "coachwrightrv.com", "custom_domain": true },
-    { "pattern": "www.coachwrightrv.com", "custom_domain": true },
-    { "pattern": "campsilvia.com", "custom_domain": true },
-    { "pattern": "www.campsilvia.com", "custom_domain": true },
-    { "pattern": "ochenas.com", "custom_domain": true },
-    { "pattern": "www.ochenas.com", "custom_domain": true },
-    { "pattern": "wkrp.ochenas.com", "custom_domain": true },
-    { "pattern": "concerts.ochenas.com", "custom_domain": true }
+    {
+      "pattern": "coachwrightrv.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.coachwrightrv.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "campsilvia.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.campsilvia.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "ochenas.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.ochenas.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "wkrp.ochenas.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "concerts.ochenas.com",
+      "custom_domain": true
+    }
   ]
 }
