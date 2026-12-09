@@ -1,0 +1,68 @@
+/* ==========================================================================
+   YOYODYNE PROPULSION SYSTEMS — MULTI-SITE DESIGN SYSTEM TOKENS
+   Domains: coachwrightrv.com | campsilvia.com | *.ochenas.com
+   ========================================================================== */
+
+/* Coachwright RV (coachwrightrv.com) */
+[data-site="coachwright"] {
+  --ds-accent: #C86D2D;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #1E242B;
+  --ds-surface: #F7F4EE;
+  --ds-card: #FFFFFF;
+  --ds-surface-alt: #EFEAE0;
+  --ds-ink: #1A1D20;
+  --ds-ink-muted: #575E66;
+  --ds-border: #D5CEC2;
+  --ds-font-display: 'Bitter', Georgia, serif;
+  --ds-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-radius: 6px;
+  --ds-border-width: 1px;
+}
+
+/* Camp Silvia (campsilvia.com) */
+[data-site="campsilvia"] {
+  --ds-accent: #265C4B;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #8C5E35;
+  --ds-surface: #F4F6F3;
+  --ds-card: #FFFFFF;
+  --ds-surface-alt: #E7ECE6;
+  --ds-ink: #1A2420;
+  --ds-ink-muted: #4E5D56;
+  --ds-border: #C8D3CA;
+  --ds-font-display: 'Fraunces', Georgia, serif;
+  --ds-font-body: 'Inter', system-ui, sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-radius: 10px;
+  --ds-border-width: 1px;
+}
+
+/* Ochenas Hub & Subdomains (Dark Default) */
+[data-site="ochenas"] {
+  --ds-accent: #D9534F;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #38BDF8;
+  --ds-surface: #121619;
+  --ds-card: #1B2126;
+  --ds-surface-alt: #232B32;
+  --ds-ink: #F1F5F9;
+  --ds-ink-muted: #94A3B8;
+  --ds-border: #334155;
+  --ds-font-display: 'Space Grotesk', system-ui, sans-serif;
+  --ds-font-body: 'Inter', system-ui, sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-radius: 4px;
+  --ds-border-width: 1px;
+}
+
+[data-site="ochenas"][data-subdomain="wkrp"] {
+  --ds-accent: #D97706;
+  --ds-secondary: #292524;
+}
+
+[data-site="ochenas"][data-subdomain="concerts"] {
+  --ds-accent: #8B5CF6;
+  --ds-secondary: #312E81;
+}
