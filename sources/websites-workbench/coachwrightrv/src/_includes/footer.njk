@@ -1,0 +1,21 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand"><strong>{{ site.name }}</strong></p>
+      <p class="muted">{{ site.tagline }}. Mobile diagnostics, repairs, and tech-forward upfits based near Ellenboro, NC.</p>
+      <p class="muted">Direct: <a href="{{ site.phoneHref }}">{{ site.phoneDisplay }}</a> &middot; <a href="{{ site.smsHref }}">Send a text</a></p>
+    </div>
+
+    <div>
+      <p class="footer-heading">Our Other Sites</p>
+      <ul class="footer-links">
+        {% for other in site.otherSites %}
+          <li>
+            <a href="{{ other.url }}">{{ other.name }}</a>
+            <span class="muted"> &mdash; {{ other.note }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</footer>

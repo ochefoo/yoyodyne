@@ -1,0 +1,19 @@
+{
+  "name": "Coachwright RV",
+  "tagline": "Modern RV Craftsmanship & Mobile Repair",
+  "phoneDisplay": "(828) 555-0190",
+  "phoneHref": "tel:+18285550190",
+  "smsHref": "sms:+18285550190",
+  "nav": [
+    { "label": "Services", "url": "/services/" },
+    { "label": "Request a Quote", "url": "/quote/" },
+    { "label": "Service Area", "url": "/service-area/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "FAQ", "url": "/faq/" },
+    { "label": "Contact", "url": "/contact/" }
+  ],
+  "otherSites": [
+    { "name": "Camp Silvia", "url": "https://campsilvia.com", "note": "Small campground (2027)" },
+    { "name": "ochenas.com", "url": "https://ochenas.com", "note": "Personal log & projects" }
+  ]
+}

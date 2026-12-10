@@ -1,0 +1,58 @@
+---
+layout: base.njk
+title: Service Area
+---
+
+<span class="badge">Drive-Time Coverage</span>
+
+<h1>Service Area</h1>
+<p class="lead">{{ serviceArea.methodNote }}</p>
+<p class="muted">Base corridor: {{ serviceArea.originLabel }}. Exact street address is kept private—dispatch is coordinated by phone or text.</p>
+
+<div class="callout">
+  <strong>Urgent breakdown?</strong> Call <a href="{{ site.phoneHref }}">{{ site.phoneDisplay }}</a> or <a href="{{ site.smsHref }}">text dispatch</a> directly with your town, rig type, and symptom.
+</div>
+
+{% for zone in serviceArea.zones %}
+  <section class="zone-section" id="{{ zone.id }}">
+    <div class="zone-header">
+      <div>
+        <h2>{{ zone.name }} &mdash; {{ zone.summary }}</h2>
+        <p class="zone-fee"><strong>{{ zone.travelFeeLabel }}</strong></p>
+      </div>
+    </div>
+
+    {% if zone.towns and zone.towns.length > 0 %}
+      <div class="table-wrap">
+        <table class="zone-table">
+          <thead>
+            <tr>
+              <th scope="col">Town</th>
+              <th scope="col">Google Drive Time</th>
+              <th scope="col">Truck Time (+25%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for town in zone.towns %}
+              <tr>
+                <td>{{ town.name }}</td>
+                <td>{{ town.googleMin }} min</td>
+                <td>{{ town.truckMin }} min</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">Evaluated on a case-by-case basis after a phone call depending on schedule, rig issue, and corridor routing.</p>
+    {% endif %}
+  </section>
+{% endfor %}
+
+<section class="zone-notes">
+  <h2>Additional Coverage Notes</h2>
+  <ul>
+    <li><strong>Corridors &amp; nearby towns not yet timed:</strong> I-85, US-74, and US-221 breakdown corridors, plus towns north and east (such as Kings Mountain, Lincolnton, and Marion) and Spartanburg, SC.</li>
+    <li><strong>South Carolina work:</strong> Business registration and insurance requirements for paid work in South Carolina (such as Gaffney) are under verification.</li>
+  </ul>
+</section>

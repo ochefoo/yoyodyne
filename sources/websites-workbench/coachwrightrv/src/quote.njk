@@ -1,0 +1,164 @@
+---
+layout: base.njk
+title: Request a Quote
+---
+
+<span class="badge">Project &amp; General Inquiries</span>
+<h1>Request a Quote</h1>
+<p class="lead">Use this form for planned upfits, solar/battery projects, connected-device installations, or non-urgent service inquiries. Quotes and payment are handled directly on site.</p>
+
+<div class="callout">
+  <strong>Urgent breakdown?</strong> Phone and text are the fastest front door. Call <a href="{{ site.phoneHref }}">{{ site.phoneDisplay }}</a> or <a href="{{ site.smsHref }}">text dispatch</a> instead of waiting on email.
+</div>
+
+<!-- Replace FORM_ENDPOINT_URL when Web3Forms / Formspree / Cloudflare Worker endpoint is finalized -->
+<form class="quote-form" action="https://example.invalid/form-placeholder" method="POST">
+  <div class="form-row">
+    <label for="name">Your Name <span aria-hidden="true">*</span></label>
+    <input id="name" name="name" type="text" required autocomplete="name">
+  </div>
+
+  <div class="form-row">
+    <label for="contact">Best Phone Number or Email <span aria-hidden="true">*</span></label>
+    <input id="contact" name="contact" type="text" required placeholder="(828) 555-0100 or name@example.com">
+  </div>
+
+  <div class="form-row">
+    <label for="location">Town or Campground Location</label>
+    <input id="location" name="location" type="text" placeholder="e.g., Forest City, Lake Lure, Shelby">
+  </div>
+
+  <div class="form-row">
+    <label for="inquiryType">Inquiry Type</label>
+    <select id="inquiryType" name="inquiryType">
+      <option value="upfit">Upfitting / Solar &amp; Battery / Connected Gear</option>
+      <option value="repair">Non-Urgent Repair / Diagnostics</option>
+      <option value="general">General Question</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label for="rig">RV Year, Make &amp; Model</label>
+    <input id="rig" name="rig" type="text" placeholder="e.g., 2022 Grand Design Imagine 2400BH">
+  </div>
+
+  <div class="form-row">
+    <label for="description">Project Goals or Issue Description <span aria-hidden="true">*</span></label>
+
+cd /c/Users/jon/Desktop/Websites/coachwrightrv
+
+cat << 'EOF' >> src/css/tokens.css
+
+/* Prose, Hero, Cards, Forms, & FAQ */
+.prose {
+  max-width: var(--prosew);
+}
+
+.hero {
+  padding: 1rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin: 0.65rem 0 0.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.section-block {
+  margin-top: 2.25rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.15rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.quote-form {
+  max-width: 38rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.form-row label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-color: var(--accent);
+}
+
+.form-note {
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+.faq-list {
+  max-width: var(--prosew);
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+}
+
+.faq-item summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin-bottom: 0;
+}

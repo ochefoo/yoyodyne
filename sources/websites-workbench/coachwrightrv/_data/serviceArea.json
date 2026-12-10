@@ -1,0 +1,46 @@
+{
+  "originLabel": "Ellenboro, NC (Foothills & Mountain Corridor)",
+  "publishAddress": false,
+  "methodNote": "Calculated using Google Maps drive time plus a 25% truck buffer for winding roads and elevation.",
+  "zones": [
+    {
+      "id": "zone-1",
+      "name": "Zone 1",
+      "maxTruckMinutes": 45,
+      "travelFeeLabel": "Travel included in service call fee",
+      "summary": "Up to 45 truck-minutes (9 towns)",
+      "towns": [
+        { "name": "Bostic, NC", "googleMin": 21, "truckMin": 26 },
+        { "name": "Mooresboro, NC", "googleMin": 22, "truckMin": 28 },
+        { "name": "Forest City, NC", "googleMin": 26, "truckMin": 33 },
+        { "name": "Shelby, NC", "googleMin": 27, "truckMin": 34 },
+        { "name": "Boiling Springs, NC", "googleMin": 29, "truckMin": 36 },
+        { "name": "Cliffside, NC", "googleMin": 31, "truckMin": 39 },
+        { "name": "Spindale, NC", "googleMin": 32, "truckMin": 40 },
+        { "name": "Rutherfordton, NC", "googleMin": 34, "truckMin": 43 },
+        { "name": "Cherryville, NC", "googleMin": 36, "truckMin": 45 }
+      ]
+    },
+    {
+      "id": "zone-2",
+      "name": "Zone 2",
+      "minTruckMinutes": 46,
+      "maxTruckMinutes": 90,
+      "travelFeeLabel": "$20 travel charge",
+      "summary": "46–90 truck-minutes",
+      "towns": [
+        { "name": "Gaffney, SC", "googleMin": 51, "truckMin": 64 },
+        { "name": "Lake Lure, NC", "googleMin": 60, "truckMin": 75 },
+        { "name": "Chimney Rock, NC", "googleMin": 67, "truckMin": 84 }
+      ]
+    },
+    {
+      "id": "zone-3",
+      "name": "Zone 3",
+      "minTruckMinutes": 91,
+      "travelFeeLabel": "Case by case after a call",
+      "summary": "Beyond 90 truck-minutes",
+      "towns": []
+    }
+  ]
+}

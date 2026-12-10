@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | {{ site.name }}</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+  </head>
+  <body>
+    {% include "header.njk" %}
+
+    <main id="main" class="container page-main">
+      {{ content | safe }}
+    </main>
+
+    {% include "footer.njk" %}
+    {% include "mobile-bar.njk" %}
+  </body>
+</html>
