@@ -15,6 +15,7 @@
     { "pattern": "ochenas.com", "custom_domain": true },
     { "pattern": "www.ochenas.com", "custom_domain": true },
     { "pattern": "wkrp.ochenas.com", "custom_domain": true },
-    { "pattern": "concerts.ochenas.com", "custom_domain": true }
+    { "pattern": "concerts.ochenas.com", "custom_domain": true },
+    { "pattern": "werkstatt.ochenas.com", "custom_domain": true },
   ]
 }

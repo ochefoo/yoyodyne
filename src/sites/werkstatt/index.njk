@@ -1,0 +1,1317 @@
+{% raw %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brooks Creek 3D Structural &amp; Under-Grade Plumbing Viewer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0b1120;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f8fafc;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body>
+  <!-- 3D WebGL Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- Top-Left Title & Layer Toggle HUD -->
+  <div class="fixed top-3 left-3 z-20 w-80 max-w-[calc(100vw-1.5rem)] glass-panel rounded-2xl p-3.5 text-xs select-none">
+    <div class="flex items-center justify-between gap-2 mb-1">
+      <div>
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-sky-400">Ochenas Project &bull; 504 Brooks Creek</div>
+        <h1 class="text-sm font-bold text-slate-100 leading-tight">40'&times;50' Steel + ADU + XPS &amp; Plumbing</h1>
+      </div>
+      <button id="toggle-hud-btn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-medium transition">
+        Hide
+      </button>
+    </div>
+
+    <div id="hud-body" class="mt-2.5 space-y-2.5 max-h-[calc(100vh-9.5rem)] overflow-y-auto pr-1">
+      <!-- Projection Mode Toggle -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2 flex items-center justify-between gap-1.5">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 pl-1">Projection</span>
+        <div class="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
+          <button id="btn-persp" class="proj-btn px-2.5 py-1 rounded-md bg-sky-600 text-white font-semibold text-[11px] transition">
+            3D Persp
+          </button>
+          <button id="btn-ortho" class="proj-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition">
+            Ortho (Plan/Elev)
+          </button>
+        </div>
+      </div>
+
+      <!-- Layer Controls -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Structural, XPS &amp; MEP Layers</div>
+        <div id="layer-toggles" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Camera Presets -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Camera Views</span>
+          <span id="proj-badge" class="text-[10px] text-sky-400 font-medium">Perspective</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-cam="iso" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+            SE Isometric
+          </button>
+          <button data-cam="plumbing" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/30 hover:border-emerald-500/50 border border-slate-700 text-emerald-300 font-medium transition text-left">
+            ADU &amp; XPS Detail
+          </button>
+          <button data-cam="plan" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+            Plan (Top)
+          </button>
+          <button data-cam="south" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+            South (Entry)
+          </button>
+          <button data-cam="north" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+            North (Back)
+          </button>
+          <button data-cam="west" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+            West (Gable)
+          </button>
+          <button data-cam="east" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left col-span-2">
+            East (Gable Elevation)
+          </button>
+        </div>
+      </div>
+
+      <!-- Coordinate Legend -->
+      <div class="bg-slate-900/70 border border-slate-800/80 rounded-xl p-2.5 text-[11px] text-slate-300 space-y-1">
+        <div class="font-semibold text-slate-200">Verified Envelope &amp; Plumbing (10/27 Plan):</div>
+        <div>&bull; <span class="text-sky-400">20'-3" &times; 20'-0" Interior:</span> Wet wall CL locked @ 21'-1.5"; W studs on 2" XPS</div>
+        <div>&bull; <span class="text-emerald-400">DWV + Cleanout:</span> Bell @ 36.5',-12'; RV @ 49',-1'; CO @ 23.5',+1' (Due S)</div>
+        <div>&bull; <span class="text-pink-400">2" XPS Envelope:</span> N/W/S/E walls + sloped N lid (plate @ 8'-11.5")</div>
+        <div>&bull; <span class="text-rose-400">ADU Floor (+3-3/8"):</span> 1.5" XPS + 3/4" T&amp;G + 1/2" PEX + DITRA + Tile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Center Hover / Click Inspection Pill -->
+  <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-1.5rem)] glass-panel rounded-full px-4 py-2 text-xs flex items-center gap-2.5 pointer-events-none">
+    <span id="inspect-dot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+    <span id="inspect-label" class="font-medium text-slate-100 truncate">Hover or tap any member, pipe, XPS panel, or stub to inspect</span>
+  </div>
+
+  <script>
+    // ========================================================================
+    // 1. MASTER COORDINATE & BUILDING SPECIFICATION (X: 0->50', Z: 0->-40')
+    // ========================================================================
+    var BUILDING_SPEC = {
+      mainWidthX: 50.0,
+      mainDepthZ: 40.0,
+      eaveHeightY: 12.0,
+      roofPitch: 0.5, // 6:12
+      peakHeightY: 22.0,
+      frameSpacingZ: 4.0,
+      frameStationsX: [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 50],
+      plumbingUnderGrade: {
+        dwvSewer: [
+          {
+            id: "DWV-MAIN",
+            dia: 4.0 / 12,
+            pts: [
+              [21.125, -1.55, -37.5],
+              [21.125, -1.70, -34.0],
+              [21.125, -1.85, -26.5],
+              [21.125, -1.98, -18.5],
+              [23.5, -2.18, -8.0],
+              [23.5, -2.30, -1.0],
+              [23.5, -2.35, 1.0]
+            ],
+            label: "4\" PVC Main DWV Trunk (Wet Wall CL @ X=21'-1.5\" -> South Cleanout @ X=23'-6\", Z=+1'-0\")"
+          },
+          {
+            id: "DWV-SEPTIC",
+            dia: 4.0 / 12,
+            pts: [
+              [23.5, -2.35, 1.0],
+              [23.5, -2.75, 14.0]
+            ],
+            label: "4\" PVC Main Septic Exit Line (Due South from Exterior Cleanout @ X=23'-6\")"
+          },
+          {
+            id: "DWV-WC",
+            dia: 3.0 / 12,
+            pts: [
+              [14.167, -1.30, -37.5],
+              [18.0, -1.42, -37.5],
+              [21.125, -1.55, -37.5]
+            ],
+            label: "3\" PVC Toilet Branch (X=14'-2\", Z=-37'-6\" [1'-8\" S of Inner Metal Leg Face @ -39'-2\"])"
+          },
+          {
+            id: "DWV-SHW",
+            dia: 2.0 / 12,
+            pts: [
+              [19.958, -1.25, -37.167],
+              [21.125, -1.55, -37.5]
+            ],
+            label: "2\" PVC Shower Drain & P-Trap (X=19'-11 1/2\" [5'-9.5\" E of Toilet], Z=-37'-2\" [2'-0\" S of Inner Metal Leg Face @ -39'-2\"])"
+          },
+          {
+            id: "DWV-WET1",
+            dia: 2.0 / 12,
+            pts: [
+              [21.125, -1.70, -34.0],
+              [21.125, -0.4, -34.0]
+            ],
+            label: "2\" Wet-Wall Riser #1 (6'-0\" off North Edge @ X=21'-1.5\", Z=-34'-0\")"
+          },
+          {
+            id: "DWV-WET2",
+            dia: 2.0 / 12,
+            pts: [
+              [21.125, -1.85, -26.5],
+              [21.125, -0.4, -26.5]
+            ],
+            label: "2\" Wet-Wall Riser #2 (13'-6\" off North Edge @ X=21'-1.5\", Z=-26'-6\")"
+          },
+          {
+            id: "DWV-BELL",
+            dia: 3.0 / 12,
+            pts: [
+              [36.5, -1.55, -12.0],
+              [30.0, -1.88, -9.8],
+              [23.5, -2.18, -8.0]
+            ],
+            label: "3\" Branch from 9\" Bell Trap Floor Drain (X=36'-6\" [10'-6\" E of 26'], Z=-12'-0\" off S Edge)"
+          },
+          {
+            id: "DWV-RV",
+            dia: 3.0 / 12,
+            pts: [
+              [49.0, -1.50, -1.0],
+              [23.5, -2.30, -1.0]
+            ],
+            label: "3\" Sewer Branch for RV Hookup (Due E/W Within Building Footprint @ Z=-1'-0\" -> Main Trunk @ X=23'-6\")"
+          }
+        ],
+        waterSupply: [
+          {
+            id: "WTR-MAIN",
+            dia: 1.0 / 12,
+            pts: [
+              [53.5, -2.10, -39.0],
+              [49.333, -1.90, -39.0],
+              [49.333, -0.4, -39.0]
+            ],
+            label: "1\" Potable Water Inlet Sleeve (NE Corner Aligned Along East Wall @ X=49'-4\", Z=-39'-0\", Exits Due East)"
+          },
+          {
+            id: "GAS-PROPANE",
+            dia: 0.75 / 12,
+            pts: [
+              [53.5, -1.75, -38.25],
+              [49.333, -1.60, -38.25],
+              [49.333, -0.4, -38.25]
+            ],
+            label: "3/4\" Propane Inlet Manifold Sleeve (NE Corner Aligned Along East Wall @ X=49'-4\", Z=-38'-3\", Exits Due East)"
+          }
+        ],
+        stubUps: [
+          { id: "STUB-WC", x: 14.167, z: -37.5, botY: -1.30, topY: 0.45, color: 0x22c55e, label: "3\" Toilet Stub-Up (X=14'-2\", Z=-37'-6\" [1'-8\" S of Inner Metal Leg Face @ -39'-2\"])" },
+          { id: "STUB-SHW", x: 19.958, z: -37.167, botY: -1.25, topY: 0.25, color: 0x06b6d4, label: "2\" Shower Drain Stub-Up (X=19'-11 1/2\" [5'-9.5\" E of Toilet], Z=-37'-2\" [2'-0\" S of Inner Metal Leg Face @ -39'-2\"])" },
+          { id: "STUB-WET1", x: 21.125, z: -34.0, botY: -1.70, topY: 1.4, color: 0x4ade80, label: "2\" Wet-Wall Riser #1 (6'-0\" off N Edge @ CL X=21'-1.5\", Z=-34'-0\")" },
+          { id: "STUB-WET2", x: 21.125, z: -26.5, botY: -1.85, topY: 1.4, color: 0x4ade80, label: "2\" Wet-Wall Riser #2 (13'-6\" off N Edge @ CL X=21'-1.5\", Z=-26'-6\")" },
+          { id: "STUB-BELL", x: 36.5, z: -12.0, botY: -1.55, topY: 0.02, color: 0x10b981, label: "9\" Bell Trap Floor Drain (X=36'-6\" [10'-6\" E of 26'], Z=-12'-0\" off S Edge)" },
+          { id: "STUB-RV", x: 49.0, z: -1.0, botY: -1.50, topY: 0.35, color: 0x22c55e, label: "3\" Sewer Stub for RV Hookup (1'-0\" off East & South Walls @ X=49'-0\", Z=-1'-0\")" },
+          { id: "STUB-CO", x: 23.5, z: 1.0, botY: -2.35, topY: 0.25, color: 0xfacc15, label: "Exterior Sewer Cleanout (South Wall @ X=23'-6\", Z=+1'-0\", Septic Exit Due South)" },
+          { id: "STUB-WTR", x: 49.333, z: -39.0, botY: -1.90, topY: 1.4, color: 0x38bdf8, label: "1\" Potable Water Inlet Stub (Aligned Along East Wall @ X=49'-4\", Z=-39'-0\", Exits East)" },
+          { id: "STUB-GAS", x: 49.333, z: -38.25, botY: -1.60, topY: 1.4, color: 0xeab308, label: "3/4\" Propane Inlet Stub (Aligned Along East Wall @ X=49'-4\", Z=-38'-3\", Exits East)" }
+        ]
+      },
+      hydronicFloor: {
+        xMin: 0.604,
+        xMax: 20.854,
+        zMin: -38.667,
+        zMax: -18.667,
+        xpsThick: 1.5 / 12,
+        subfloorThick: 0.75 / 12,
+        panelThick: 0.5 / 12,
+        ditraThick: 0.125 / 12,
+        tileThick: 0.5 / 12,
+        showerRecess: { x1: 15.854, x2: 20.854, z1: -38.667, z2: -36.0 },
+        manifold: {
+          x: 22.8,
+          y: 4.5,
+          z: -38.82,
+          label: "2-Loop Stainless Hydronic + Boiler/Solar Manifold (Mounted on North 2\" XPS Face @ X=22'-9.6\")"
+        }
+      },
+      aduSills: {
+        plates: [
+          { x1: 0.271, z1: -38.854, x2: 20.896, z2: -38.854, w: 3.5 / 12, color: 0xf59e0b, label: "North ADU 2x4 Double Sill (CL Z=-38'-10 1/4\", Tight Against 2\" XPS)" },
+          { x1: 0.271, z1: -18.479, x2: 21.354, z2: -18.479, w: 3.5 / 12, color: 0xf59e0b, label: "South ADU 2x4 Double Sill (CL Z=-18'-5 3/4\" -> Exact 20'-0\" N-S Interior)" },
+          { x1: 0.417, z1: -38.708, x2: 0.417, z2: -31.5, w: 3.5 / 12, color: 0xf59e0b, label: "West ADU 2x4 Double Sill North Run (CL X=0'-5\", Tight Against 2\" XPS)" },
+          { x1: 0.417, z1: -28.5, x2: 0.417, z2: -18.625, w: 3.5 / 12, color: 0xf59e0b, label: "West ADU 2x4 Double Sill South Run (CL X=0'-5\", Tight Against 2\" XPS)" },
+          { x1: 21.125, z1: -38.708, x2: 21.125, z2: -18.333, w: 5.5 / 12, color: 0xd97706, label: "East 2x6 Wet-Wall Double Sill (Locked CL @ X=21'-1.5\" per Plumber Plan)" },
+          { x1: 12.896, z1: -31.0, x2: 20.896, z2: -31.0, w: 3.5 / 12, color: 0x14b8a6, label: "8'x8' Bath/Kitchen Peninsula 2x4 Wing-Wall Sill (Z=-31'-0\")" },
+          { x1: 21.563, z1: -34.0, x2: 24.563, z2: -34.0, w: 3.5 / 12, color: 0x14b8a6, label: "Utility Alcove #1 Wing-Wall Sill (Ties into East 2\" XPS + Drywall @ X=21'-6 3/4\")" },
+          { x1: 21.563, z1: -26.5, x2: 24.563, z2: -26.5, w: 3.5 / 12, color: 0x14b8a6, label: "Utility Alcove #2 Wing-Wall Sill (Ties into East 2\" XPS + Drywall @ X=21'-6 3/4\")" },
+          { x1: 21.563, z1: -18.479, x2: 24.563, z2: -18.479, w: 3.5 / 12, color: 0x14b8a6, label: "Utility Alcove #3 Freezer Wing-Wall Sill (Flush w/ South ADU Exterior @ Z=-18'-5 3/4\")" }
+        ],
+        doorOpenings: [
+          { x1: 0.417, z1: -31.5, x2: 0.417, z2: -28.5, headY: 7.0, label: "RO-EGRESS: 36\" West Egress Door Opening (Header @ +7'-0\" Above Slab)" },
+          { x1: 8.0, z1: -18.479, x2: 14.0, z2: -18.479, headY: 7.0, label: "RO-FRENCH: 72\" South French Door Opening (Header @ +7'-0\" Above Slab)" }
+        ]
+      }
+    };
+
+    // ========================================================================
+    // 1B. THREE.JS SCENE, CAMERAS, RENDERER & LAYER GROUPS
+    // ========================================================================
+    var container = document.getElementById('canvas-container');
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1120);
+    scene.fog = new THREE.FogExp2(0x0b1120, 0.0028);
+
+    var perspCamera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.5, 600);
+    var frustumHalfH = 36;
+    var aspect = window.innerWidth / window.innerHeight;
+    var orthoCamera = new THREE.OrthographicCamera(
+      -frustumHalfH * aspect, frustumHalfH * aspect, frustumHalfH, -frustumHalfH, -200, 600
+    );
+    var activeCamera = perspCamera;
+    var isOrtho = false;
+    var currentViewKey = 'iso';
+
+    var renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    var controls = new THREE.OrbitControls(activeCamera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxDistance = 260;
+    controls.target.set(24, 6, -18);
+    perspCamera.position.set(78, 52, 46);
+    controls.update();
+
+    // Lighting & Ground Reference Grid
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.72));
+    var dirLight1 = new THREE.DirectionalLight(0xffffff, 0.85);
+    dirLight1.position.set(65, 95, 55);
+    dirLight1.castShadow = true;
+    scene.add(dirLight1);
+    var dirLight2 = new THREE.DirectionalLight(0x93c5fd, 0.42);
+    dirLight2.position.set(-55, 45, -60);
+    scene.add(dirLight2);
+
+    var gridHelper = new THREE.GridHelper(140, 70, 0x334155, 0x1e293b);
+    gridHelper.position.set(22, -0.52, -18);
+    scene.add(gridHelper);
+
+    var inspectables = [];
+
+    // Layer Groups
+    var gSlab      = new THREE.Group();
+    var gPlumbing  = new THREE.Group();
+    var gHydronic  = new THREE.Group();
+    var gPlanRef   = new THREE.Group();
+    var gAduFrame  = new THREE.Group();
+    var gXpsWall   = new THREE.Group();
+    var gMainSteel = new THREE.Group();
+    var gEndWalls  = new THREE.Group();
+    var gLeanTos   = new THREE.Group();
+    var gShell     = new THREE.Group();
+
+    // Default visibility: Slab, Plumbing, Hydronic, Double Sill, ADU Framing, 2" XPS, and JCMT Main Steel active
+    gSlab.visible      = true;
+    gPlumbing.visible  = true;
+    gHydronic.visible  = true;
+    gPlanRef.visible   = true;
+    gAduFrame.visible  = true;
+    gXpsWall.visible   = true;
+    gMainSteel.visible = true;
+    gEndWalls.visible  = false;
+    gLeanTos.visible   = false;
+    gShell.visible     = false;
+
+    scene.add(gSlab, gPlumbing, gHydronic, gPlanRef, gAduFrame, gXpsWall, gMainSteel, gEndWalls, gLeanTos, gShell);
+
+    var layerDefs = [
+      { name: "Monolithic Slab & -1\" Aprons", group: gSlab, color: "#64748b" },
+      { name: "Under-Grade Plumbing & Stubs", group: gPlumbing, color: "#22c55e" },
+      { name: "ADU 3-3/8\" Hydronic + Tile", group: gHydronic, color: "#f43f5e" },
+      { name: "ADU Double Sill (3\") & ROs", group: gPlanRef, color: "#f59e0b" },
+      { name: "ADU Framing (12' Walls & Box Trusses)", group: gAduFrame, color: "#eab308" },
+      { name: "2\" Continuous XPS Thermal Break", group: gXpsWall, color: "#ec4899" },
+      { name: "Main 12ga Laced Steel Frames (JCMT)", group: gMainSteel, color: "#38bdf8" },
+      { name: "End-Wall Framing, Girts & Openings", group: gEndWalls, color: "#818cf8" },
+      { name: "Wrapping 8' Lean-Tos (3:12 + Hip)", group: gLeanTos, color: "#c084fc" },
+      { name: "Translucent Cladding & 6:12 Roof", group: gShell, color: "#7dd3fc" }
+    ];
+
+    // ========================================================================
+    // 1C. GEOMETRY BUILDER HELPERS
+    // ========================================================================
+    function addTube(group, p1Arr, p2Arr, thick, mat, label) {
+      var p1 = new THREE.Vector3(p1Arr[0], p1Arr[1], p1Arr[2]);
+      var p2 = new THREE.Vector3(p2Arr[0], p2Arr[1], p2Arr[2]);
+      var dir = new THREE.Vector3().subVectors(p2, p1);
+      var len = dir.length();
+      if (len < 0.001) return null;
+      var geo = new THREE.BoxGeometry(thick, len, thick);
+      var mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(p1).addScaledVector(dir, 0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      if (label) {
+        mesh.userData.label = label;
+        inspectables.push(mesh);
+      }
+      group.add(mesh);
+      return mesh;
+    }
+
+    function addCylinderPipe(group, ptsArr, radius, mat, label) {
+      for (var i = 0; i < ptsArr.length - 1; i++) {
+        var p1 = new THREE.Vector3(ptsArr[i][0], ptsArr[i][1], ptsArr[i][2]);
+        var p2 = new THREE.Vector3(ptsArr[i + 1][0], ptsArr[i + 1][1], ptsArr[i + 1][2]);
+        var dir = new THREE.Vector3().subVectors(p2, p1);
+        var len = dir.length();
+        if (len < 0.001) continue;
+        var geo = new THREE.CylinderGeometry(radius, radius, len, 14);
+        var mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(p1).addScaledVector(dir, 0.5);
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+        if (label) {
+          mesh.userData.label = label;
+          inspectables.push(mesh);
+        }
+        group.add(mesh);
+      }
+      for (var j = 1; j < ptsArr.length - 1; j++) {
+        var joint = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.18, 12, 12), mat);
+        joint.position.set(ptsArr[j][0], ptsArr[j][1], ptsArr[j][2]);
+        if (label) {
+          joint.userData.label = label;
+          inspectables.push(joint);
+        }
+        group.add(joint);
+      }
+    }
+
+    // ========================================================================
+    // 1D. JCMT-COMPLIANT 12GA STEEL FRAMES, END WALLS & WRAPPING LEAN-TOS
+    // ========================================================================
+    (function buildJcmtSteelStructure() {
+      var mainMat   = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.65, roughness: 0.3 });
+      var chordMat  = new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.6, roughness: 0.35 });
+      var braceMat  = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, metalness: 0.5, roughness: 0.4 });
+      var endMat    = new THREE.MeshStandardMaterial({ color: 0x818cf8, metalness: 0.55, roughness: 0.35 });
+      var leanMat   = new THREE.MeshStandardMaterial({ color: 0xc084fc, metalness: 0.55, roughness: 0.35 });
+      var purlinMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7, roughness: 0.3 });
+      var t = 2.5 / 12; // 2.5" x 2.5" 12ga HSS steel tube
+
+      // Continuous 2.5"x2.5" Perimeter Base Rails (Sheet S7J)
+      addTube(gMainSteel, [0, t / 2, -40 + t / 2], [50, t / 2, -40 + t / 2], t, mainMat, "North Continuous 2.5\"x2.5\" Steel Base Rail (Sheet S7J)");
+      addTube(gMainSteel, [0, t / 2, -t / 2], [50, t / 2, -t / 2], t, mainMat, "South Continuous 2.5\"x2.5\" Steel Base Rail (Sheet S7J)");
+      addTube(gEndWalls, [t / 2, t / 2, -40], [t / 2, t / 2, 0], t, endMat, "West Gable End-Wall Continuous 2.5\" Steel Base Rail (Sheet S7J)");
+      addTube(gEndWalls, [50 - t / 2, t / 2, -40], [50 - t / 2, t / 2, 0], t, endMat, "East Gable End-Wall Continuous 2.5\" Steel Base Rail (Sheet S7J)");
+
+      // True 10" Out-to-Out Laced Column (7.5" CL-to-CL, 1'-8" max horizontal rungs - Sheet S6F)
+      function addLacedColumn(x, zOuter, zInner, h, label) {
+        addTube(gMainSteel, [x, t, zOuter], [x, h, zOuter], t, mainMat, label + " (Outer 12ga Chord)");
+        addTube(gMainSteel, [x, t, zInner], [x, h, zInner], t, mainMat, label + " (Inner 12ga Chord, 10\" Out-to-Out)");
+        var rungStep = 1.667; // 1'-8" (20") max O.C. per Sheet S6F
+        for (var y = 1.5; y <= h - 0.3; y += rungStep) {
+          addTube(gMainSteel, [x, y, zOuter], [x, y, zInner], t * 0.85, chordMat, label + " Horizontal Lacing Rung (20\" Max OC, Sheet S6F)");
+        }
+      }
+
+      // Main 6:12 Frames @ 4'-0" O.C. (14 Stations: X = 0' to 50')
+      BUILDING_SPEC.frameStationsX.forEach(function (x, idx) {
+        var fLabel = "Frame #" + (idx + 1) + " @ X=" + x + "'-0\" (12ga Box-Eave 6:12)";
+        var zNOut = -40 + t / 2, zNIn = -39.167 + t / 2; // Inner steel face exactly at Z = -39'-2"
+        var zSOut = -t / 2,      zSIn = -0.833 - t / 2;
+
+        // 10" Out-to-Out Laced Columns
+        addLacedColumn(x, zNOut, zNIn, 12.0, fLabel + " North Laced Column");
+        addLacedColumn(x, zSOut, zSIn, 12.0, fLabel + " South Laced Column");
+
+        // 6:12 Laced Roof Rafters (Top Chord + Bottom Chord 10" below + 6" Eave Overhang)
+        var dOut = 0.72; // 10" vertical offset on 6:12 slope
+        addTube(gMainSteel, [x, 11.75, 0.5], [x, 22.0, -20.0], t, mainMat, fLabel + " South Top Rafter Chord (6:12 + 6\" Eave)");
+        addTube(gMainSteel, [x, 12.0 - dOut, 0], [x, 22.0 - dOut, -20.0], t, chordMat, fLabel + " South Bottom Rafter Chord");
+        addTube(gMainSteel, [x, 11.75, -40.5], [x, 22.0, -20.0], t, mainMat, fLabel + " North Top Rafter Chord (6:12 + 6\" Eave)");
+        addTube(gMainSteel, [x, 12.0 - dOut, -40.0], [x, 22.0 - dOut, -20.0], t, chordMat, fLabel + " North Bottom Rafter Chord");
+
+        // Rafter Web Lacing Rungs
+        for (var rz = 2.0; rz <= 18.0; rz += 2.5) {
+          var yTopS = 12.0 + 0.5 * rz;
+          addTube(gMainSteel, [x, yTopS, -rz], [x, yTopS - dOut, -rz], t * 0.8, chordMat, fLabel + " Rafter Web Rung");
+          addTube(gMainSteel, [x, yTopS, -40.0 + rz], [x, yTopS - dOut, -40.0 + rz], t * 0.8, chordMat, fLabel + " Rafter Web Rung");
+        }
+
+        // Sheet S5C & S13: 26'-0" Horizontal Truss Tie Flush w/ Bottom Chord @ Y = 15'-6" (Z = -7'-0" to -33'-0")
+        var tieY = 15.5 - dOut;
+        addTube(gMainSteel, [x, tieY, -7.0], [x, tieY, -33.0], t, chordMat, fLabel + " 26'-0\" Horizontal Truss Tie @ Y=15'-6\" (Sheet S5C/S13)");
+        // Center King Post (Detail 2/S13 & 4/S13) + Diagonal Web Struts (Detail 3/S13)
+        addTube(gMainSteel, [x, tieY, -20.0], [x, 22.0 - dOut, -20.0], t * 0.9, braceMat, fLabel + " Center King Post (Sheet S13)");
+        addTube(gMainSteel, [x, tieY, -20.0], [x, 18.5 - dOut, -13.0], t * 0.85, braceMat, fLabel + " Diagonal Truss Web Strut (Detail 3/S13)");
+        addTube(gMainSteel, [x, tieY, -20.0], [x, 18.5 - dOut, -27.0], t * 0.85, braceMat, fLabel + " Diagonal Truss Web Strut (Detail 3/S13)");
+
+        // Sheet S6F: 4'-0" 18ga U-Channel Knee Braces @ 45 deg Attached to Inner Column Face @ Y = 9'-2"
+        addTube(gMainSteel, [x, 9.167, zNIn], [x, 13.0 - dOut, -36.333], 0.14, braceMat, fLabel + " North 4'-0\" 45° Knee Brace (Inner Column Y=9'-2\" -> Rafter, Sheet S6F)");
+        addTube(gMainSteel, [x, 9.167, zSIn], [x, 13.0 - dOut, -3.667], 0.14, braceMat, fLabel + " South 4'-0\" 45° Knee Brace (Inner Column Y=9'-2\" -> Rafter, Sheet S6F)");
+      });
+
+      // Sheet S16B: Horizontal Sidewall Tube Girts (5'-0" Max OC @ Y = 5' & 10') + Sheet S16C Roof Hat Channels (4'-0" OC)
+      [5.0, 10.0].forEach(function (gy) {
+        addTube(gMainSteel, [0, gy, -40 + t / 2], [50, gy, -40 + t / 2], 0.14, purlinMat, "North Sidewall Horizontal Tube Girt @ Y=" + gy + "' (Sheet S16B)");
+        addTube(gMainSteel, [0, gy, -t / 2], [50, gy, -t / 2], 0.14, purlinMat, "South Sidewall Horizontal Tube Girt @ Y=" + gy + "' (Sheet S16B)");
+      });
+      for (var pz = 0; pz <= 20; pz += 4.0) {
+        var py = 12.0 + 0.5 * pz + 0.08;
+        addTube(gMainSteel, [-0.5, py, -pz], [50.5, py, -pz], 0.10, purlinMat, "1-1/8\" 18ga Roof Hat-Channel Purlin (4'-0\" OC, Sheet S16C)");
+        if (pz < 20) {
+          addTube(gMainSteel, [-0.5, py, -40 + pz], [50.5, py, -40 + pz], 0.10, purlinMat, "1-1/8\" 18ga Roof Hat-Channel Purlin (4'-0\" OC, Sheet S16C)");
+        }
+      }
+
+      // West & East End-Wall Vertical Gable Posts (5'-0" Max OC, Sheet S2/S9) + Horizontal Girts (Sheet S16B)
+      [-35, -30, -25, -20, -15, -10, -5].forEach(function (ez) {
+        var gableTopY = 22.0 - 0.5 * Math.abs(ez - (-20.0));
+        // West Gable Posts (skip 36" Egress Door opening Z = -31.5' to -28.5' at Z = -30')
+        if (ez === -30) {
+          addTube(gEndWalls, [t / 2, 7.2, ez], [t / 2, gableTopY, ez], t, endMat, "West Gable Cripple Post Above Egress Door");
+        } else {
+          addTube(gEndWalls, [t / 2, t, ez], [t / 2, gableTopY, ez], t, endMat, "West Gable End-Wall Post @ Z=" + ez + "' (2.5\" 12ga Tube)");
+        }
+        // East Gable Posts (skip 10'x10' Roll-Up Door Z = -25' to -15' at Z = -20')
+        if (ez === -20) {
+          addTube(gEndWalls, [50 - t / 2, 10.5, ez], [50 - t / 2, gableTopY, ez], t, endMat, "East Gable Cripple Post Above 10'x10' Roll-Up Door");
+        } else {
+          addTube(gEndWalls, [50 - t / 2, t, ez], [50 - t / 2, gableTopY, ez], t, endMat, "East Gable End-Wall Post @ Z=" + ez + "' (2.5\" 12ga Tube)");
+        }
+      });
+      // East 10'x10' Roll-Up Door Header (Z = -25' to -15', Y = 10'-0", Sheet S9/S17A)
+      addTube(gEndWalls, [50 - t / 2, 10.2, -25.0], [50 - t / 2, 10.2, -15.0], 0.30, endMat, "East 10'x10' Roll-Up Door Steel Header (Sheet S17A)");
+      [5.0, 10.0, 15.0].forEach(function (egy) {
+        var spanHalf = (22.0 - egy) * 2.0;
+        if (spanHalf > 1.0) {
+          addTube(gEndWalls, [t / 2, egy, -20 - spanHalf], [t / 2, egy, -20 + spanHalf], 0.14, purlinMat, "West End-Wall Horizontal Girt @ Y=" + egy + "' (Sheet S16B)");
+          addTube(gEndWalls, [50 - t / 2, egy, -20 - spanHalf], [50 - t / 2, egy, -20 + spanHalf], 0.14, purlinMat, "East End-Wall Horizontal Girt @ Y=" + egy + "' (Sheet S16B)");
+        }
+      });
+
+      // Wrapping 8' Lean-Tos (West 8'x40' & South 8'x23', 8'-0" Eave -> 10'-0" Main Wall @ 3:12, Sheet S14/S14B/S15)
+      addTube(gLeanTos, [-8 + t / 2, t / 2, -40], [-8 + t / 2, t / 2, 8 - t / 2], t, leanMat, "West Lean-To Outer Continuous Base Rail");
+      addTube(gLeanTos, [-8 + t / 2, t / 2, 8 - t / 2], [23, t / 2, 8 - t / 2], t, leanMat, "South Lean-To Outer Continuous Base Rail");
+
+      // West Lean-To Posts & 3:12 Rafters + 3'-0" Knee Braces (Sheet S15)
+      BUILDING_SPEC.frameStationsX.forEach(function (zDist) {
+        var lz = -zDist;
+        addTube(gLeanTos, [-8 + t / 2, t, lz], [-8 + t / 2, 8.0, lz], t, leanMat, "West Lean-To 8'-0\" Post @ Z=" + lz + "' (12ga)");
+        addTube(gLeanTos, [-8.5, 7.875, lz], [0, 10.0, lz], t, leanMat, "West Lean-To 3:12 Rafter @ Z=" + lz + "' (6\" Eave)");
+        // Sheet S15: 3'-0" 45° Knee Brace on 8'-0" Single-Column Lean-To
+        addTube(gLeanTos, [-8 + t / 2, 5.88, lz], [-5.88, 8.53, lz], 0.13, braceMat, "West Lean-To 3'-0\" 45° Knee Brace (Sheet S15)");
+      });
+
+      // South Lean-To Posts & 3:12 Rafters + 3'-0" Knee Braces (X = 0' to 23')
+      [0, 4, 8, 12, 16, 20, 23].forEach(function (lx) {
+        addTube(gLeanTos, [lx, t, 8 - t / 2], [lx, 8.0, 8 - t / 2], t, leanMat, "South Lean-To 8'-0\" Post @ X=" + lx + "' (12ga)");
+        addTube(gLeanTos, [lx, 7.875, 8.5], [lx, 10.0, 0], t, leanMat, "South Lean-To 3:12 Rafter @ X=" + lx + "' (6\" Eave)");
+        addTube(gLeanTos, [lx, 5.88, 8 - t / 2], [lx, 8.53, 5.88], 0.13, braceMat, "South Lean-To 3'-0\" 45° Knee Brace (Sheet S15)");
+      });
+
+      // SW Corner Post & Double Hip Rafter (Sheet S14B)
+      addTube(gLeanTos, [-8 + t / 2, t, 8 - t / 2], [-8 + t / 2, 8.0, 8 - t / 2], t, leanMat, "SW Wraparound Corner 8'-0\" Lean-To Post");
+      addTube(gLeanTos, [-8.5, 7.875, 8.5], [0, 10.0, 0], 0.28, leanMat, "SW Wraparound Double Hip Rafter (Sheet S14B)");
+    })();
+
+    // ========================================================================
+    // 2A. MONOLITHIC CONCRETE SLAB (-1" LEAN-TO APRONS) & SE GRAVEL PAD
+    // ========================================================================
+    (function buildSlab() {
+      var slabMat = new THREE.MeshStandardMaterial({
+        color: 0x64748b, transparent: true, opacity: 0.34, roughness: 0.85, metalness: 0.05
+      });
+      var apronMat = new THREE.MeshStandardMaterial({
+        color: 0x475569, transparent: true, opacity: 0.36, roughness: 0.9, metalness: 0.05
+      });
+      var gravelMat = new THREE.MeshStandardMaterial({
+        color: 0x78716c, transparent: true, opacity: 0.42, roughness: 0.95
+      });
+      var edgeMat = new THREE.LineBasicMaterial({ color: 0x94a3b8 });
+
+      function addSlabBox(x1, y1, z1, x2, y2, z2, mat, label) {
+        var geo = new THREE.BoxGeometry(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1));
+        var mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+        mesh.receiveShadow = true;
+        mesh.userData.label = label;
+        inspectables.push(mesh);
+        gSlab.add(mesh);
+
+        var edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+        edges.position.copy(mesh.position);
+        gSlab.add(edges);
+      }
+
+      // Main 50' x 40' Monolithic Concrete Slab (Top @ Y = 0'-0")
+      addSlabBox(0, -0.5, -40, 50, 0, 0, slabMat, "Main 50'x40' Monolithic Concrete Slab (Top @ Y = 0'-0\")");
+
+      // West 8'x40' Lean-To Apron (-1" Step-Down @ Y = -1/12')
+      addSlabBox(-8, -0.5, -40, 0, -1 / 12, 0, apronMat, "West 8'x40' Lean-To Concrete Apron (-1\" Step-Down)");
+
+      // South 31'x8' Lean-To Apron (-1" Step-Down @ Y = -1/12', X = -8' to +23')
+      addSlabBox(-8, -0.5, 0, 23, -1 / 12, 8, apronMat, "South 31'x8' Lean-To Concrete Apron (-1\" Step-Down)");
+
+      // SE 27'x8' Gravel Pad (X = +23' to +50', Z = 0' to +8')
+      addSlabBox(23, -0.45, 0, 50, -0.05, 8, gravelMat, "SE 27'x8' Compacted Gravel Apron (X = +23' to +50')");
+    })();
+
+    // ========================================================================
+    // 2B. UNDER-GRADE PLUMBING (DWV SEWER, WATER, PROPANE & STUBS)
+    // ========================================================================
+    (function buildPlumbing() {
+      var dwvMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.35, metalness: 0.1 });
+      var wtrMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.2 });
+      var gasMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.3 });
+
+      BUILDING_SPEC.plumbingUnderGrade.dwvSewer.forEach(function (pipe) {
+        addCylinderPipe(gPlumbing, pipe.pts, pipe.dia / 2, dwvMat, pipe.label);
+      });
+      BUILDING_SPEC.plumbingUnderGrade.waterSupply.forEach(function (pipe) {
+        var mat = pipe.id === "GAS-PROPANE" ? gasMat : wtrMat;
+        addCylinderPipe(gPlumbing, pipe.pts, pipe.dia / 2, mat, pipe.label);
+      });
+
+      BUILDING_SPEC.plumbingUnderGrade.stubUps.forEach(function (stub) {
+        var sMat = new THREE.MeshStandardMaterial({ color: stub.color, roughness: 0.3 });
+        var h = stub.topY - stub.botY;
+        var rad = stub.id === "STUB-BELL" ? 0.38 : (stub.id === "STUB-WTR" || stub.id === "STUB-GAS" ? 0.08 : 0.16);
+        var geo = new THREE.CylinderGeometry(rad, rad, h, 16);
+        var mesh = new THREE.Mesh(geo, sMat);
+        mesh.position.set(stub.x, stub.botY + h / 2, stub.z);
+        mesh.userData.label = stub.label;
+        inspectables.push(mesh);
+        gPlumbing.add(mesh);
+
+        var ringGeo = new THREE.RingGeometry(rad + 0.05, rad + 0.22, 20);
+        var ringMat = new THREE.MeshBasicMaterial({ color: stub.color, side: THREE.DoubleSide });
+        var ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(stub.x, 0.02, stub.z);
+        gPlumbing.add(ring);
+      });
+    })();
+
+    // ========================================================================
+    // 2C. ADU 3-3/8" XPS + DITRA + FULL PORCELAIN TILE & CURBLESS SHOWER
+    // ========================================================================
+    (function buildHydronicFloor() {
+      var hf = BUILDING_SPEC.hydronicFloor;
+      var w = hf.xMax - hf.xMin;
+      var d = hf.zMax - hf.zMin;
+      var cx = (hf.xMin + hf.xMax) / 2;
+      var cz = (hf.zMin + hf.zMax) / 2;
+
+      var xpsMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.42, roughness: 0.7 });
+      var xpsGeo = new THREE.BoxGeometry(w, hf.xpsThick, d);
+      var xpsMesh = new THREE.Mesh(xpsGeo, xpsMat);
+      xpsMesh.position.set(cx, hf.xpsThick / 2, cz);
+      xpsMesh.userData.label = "Layer 1: 1.5\" High-Density XPS Insulation (R-7.5, 25+ psi) + 6-mil Vapor Barrier";
+      inspectables.push(xpsMesh);
+      gHydronic.add(xpsMesh);
+
+      var subMat = new THREE.MeshStandardMaterial({ color: 0xd97706, transparent: true, opacity: 0.32, roughness: 0.8 });
+      var subGeo = new THREE.BoxGeometry(w, hf.subfloorThick, d);
+      var subMesh = new THREE.Mesh(subGeo, subMat);
+      subMesh.position.set(cx, hf.xpsThick + hf.subfloorThick / 2, cz);
+      subMesh.userData.label = "Layer 2: 3/4\" T&G Advantech Subfloor (Anchored Through XPS into Slab)";
+      inspectables.push(subMesh);
+      gHydronic.add(subMesh);
+
+      var panMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.26, metalness: 0.4, roughness: 0.4 });
+      var panGeo = new THREE.BoxGeometry(w, hf.panelThick, d);
+      var panMesh = new THREE.Mesh(panGeo, panMat);
+      panMesh.position.set(cx, hf.xpsThick + hf.subfloorThick + hf.panelThick / 2, cz);
+      panMesh.userData.label = "Layer 3: 1/2\" Grooved Aluminum Heat-Transfer Panel + 1/2\" Oxygen-Barrier PEX-A";
+      inspectables.push(panMesh);
+      gHydronic.add(panMesh);
+
+      var ditraY = hf.xpsThick + hf.subfloorThick + hf.panelThick;
+      var ditraMat = new THREE.MeshStandardMaterial({ color: 0xf97316, transparent: true, opacity: 0.34, roughness: 0.65 });
+      var ditraGeo = new THREE.BoxGeometry(w, hf.ditraThick, d);
+      var ditraMesh = new THREE.Mesh(ditraGeo, ditraMat);
+      ditraMesh.position.set(cx, ditraY + hf.ditraThick / 2, cz);
+      ditraMesh.userData.label = "Layer 4: 1/8\" Schluter-DITRA Uncoupling Membrane (Crack Isolation Over Hydronic Panels)";
+      inspectables.push(ditraMesh);
+      gHydronic.add(ditraMesh);
+
+      var tileY = ditraY + hf.ditraThick;
+      var tileMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe2e8f0, transparent: true, opacity: 0.36, roughness: 0.25, metalness: 0.05
+      });
+      var tileGeo = new THREE.BoxGeometry(w, hf.tileThick, d);
+      var tileMesh = new THREE.Mesh(tileGeo, tileMat);
+      tileMesh.position.set(cx, tileY + hf.tileThick / 2, cz);
+      tileMesh.userData.label = "Layer 5: 1/2\" Full-Floor Porcelain Tile + Thinset (Finished Floor @ +3-3/8\" Above Slab)";
+      inspectables.push(tileMesh);
+      gHydronic.add(tileMesh);
+
+      var tileGrid = new THREE.LineSegments(
+        new THREE.EdgesGeometry(tileGeo),
+        new THREE.LineBasicMaterial({ color: 0xf8fafc })
+      );
+      tileGrid.position.copy(tileMesh.position);
+      gHydronic.add(tileGrid);
+
+      // Flush 32"x60" Curbless Shower Tray in NE Bathroom Corner
+      var sr = hf.showerRecess;
+      var shwMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.45, roughness: 0.4 });
+      var shwGeo = new THREE.BoxGeometry(sr.x2 - sr.x1, hf.subfloorThick + hf.panelThick + hf.ditraThick + hf.tileThick, sr.z2 - sr.z1);
+      var shwMesh = new THREE.Mesh(shwGeo, shwMat);
+      shwMesh.position.set((sr.x1 + sr.x2) / 2, hf.xpsThick + (hf.subfloorThick + hf.panelThick + hf.ditraThick + hf.tileThick) / 2, (sr.z1 + sr.z2) / 2);
+      shwMesh.userData.label = "Flush 32\"x60\" Curbless Shower Pan (Pre-Sloped Foam Tray + Kerdi + Porcelain Mosaic @ +3-3/8\")";
+      inspectables.push(shwMesh);
+      gHydronic.add(shwMesh);
+
+      var pexY = hf.xpsThick + hf.subfloorThick + (0.25 / 12);
+      var loop1Mat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.3 });
+      var loop2Mat = new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.3 });
+      var retMat   = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 });
+
+      function buildSerpentineLoop(waypoints, mat, label) {
+        var pts3d = waypoints.map(function (pt) { return [pt[0], pexY, pt[1]]; });
+        addCylinderPipe(gHydronic, pts3d, 0.3125 / 12, mat, label);
+      }
+
+      // Loop 1 (~215 ft): West Sleeping & Living Zone (X = 1.2' to 11.3', Z = -38.0' to -19.3')
+      var l1Supply = [[22.55, -38.8], [22.55, -38.35], [11.3, -38.35], [11.3, -38.0]];
+      buildSerpentineLoop(l1Supply, loop1Mat, "Loop 1 Supply (1/2\" PEX-A): Manifold -> West Sleeping & Living Zone");
+
+      var l1Pts = [[11.3, -38.0]];
+      var dir1 = -1;
+      for (var z1 = -38.0; z1 <= -19.5; z1 += 0.75) {
+        if (dir1 === -1) {
+          l1Pts.push([1.2, z1], [1.2, z1 + 0.75]);
+        } else {
+          l1Pts.push([11.3, z1], [11.3, z1 + 0.75]);
+        }
+        dir1 *= -1;
+      }
+      buildSerpentineLoop(l1Pts, loop1Mat, "Loop 1 (~215 ft 1/2\" PEX-A): West Sleeping & Living Area (9\" OC)");
+      var last1 = l1Pts[l1Pts.length - 1];
+      buildSerpentineLoop([last1, [11.65, last1[1]], [11.65, -38.10], [22.70, -38.10], [22.70, -38.8]], retMat, "Loop 1 Return (1/2\" PEX-A) -> Manifold");
+
+      // Loop 2 (~205 ft): East Bath (south of curbless shower) & Kitchen Zone (X = 12.1' to 19.9')
+      var l2Supply = [[22.90, -38.8], [22.90, -38.55], [20.45, -38.55], [20.45, -35.5], [19.9, -35.5]];
+      buildSerpentineLoop(l2Supply, loop2Mat, "Loop 2 Supply (1/2\" PEX-A): Manifold -> Bath & Kitchen Zone (Clears Shower)");
+
+      var l2Pts = [[19.9, -35.5]];
+      var dir2 = -1;
+      for (var z2 = -35.5; z2 <= -19.5; z2 += 0.75) {
+        if (Math.abs(z2 - (-31.0)) < 0.45) continue;
+        if (dir2 === -1) {
+          l2Pts.push([12.1, z2], [12.1, z2 + 0.75]);
+        } else {
+          l2Pts.push([19.9, z2], [19.9, z2 + 0.75]);
+        }
+        dir2 *= -1;
+      }
+      buildSerpentineLoop(l2Pts, loop2Mat, "Loop 2 (~205 ft 1/2\" PEX-A): Kitchen & Bathroom Floor (9\" OC)");
+      var last2 = l2Pts[l2Pts.length - 1];
+      buildSerpentineLoop([last2, [20.25, last2[1]], [20.25, -38.30], [23.05, -38.30], [23.05, -38.8]], retMat, "Loop 2 Return (1/2\" PEX-A) -> Manifold");
+
+      var mf = hf.manifold;
+      var mfMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7, roughness: 0.25 });
+      var mfBox = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.1, 0.35), mfMat);
+      mfBox.position.set(mf.x, mf.y, mf.z);
+      mfBox.userData.label = mf.label;
+      inspectables.push(mfBox);
+      gHydronic.add(mfBox);
+
+      addCylinderPipe(gHydronic, [[22.55, pexY, -38.8], [22.55, mf.y - 0.5, -38.85]], 0.35 / 12, loop1Mat, "Loop 1 Supply Riser");
+      addCylinderPipe(gHydronic, [[22.70, pexY, -38.8], [22.70, mf.y - 0.5, -38.85]], 0.35 / 12, retMat, "Loop 1 Return Riser");
+      addCylinderPipe(gHydronic, [[22.90, pexY, -38.8], [22.90, mf.y - 0.5, -38.85]], 0.35 / 12, loop2Mat, "Loop 2 Supply Riser");
+      addCylinderPipe(gHydronic, [[23.05, pexY, -38.8], [23.05, mf.y - 0.5, -38.85]], 0.35 / 12, retMat, "Loop 2 Return Riser");
+    })();
+
+    // ========================================================================
+    // 2D. ADU DOUBLE SILL (3") & FULL FRAMING (12' WALLS, BOX TRUSSES, LID)
+    // ========================================================================
+    (function buildAduSillsAndFraming() {
+      var sillH = 3.0 / 12; // 3.0" double PT sill (two 1.5" plates)
+      BUILDING_SPEC.aduSills.plates.forEach(function (pl) {
+        var mat = new THREE.MeshStandardMaterial({ color: pl.color, roughness: 0.6 });
+        var dx = Math.abs(pl.x2 - pl.x1);
+        var dz = Math.abs(pl.z2 - pl.z1);
+        var geo = dx >= dz
+          ? new THREE.BoxGeometry(dx + pl.w, sillH, pl.w)
+          : new THREE.BoxGeometry(pl.w, sillH, dz + pl.w);
+        var mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set((pl.x1 + pl.x2) / 2, sillH / 2, (pl.z1 + pl.z2) / 2);
+        mesh.userData.label = pl.label;
+        inspectables.push(mesh);
+        gPlanRef.add(mesh);
+      });
+
+      var roMat = new THREE.LineBasicMaterial({ color: 0xfacc15 });
+      BUILDING_SPEC.aduSills.doorOpenings.forEach(function (ro) {
+        var pts = [
+          new THREE.Vector3(ro.x1, 0.28, ro.z1),
+          new THREE.Vector3(ro.x1, ro.headY, ro.z1),
+          new THREE.Vector3(ro.x2, ro.headY, ro.z2),
+          new THREE.Vector3(ro.x2, 0.28, ro.z2)
+        ];
+        var line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), roMat);
+        line.userData.label = ro.label;
+        inspectables.push(line);
+        gPlanRef.add(line);
+      });
+
+      var splitGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(26, 0.03, -40),
+        new THREE.Vector3(26, 0.03, 0)
+      ]);
+      gPlanRef.add(new THREE.Line(splitGeo, new THREE.LineBasicMaterial({ color: 0x94a3b8 })));
+
+      // Full Wall Studs, Headers, 9' Wing Walls, 14" Open-Web Box Trusses & Sloped North Rafters
+      var studMat  = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.65 });
+      var wetMat   = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.65 });
+      var wingMat  = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, roughness: 0.6 });
+      var trussMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.55 });
+      var hdrMat   = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.55 });
+      var deckMat  = new THREE.MeshStandardMaterial({ color: 0xfde047, transparent: true, opacity: 0.26, roughness: 0.7 });
+      var guardMat = new THREE.MeshStandardMaterial({ color: 0xfb923c, roughness: 0.5 });
+
+      var sillTop = 3.0 / 12;      // 3.0" double bottom sill (Y = 0.25')
+      var plateH  = 1.5 / 12;      // 1.5" top plate thickness
+      var mainH   = 12.0;          // 12'-0" South, East, West main walls
+      var northH  = 8.958;         // 8'-11 1/2" North exterior wall (dropped 2.5" so 2" roof XPS clears 4' steel knee brace)
+      var wingH   = 9.0;           // 9'-0" free-standing wing walls (single top plate)
+      var breakZ  = -32.667;       // Z = -32'-8" flat-to-sloped ceiling transition (clears steel truss @ Z=-33')
+      var oc      = 16.0 / 12;     // 16" O.C. stud spacing
+
+      function addLumber(x1, y1, z1, x2, y2, z2, mat, label) {
+        var dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1), dz = Math.abs(z2 - z1);
+        if (dx < 0.001 || dy < 0.001 || dz < 0.001) return;
+        var geo = new THREE.BoxGeometry(dx, dy, dz);
+        var mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        if (label) {
+          mesh.userData.label = label;
+          inspectables.push(mesh);
+        }
+        gAduFrame.add(mesh);
+      }
+
+      function buildStudWall(cfg) {
+        var halfT = cfg.thick / 2;
+        var sw = 1.5 / 12;
+        var topPlateTotal = cfg.doublePlate ? 2 * plateH : plateH;
+
+        for (var pos = cfg.start; pos <= cfg.end + 0.01; pos += oc) {
+          var p = Math.min(pos, cfg.end);
+          var localTop = cfg.slopeFn ? cfg.slopeFn(p) : cfg.topY;
+          var studTop = localTop - topPlateTotal;
+
+          if (cfg.ro && p > cfg.ro.min + 0.05 && p < cfg.ro.max - 0.05) {
+            var cripBot = cfg.ro.headY + 7.25 / 12;
+            if (studTop > cripBot + 0.1) {
+              if (cfg.axis === 'EW') addLumber(p - sw / 2, cripBot, cfg.c - halfT, p + sw / 2, studTop, cfg.c + halfT, cfg.mat, cfg.label + " Cripple Stud");
+              else addLumber(cfg.c - halfT, cripBot, p - sw / 2, cfg.c + halfT, studTop, p + sw / 2, cfg.mat, cfg.label + " Cripple Stud");
+            }
+          } else {
+            if (cfg.axis === 'EW') addLumber(p - sw / 2, sillTop, cfg.c - halfT, p + sw / 2, studTop, cfg.c + halfT, cfg.mat, cfg.label + " Stud (16\" OC)");
+            else addLumber(cfg.c - halfT, sillTop, p - sw / 2, cfg.c + halfT, studTop, p + sw / 2, cfg.mat, cfg.label + " Stud (16\" OC)");
+          }
+        }
+
+        if (cfg.ro) {
+          var rMin = cfg.ro.min, rMax = cfg.ro.max, hY = cfg.ro.headY, hdrH = 7.25 / 12;
+          var topAtMin = (cfg.slopeFn ? cfg.slopeFn(rMin) : cfg.topY) - topPlateTotal;
+          var topAtMax = (cfg.slopeFn ? cfg.slopeFn(rMax) : cfg.topY) - topPlateTotal;
+          if (cfg.axis === 'EW') {
+            addLumber(rMin - sw, sillTop, cfg.c - halfT, rMin, topAtMin, cfg.c + halfT, hdrMat, cfg.ro.label + " King Stud");
+            addLumber(rMin, sillTop, cfg.c - halfT, rMin + sw, hY, cfg.c + halfT, hdrMat, cfg.ro.label + " Jack Stud");
+            addLumber(rMax, sillTop, cfg.c - halfT, rMax + sw, topAtMax, cfg.c + halfT, hdrMat, cfg.ro.label + " King Stud");
+            addLumber(rMax - sw, sillTop, cfg.c - halfT, rMax, hY, cfg.c + halfT, hdrMat, cfg.ro.label + " Jack Stud");
+            addLumber(rMin, hY, cfg.c - halfT, rMax, hY + hdrH, cfg.c + halfT, hdrMat, cfg.ro.label + " Double 2x8 Header (+7'-0\")");
+          } else {
+            addLumber(cfg.c - halfT, sillTop, rMin - sw, cfg.c + halfT, topAtMin, rMin, hdrMat, cfg.ro.label + " King Stud");
+            addLumber(cfg.c - halfT, sillTop, rMin, cfg.c + halfT, hY, rMin + sw, hdrMat, cfg.ro.label + " Jack Stud");
+            addLumber(cfg.c - halfT, sillTop, rMax, cfg.c + halfT, topAtMax, rMax + sw, hdrMat, cfg.ro.label + " King Stud");
+            addLumber(cfg.c - halfT, sillTop, rMax - sw, cfg.c + halfT, hY, rMax, hdrMat, cfg.ro.label + " Jack Stud");
+            addLumber(cfg.c - halfT, hY, rMin, cfg.c + halfT, hY + hdrH, rMax, hdrMat, cfg.ro.label + " Double 2x8 Header (+7'-0\")");
+          }
+        }
+
+        if (!cfg.slopeFn) {
+          var pBot = cfg.topY - topPlateTotal;
+          if (cfg.axis === 'EW') addLumber(cfg.start - halfT, pBot, cfg.c - halfT, cfg.end + halfT, cfg.topY, cfg.c + halfT, cfg.mat, cfg.label + (cfg.doublePlate ? " Double Top Plate" : " Single Top Plate"));
+          else addLumber(cfg.c - halfT, pBot, cfg.start - halfT, cfg.c + halfT, cfg.topY, cfg.end + halfT, cfg.mat, cfg.label + (cfg.doublePlate ? " Double Top Plate" : " Single Top Plate"));
+        }
+      }
+
+      function sideWallTopY(z) {
+        if (z >= breakZ) return mainH;
+        var t = (breakZ - z) / (breakZ - (-38.854));
+        return mainH - t * (mainH - northH);
+      }
+
+      // 1. North Exterior 2x4 Wall (8'-11 1/2" top plate clearing 2" roof XPS + 4' steel knee brace)
+      buildStudWall({ axis: 'EW', c: -38.854, start: 0.271, end: 20.896, thick: 3.5 / 12, topY: northH, doublePlate: true, mat: studMat, label: "North Exterior 2x4 Wall (8'-11 1/2\" Plate, Tight Against 2\" XPS)" });
+
+      // 2. South ADU 2x4 Wall (12'-0" full height with 72" French Door RO)
+      buildStudWall({
+        axis: 'EW', c: -18.479, start: 0.271, end: 21.354, thick: 3.5 / 12, topY: mainH, doublePlate: true, mat: studMat,
+        label: "South ADU 2x4 Wall (12'-0\" Plate)",
+        ro: { min: 8.0, max: 14.0, headY: 7.0, label: "72\" South French Door RO" }
+      });
+
+      // 3. West Exterior 2x4 Wall (12'-0" flat south of Z=-32'-8", sloping to 8'-11 1/2" at North wall, tight against 2" XPS)
+      buildStudWall({
+        axis: 'NS', c: 0.417, start: -38.708, end: -18.625, thick: 3.5 / 12, topY: mainH, doublePlate: true, mat: studMat,
+        label: "West Exterior 2x4 Wall (12'-0\" -> 8'-11 1/2\" Rake, Tight Against 2\" XPS)",
+        slopeFn: sideWallTopY,
+        ro: { min: -31.5, max: -28.5, headY: 7.0, label: "36\" West Egress Door RO" }
+      });
+      addLumber(0.417 - 1.75 / 12, mainH - 2 * plateH, breakZ, 0.417 + 1.75 / 12, mainH, -18.625, studMat, "West Wall Flat Double 2x4 Top Plate (12'-0\")");
+      addTube(gAduFrame, [0.417, mainH - plateH, breakZ], [0.417, northH - plateH, -38.854], 3.5 / 12, studMat, "West Wall Sloped Rake Double 2x4 Top Plate (12'-0\" -> 8'-11 1/2\")");
+
+      // 4. East 2x6 Wet Wall (12'-0" flat south of Z=-32'-8", sloping to 8'-11 1/2" at North wall, CL locked @ 21'-1.5")
+      buildStudWall({
+        axis: 'NS', c: 21.125, start: -38.708, end: -18.333, thick: 5.5 / 12, topY: mainH, doublePlate: true, mat: wetMat,
+        label: "East 2x6 Wet Wall (12'-0\" -> 8'-11 1/2\" Rake, Locked CL @ 21'-1.5\")",
+        slopeFn: sideWallTopY
+      });
+      addLumber(21.125 - 2.75 / 12, mainH - 2 * plateH, breakZ, 21.125 + 2.75 / 12, mainH, -18.333, wetMat, "East Wet Wall Flat Double 2x6 Top Plate (12'-0\")");
+      addTube(gAduFrame, [21.125, mainH - plateH, breakZ], [21.125, northH - plateH, -38.854], 5.5 / 12, wetMat, "East Wet Wall Sloped Rake Double 2x6 Top Plate (12'-0\" -> 8'-11 1/2\")");
+
+      // 5. Non-Load-Bearing 9'-0" Wing Walls (Single 2x4 Top Plate Cap, Utility Alcoves Tied into 2" XPS + Drywall Face)
+      buildStudWall({ axis: 'EW', c: -31.0, start: 12.896, end: 20.896, thick: 3.5 / 12, topY: wingH, doublePlate: false, mat: wingMat, label: "Bath/Kitchen 2x4 Wing Wall (9'-0\" Tall, Single Top Plate)" });
+      buildStudWall({ axis: 'EW', c: -34.0, start: 21.563, end: 24.563, thick: 3.5 / 12, topY: wingH, doublePlate: false, mat: wingMat, label: "Utility Alcove #1 Wing Wall (9'-0\" Tall, Tied into 2\" XPS + Drywall)" });
+      buildStudWall({ axis: 'EW', c: -26.5, start: 21.563, end: 24.563, thick: 3.5 / 12, topY: wingH, doublePlate: false, mat: wingMat, label: "Utility Alcove #2 Wing Wall (9'-0\" Tall, Tied into 2\" XPS + Drywall)" });
+      buildStudWall({ axis: 'EW', c: -18.479, start: 21.563, end: 24.563, thick: 3.5 / 12, topY: wingH, doublePlate: false, mat: wingMat, label: "Utility Alcove #3 Wing Wall (9'-0\" Tall, Flush w/ South 2\" XPS Exterior)" });
+
+      // 6. 14" Prefab Open-Web Wood Box Trusses (24" OC, spanning E-W from Z = -18'-5 3/4" to Z = -32'-8")
+      var trussBotY = mainH;
+      var trussTopY = mainH + 14.0 / 12; // 13'-2" top deck elevation
+      var xLeft = 0.271, xRight = 21.354;
+      for (var tz = -18.667; tz >= breakZ - 0.05; tz -= 2.0) {
+        var isGirder = Math.abs(tz - breakZ) < 0.75;
+        var tThick = isGirder ? 0.26 : 0.14;
+        var tLbl = isGirder
+          ? "Double-Ply 14\" Girder Box Truss at Slope Break (Z = -32'-8\", Carries Sloped Rafters)"
+          : "14\" Prefab Open-Web Wood Box Truss (20'-0\" Clear Span @ 24\" OC, 40 psf Storage Deck Ready)";
+        addTube(gAduFrame, [xLeft, trussBotY + 0.08, tz], [xRight, trussBotY + 0.08, tz], tThick, trussMat, tLbl);
+        addTube(gAduFrame, [xLeft, trussTopY - 0.08, tz], [xRight, trussTopY - 0.08, tz], tThick, trussMat, tLbl);
+        var bays = 10;
+        for (var b = 0; b < bays; b++) {
+          var bx1 = xLeft + (b / bays) * (xRight - xLeft);
+          var bx2 = xLeft + ((b + 1) / bays) * (xRight - xLeft);
+          if (b % 2 === 0) addTube(gAduFrame, [bx1, trussBotY + 0.08, tz], [bx2, trussTopY - 0.08, tz], 0.09, trussMat, tLbl);
+          else addTube(gAduFrame, [bx1, trussTopY - 0.08, tz], [bx2, trussBotY + 0.08, tz], 0.09, trussMat, tLbl);
+        }
+      }
+
+      // 6B. Walkable 3/4" T&G Storage Deck Sheathing (Y = 13'-2"), North Curb Wall & 42" South Guardrail
+      var deckZ1 = breakZ, deckZ2 = -18.479;
+      var deckGeo = new THREE.BoxGeometry(xRight - xLeft, 0.75 / 12, deckZ2 - deckZ1);
+      var deckMesh = new THREE.Mesh(deckGeo, deckMat);
+      deckMesh.position.set((xLeft + xRight) / 2, trussTopY + 0.375 / 12, (deckZ1 + deckZ2) / 2);
+      deckMesh.userData.label = "Walkable 3/4\" T&G Advantech Storage Deck (~285 sq ft @ Y = 13'-2\", 40 psf Live Load)";
+      inspectables.push(deckMesh);
+      gAduFrame.add(deckMesh);
+      var deckEdges = new THREE.LineSegments(new THREE.EdgesGeometry(deckGeo), new THREE.LineBasicMaterial({ color: 0xfef08a }));
+      deckEdges.position.copy(deckMesh.position);
+      gAduFrame.add(deckEdges);
+
+      var deckTopY = trussTopY + 0.75 / 12;
+      addLumber(xLeft, deckTopY, breakZ - 0.15, xRight, deckTopY + 1.33, breakZ + 0.15, guardMat, "16\" North Storage Curb Wall (Prevents Items Slipping onto Sloped Rafters)");
+
+      var railZ = -18.479;
+      var railTopY = deckTopY + 3.5; // 42" guardrail height
+      addLumber(xLeft, deckTopY, railZ - 0.12, xRight, deckTopY + 0.45, railZ + 0.12, guardMat, "4\" Storage Deck Toeboard (South Shop Edge)");
+      addLumber(xLeft, railTopY - 0.15, railZ - 0.15, xRight, railTopY, railZ + 0.15, guardMat, "42\" Safety Guardrail Top Rail (Open South Shop Edge)");
+      addLumber(xLeft, deckTopY + 1.75, railZ - 0.12, xRight, deckTopY + 1.88, railZ + 0.12, guardMat, "42\" Safety Guardrail Mid Rail");
+      for (var gx = xLeft; gx <= xRight + 0.05; gx += 4.0) {
+        var px = Math.min(gx, xRight - 0.15);
+        addLumber(px, deckTopY, railZ - 0.15, px + 0.3, railTopY, railZ + 0.15, guardMat, "42\" Guardrail Post (4'-0\" OC)");
+      }
+
+      // 7. Sloped North Ceiling Rafters (2x10 @ 16" OC, pitching down from Z = -32'-8" to Z = -38'-10.25" @ 8'-11 1/2")
+      for (var rx = 0.604; rx <= 20.896; rx += oc) {
+        var rLbl = "2x10 Sloped North Ceiling Rafter (16\" OC, Clears 2\" Roof XPS & 4' Steel Knee Braces)";
+        addTube(gAduFrame, [rx, trussBotY + 0.38, breakZ], [rx, northH + 0.38, -38.854], 0.125, trussMat, rLbl);
+      }
+
+      // 8. Flat 9'-0" Utility Alcove Ceiling & Soffit Framing (Open East Face @ X = 24'-6.75")
+      var utilX1 = 21.563; // Finished 2" XPS + 1/2" drywall face on East side of 2x6 wet wall
+      var utilX2 = 24.563; // Outer East edge of 9'-0" wing walls (open east face below 9'-0")
+      var utilZ1 = -38.854; // North wall centerline
+      var utilZ2 = -18.479; // Flush with South Freezer wing wall & ADU South exterior
+      var utilJoistH = 5.5 / 12; // 2x6 ceiling joists sitting flat atop 9'-0" wing walls
+      addLumber(utilX2 - 0.15, wingH, utilZ1, utilX2, wingH + utilJoistH, utilZ2, wingMat, "9'-0\" Utility Alcove Eastern 2x6 Rim Header (East Face Open Below 9'-0\")");
+      for (var uz = utilZ1; uz <= utilZ2 + 0.05; uz += oc) {
+        var zPos = Math.min(uz, utilZ2 - 0.06);
+        addLumber(utilX1, wingH, zPos - 0.06, utilX2 - 0.15, wingH + utilJoistH, zPos + 0.06, wingMat, "2x6 Utility Alcove Ceiling Joist (16\" OC, Sits Flat on 9'-0\" Wing Walls)");
+      }
+      var utilDeckGeo = new THREE.BoxGeometry(utilX2 - utilX1, 0.75 / 12, utilZ2 - utilZ1);
+      var utilDeck = new THREE.Mesh(utilDeckGeo, deckMat);
+      utilDeck.position.set((utilX1 + utilX2) / 2, wingH + utilJoistH + 0.375 / 12, (utilZ1 + utilZ2) / 2);
+      utilDeck.userData.label = "9'-0\" Utility Alcove Ceiling Lid (Encapsulates Laundry, Manifold & Freezer; East Face Open)";
+      inspectables.push(utilDeck);
+      gAduFrame.add(utilDeck);
+    })();
+
+    // ========================================================================
+    // 2E. 2" CONTINUOUS XPS THERMAL ENVELOPE (WALLS & SLOPED/FLAT CEILING LID)
+    // ========================================================================
+    (function buildXpsEnvelope() {
+      var xpsWallMat = new THREE.MeshStandardMaterial({ color: 0xec4899, transparent: true, opacity: 0.34, roughness: 0.75 });
+      var xpsRoofMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, transparent: true, opacity: 0.32, roughness: 0.75, side: THREE.DoubleSide });
+      var xpsEdgeMat = new THREE.LineBasicMaterial({ color: 0xfbcfe8 });
+
+      function addXpsBox(x1, y1, z1, x2, y2, z2, label) {
+        var dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1), dz = Math.abs(z2 - z1);
+        var geo = new THREE.BoxGeometry(dx, dy, dz);
+        var mesh = new THREE.Mesh(geo, xpsWallMat);
+        mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+        mesh.userData.label = label;
+        inspectables.push(mesh);
+        gXpsWall.add(mesh);
+
+        var edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), xpsEdgeMat);
+        edges.position.copy(mesh.position);
+        gXpsWall.add(edges);
+      }
+
+      // 1. North Exterior Wall 2" XPS (Between 10" Laced Columns @ Z=-39'-2" and North Studs @ Z=-39'-0")
+      addXpsBox(0.104, 0, -39.167, 21.354, 8.958, -39.0, "North Exterior 2\" Continuous XPS Thermal Break (Z = -39'-2\" to -39'-0\")");
+
+      // 2. West Exterior Wall 2" XPS (Between 2.5" Steel Posts @ X=+0'-1.25" and West Studs @ X=+0'-3.25", cutout for 36" Egress RO)
+      addXpsBox(0.104, 0, -39.167, 0.271, 12.0, -31.5, "West Exterior 2\" Continuous XPS Thermal Break (North of Egress Door)");
+      addXpsBox(0.104, 0, -28.5, 0.271, 12.0, -18.333, "West Exterior 2\" Continuous XPS Thermal Break (South of Egress Door)");
+      addXpsBox(0.104, 7.0, -31.5, 0.271, 12.0, -28.5, "West Exterior 2\" Continuous XPS Header Panel Above Egress Door");
+
+      // 3. South Shop Separation Wall 2" XPS (Outside South 2x4 Studs @ Z=-18'-4" to -18'-2", cutout for 72" French Door RO)
+      addXpsBox(0.104, 0, -18.333, 8.0, 12.0, -18.167, "South Shop-Separation 2\" Continuous XPS (West of French Door)");
+      addXpsBox(14.0, 0, -18.333, 21.521, 12.0, -18.167, "South Shop-Separation 2\" Continuous XPS (East of French Door)");
+      addXpsBox(8.0, 7.0, -18.333, 14.0, 12.0, -18.167, "South Shop-Separation 2\" Continuous XPS Header Panel Above French Door");
+
+      // 4. East 2x6 Wet Wall 2" XPS (Shop Utility Alcove Side @ X = 21'-4.25" to 21'-6.25", runs back to North 2" XPS @ Z=-39'-0")
+      addXpsBox(21.354, 0, -39.0, 21.521, 12.0, -18.167, "East 2x6 Wet Wall 2\" Continuous XPS Thermal Break (Utility Alcove Side)");
+
+      // 5. Sloped North Roof Lid 2" XPS (Atop 2x10 Sloped Rafters, clearing 4' Steel Knee Braces @ Y=9'-5")
+      var p1 = new THREE.Vector3(0.104, 12.82, -32.667);
+      var p2 = new THREE.Vector3(21.521, 12.82, -32.667);
+      var p3 = new THREE.Vector3(21.521, 9.75, -39.0);
+      var p4 = new THREE.Vector3(0.104, 9.75, -39.0);
+      var roofGeo = new THREE.BufferGeometry();
+      var rVerts = new Float32Array([
+        p1.x, p1.y, p1.z, p2.x, p2.y, p2.z, p3.x, p3.y, p3.z,
+        p1.x, p1.y, p1.z, p3.x, p3.y, p3.z, p4.x, p4.y, p4.z
+      ]);
+      roofGeo.setAttribute('position', new THREE.BufferAttribute(rVerts, 3));
+      roofGeo.computeVertexNormals();
+      var slopedXpsMesh = new THREE.Mesh(roofGeo, xpsRoofMat);
+      slopedXpsMesh.userData.label = "Sloped North Lid 2\" Continuous XPS Thermal Break (Clears 4' Steel Knee Braces)";
+      inspectables.push(slopedXpsMesh);
+      gXpsWall.add(slopedXpsMesh);
+    })();
+
+    // ========================================================================
+    // 6. TRANSLUCENT CLADDING & 6:12 + 3:12 WRAPAROUND ROOFS
+    // ========================================================================
+    (function buildTranslucentShell() {
+      var roofMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8, transparent: true, opacity: 0.18,
+        roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false
+      });
+      var ltRoofMat = new THREE.MeshPhysicalMaterial({
+        color: 0xc084fc, transparent: true, opacity: 0.22,
+        roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false
+      });
+      var wallMat = new THREE.MeshPhysicalMaterial({
+        color: 0x94a3b8, transparent: true, opacity: 0.12,
+        roughness: 0.4, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false
+      });
+      var panelEdgeMat = new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.45 });
+      var ltEdgeMat    = new THREE.LineBasicMaterial({ color: 0xd8b4fe, transparent: true, opacity: 0.55 });
+
+      function addRoofPlane(p1, p2, p3, p4, mat, edgeMat, label) {
+        var geo = new THREE.BufferGeometry();
+        var verts = new Float32Array([
+          p1[0], p1[1], p1[2], p2[0], p2[1], p2[2], p3[0], p3[1], p3[2],
+          p1[0], p1[1], p1[2], p3[0], p3[1], p3[2], p4[0], p4[1], p4[2]
+        ]);
+        geo.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+        geo.computeVertexNormals();
+        var mesh = new THREE.Mesh(geo, mat);
+        mesh.userData.label = label;
+        inspectables.push(mesh);
+        gShell.add(mesh);
+
+        var linePts = [
+          new THREE.Vector3(p1[0], p1[1], p1[2]),
+          new THREE.Vector3(p2[0], p2[1], p2[2]),
+          new THREE.Vector3(p3[0], p3[1], p3[2]),
+          new THREE.Vector3(p4[0], p4[1], p4[2]),
+          new THREE.Vector3(p1[0], p1[1], p1[2])
+        ];
+        gShell.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(linePts), edgeMat));
+      }
+
+      // Main 6:12 Gable Roof Panels
+      addRoofPlane([-0.5, 11.75, 0.5], [50.5, 11.75, 0.5], [50.5, 22, -20], [-0.5, 22, -20], roofMat, panelEdgeMat, "South 6:12 Main Roof Slope (29ga Galvalume)");
+      addRoofPlane([-0.5, 22, -20], [50.5, 22, -20], [50.5, 11.75, -40.5], [-0.5, 11.75, -40.5], roofMat, panelEdgeMat, "North 6:12 Main Roof Slope (29ga Galvalume)");
+
+      // Wrapping 3:12 Lean-To Roof Panels Mitered Cleanly Along SW Diagonal Hip
+      addRoofPlane(
+        [0, 10.0, -40.5],
+        [0, 10.0, 0],
+        [-8.5, 7.875, 8.5],
+        [-8.5, 7.875, -40.5],
+        ltRoofMat,
+        ltEdgeMat,
+        "West 8' Lean-To Roof (3:12 Pitch, Clean SW Hip Miter)"
+      );
+      addRoofPlane(
+        [0, 10.0, 0],
+        [23.5, 10.0, 0],
+        [23.5, 7.875, 8.5],
+        [-8.5, 7.875, 8.5],
+        ltRoofMat,
+        ltEdgeMat,
+        "South 8' Lean-To Roof (3:12 Pitch, Clean SW Hip Miter)"
+      );
+
+      var northWall = new THREE.Mesh(new THREE.PlaneGeometry(50, 12), wallMat);
+      northWall.position.set(25, 6, -40);
+      northWall.userData.label = "North Sidewall Cladding (29ga Steel)";
+      inspectables.push(northWall);
+      gShell.add(northWall);
+
+      var southWall = new THREE.Mesh(new THREE.PlaneGeometry(50, 12), wallMat);
+      southWall.position.set(25, 6, 0);
+      southWall.userData.label = "South Sidewall Cladding (29ga Steel)";
+      inspectables.push(southWall);
+      gShell.add(southWall);
+    })();
+
+    // ========================================================================
+    // 7. CAMERA PRESETS & PROJECTION SWITCHING (PERSPECTIVE VS. ORTHOGRAPHIC)
+    // ========================================================================
+    var CAMERA_PRESETS = {
+      iso:      { pos: [78, 52, 46],   target: [24, 6, -18],   up: [0, 1, 0], orthoHalfH: 36, label: "SE Isometric" },
+      plumbing: { pos: [28, 22, -6],   target: [14, 5, -29],   up: [0, 1, 0], orthoHalfH: 18, label: "ADU & XPS Detail" },
+      plan:     { pos: [24, 90, -18],  target: [24, 0, -18],   up: [0, 0, -1], orthoHalfH: 34, label: "Plan (Top)" },
+      south:    { pos: [25, 11, 75],   target: [25, 10, -20],  up: [0, 1, 0], orthoHalfH: 24, label: "South (Entry)" },
+      north:    { pos: [25, 11, -115], target: [25, 10, -20],  up: [0, 1, 0], orthoHalfH: 24, label: "North (Back)" },
+      west:     { pos: [-75, 11, -18], target: [25, 10, -18],  up: [0, 1, 0], orthoHalfH: 26, label: "West (Gable)" },
+      east:     { pos: [125, 11, -18], target: [25, 10, -18],  up: [0, 1, 0], orthoHalfH: 26, label: "East (Gable)" }
+    };
+
+    function updateOrthoFrustum(halfH) {
+      frustumHalfH = halfH || frustumHalfH;
+      var asp = window.innerWidth / window.innerHeight;
+      orthoCamera.left = -frustumHalfH * asp;
+      orthoCamera.right = frustumHalfH * asp;
+      orthoCamera.top = frustumHalfH;
+      orthoCamera.bottom = -frustumHalfH;
+      orthoCamera.updateProjectionMatrix();
+    }
+
+    function applyCameraPreset(key) {
+      var p = CAMERA_PRESETS[key];
+      if (!p) return;
+      currentViewKey = key;
+
+      activeCamera.up.set(p.up[0], p.up[1], p.up[2]);
+      activeCamera.position.set(p.pos[0], p.pos[1], p.pos[2]);
+      controls.target.set(p.target[0], p.target[1], p.target[2]);
+
+      if (isOrtho) {
+        updateOrthoFrustum(p.orthoHalfH);
+      }
+      controls.update();
+      updateBadgeText();
+    }
+
+    function setProjectionMode(orthoMode) {
+      if (isOrtho === orthoMode) return;
+      var oldCam = activeCamera;
+      var oldTarget = controls.target.clone();
+      var oldPos = oldCam.position.clone();
+      var oldUp = oldCam.up.clone();
+
+      isOrtho = orthoMode;
+      activeCamera = isOrtho ? orthoCamera : perspCamera;
+
+      activeCamera.position.copy(oldPos);
+      activeCamera.up.copy(oldUp);
+      if (isOrtho) {
+        var dist = oldPos.distanceTo(oldTarget);
+        var halfH = Math.max(12, Math.min(48, dist * Math.tan(THREE.MathUtils.degToRad(22))));
+        updateOrthoFrustum(halfH);
+      } else {
+        perspCamera.aspect = window.innerWidth / window.innerHeight;
+        perspCamera.updateProjectionMatrix();
+      }
+
+      controls.object = activeCamera;
+      controls.target.copy(oldTarget);
+      controls.update();
+
+      document.getElementById('btn-persp').className = isOrtho
+        ? 'proj-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition'
+        : 'proj-btn px-2.5 py-1 rounded-md bg-sky-600 text-white font-semibold text-[11px] transition';
+      document.getElementById('btn-ortho').className = isOrtho
+        ? 'proj-btn px-2.5 py-1 rounded-md bg-sky-600 text-white font-semibold text-[11px] transition'
+        : 'proj-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition';
+
+      updateBadgeText();
+    }
+
+    function updateBadgeText() {
+      var viewLabel = CAMERA_PRESETS[currentViewKey] ? CAMERA_PRESETS[currentViewKey].label : 'Custom';
+      document.getElementById('proj-badge').textContent = (isOrtho ? 'Orthographic' : 'Perspective') + ' \u2022 ' + viewLabel;
+    }
+
+    // ========================================================================
+    // 8. UI LAYER TOGGLES, RAYCASTER INSPECTION & RESIZE HANDLING
+    // ========================================================================
+    var togglesContainer = document.getElementById('layer-toggles');
+    layerDefs.forEach(function (layer) {
+      var row = document.createElement('label');
+      row.className = 'flex items-center justify-between gap-2 px-2 py-1 rounded-lg hover:bg-slate-800/70 cursor-pointer transition';
+      row.innerHTML =
+        '<span class="flex items-center gap-2">' +
+          '<span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:' + layer.color + '"></span>' +
+          '<span class="text-slate-200 font-medium">' + layer.name + '</span>' +
+        '</span>' +
+        '<input type="checkbox" ' + (layer.group.visible ? 'checked' : '') + ' class="accent-sky-500 w-3.5 h-3.5 rounded cursor-pointer" />';
+      var cb = row.querySelector('input');
+      cb.addEventListener('change', function () {
+        layer.group.visible = cb.checked;
+      });
+      togglesContainer.appendChild(row);
+    });
+
+    document.getElementById('btn-persp').addEventListener('click', function () { setProjectionMode(false); });
+    document.getElementById('btn-ortho').addEventListener('click', function () { setProjectionMode(true); });
+
+    document.querySelectorAll('.cam-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-cam');
+        if ((key === 'plan' || key === 'south' || key === 'north' || key === 'west' || key === 'east') && !isOrtho) {
+          setProjectionMode(true);
+        }
+        applyCameraPreset(key);
+      });
+    });
+
+    var hudBody = document.getElementById('hud-body');
+    var hudBtn = document.getElementById('toggle-hud-btn');
+    hudBtn.addEventListener('click', function () {
+      var hidden = hudBody.classList.toggle('hidden');
+      hudBtn.textContent = hidden ? 'Layers' : 'Hide';
+    });
+
+    var raycaster = new THREE.Raycaster();
+    var pointer = new THREE.Vector2();
+    var inspectLabel = document.getElementById('inspect-label');
+    var inspectDot = document.getElementById('inspect-dot');
+
+    function handleInspect(clientX, clientY) {
+      pointer.x = (clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, activeCamera);
+
+      var visibleTargets = inspectables.filter(function (obj) {
+        var p = obj.parent;
+        while (p) {
+          if (p.visible === false) return false;
+          p = p.parent;
+        }
+        return true;
+      });
+
+      var hits = raycaster.intersectObjects(visibleTargets, false);
+      if (hits.length > 0 && hits[0].object.userData.label) {
+        inspectLabel.textContent = hits[0].object.userData.label;
+        inspectDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+      } else {
+        inspectLabel.textContent = 'Hover or tap any member, pipe, XPS panel, or stub to inspect';
+        inspectDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0';
+      }
+    }
+
+    renderer.domElement.addEventListener('pointermove', function (e) {
+      handleInspect(e.clientX, e.clientY);
+    });
+    renderer.domElement.addEventListener('pointerdown', function (e) {
+      handleInspect(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('resize', function () {
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      perspCamera.aspect = w / h;
+      perspCamera.updateProjectionMatrix();
+      updateOrthoFrustum(frustumHalfH);
+      renderer.setSize(w, h);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, activeCamera);
+    }
+
+    window.onload = function () {
+      animate();
+    };
+  </script>
+</body>
+</html>
+{% endraw %}

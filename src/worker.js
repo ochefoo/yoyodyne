@@ -6,7 +6,8 @@ const HOST_PREFIX_MAP = {
   "ochenas.com": "/ochenas",
   "www.ochenas.com": "/ochenas",
   "wkrp.ochenas.com": "/wkrp",
-  "concerts.ochenas.com": "/concerts"
+  "concerts.ochenas.com": "/concerts",
+  "werkstatt.ochenas.com": "/werkstatt",
 };
 
 export default {
