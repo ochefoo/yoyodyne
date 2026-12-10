@@ -1,0 +1,2938 @@
+[
+  {
+    "episode_id": "s01_rerun",
+    "season_episode": "S01_RERUN",
+    "season": 1,
+    "episode_number": 0,
+    "production_code": "",
+    "episode_title": "A Commercial Break (R)",
+    "original_air_date": "30 Apr 1979 9:30 PM Mon",
+    "nielsen_rank": "(Aired in place of The White Shadow/Miss USA Pageant in some areas)",
+    "rating_share": "",
+    "synopsis": "",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "30 Apr 1979 9:30 PM Mon",
+        "nielsen_rank": "(Aired in place of The White Shadow/Miss USA Pageant in some areas)",
+        "rating_share": "",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "11 June 1979 9:30 PM Mon",
+        "nielsen_rank": "#2 / 66",
+        "rating_share": "22.5 Rating / 39 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "25 June 1979 9:30 PM Mon",
+        "nielsen_rank": "#1 / 66",
+        "rating_share": "24.1 Rating / 41 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "2 July 1979 9:30 PM Mon",
+        "nielsen_rank": "#10 / 63",
+        "rating_share": "20.0 Rating / 36 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "9 July 1979 9:30 PM Mon",
+        "nielsen_rank": "#2 / 64",
+        "rating_share": "24.1 Rating / 43 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "16 July 1979 9:30 PM Mon",
+        "nielsen_rank": "#13 / 60",
+        "rating_share": "17.8 Rating / 34 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "23 July 1979 9:30 PM Mon",
+        "nielsen_rank": "#2 / 65",
+        "rating_share": "23.0 Rating / 42 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "30 July 1979 9:30 PM Mon",
+        "nielsen_rank": "#3 / 64",
+        "rating_share": "22.3 Rating / 40 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "6 Aug 1979 9:30 PM Mon",
+        "nielsen_rank": "#4 / 63",
+        "rating_share": "22.6 Rating / 40 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "13 Aug 1979 9:30 PM Mon",
+        "nielsen_rank": "#2 / 61",
+        "rating_share": "23.8 Rating / 40 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "20 Aug 1979 9:30 PM Mon",
+        "nielsen_rank": "#1 / 62",
+        "rating_share": "24.1 Rating / 39 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "27 Aug 1979 9:30 PM Mon",
+        "nielsen_rank": "#2 / 62",
+        "rating_share": "24.2 Rating / 40 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "3 Sept 1979 9:30 PM Mon",
+        "nielsen_rank": "#10 / 52",
+        "rating_share": "20.1 Rating / 33 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "10 Sept 1979 9:30 PM Mon",
+        "nielsen_rank": "#15 / 57",
+        "rating_share": "22.2 Rating / 35 Share",
+        "air_type": "Rerun"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e01",
+    "season_episode": "S01E01",
+    "season": 1,
+    "episode_number": 1,
+    "production_code": "0001",
+    "episode_title": "PILOT",
+    "original_air_date": "18 Sept 1978 8:00 PM Mon",
+    "nielsen_rank": "#29 / 65 shows",
+    "rating_share": "19.7 Rating / 32 Share",
+    "synopsis": "Andy Travis arrives from New Mexico to become program director of struggling Cincinnati station WKRP and persuades general manager Arthur Carlson to flip the format from elevator/easy-listening music to rock and roll.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "18 Sept 1978 8:00 PM Mon",
+        "nielsen_rank": "#29 / 65 shows",
+        "rating_share": "19.7 Rating / 32 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e02",
+    "season_episode": "S01E02",
+    "season": 1,
+    "episode_number": 2,
+    "production_code": "0002",
+    "episode_title": "PILOT PT. 2",
+    "original_air_date": "25 Sept 1978 8:00 PM Mon",
+    "nielsen_rank": "#44 / 68",
+    "rating_share": "15.7 Rating / 25 Share",
+    "synopsis": "Angry easy-listening listeners picket WKRP over the format flip while Andy and Johnny Fever navigate station politics and keep the new rock sound on the air.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Jennifer Marlowe"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Jennifer Marlowe — Loni Anderson (Aug 5, 1945 – Aug 3, 2025, St. Paul, MN) earned Emmy and Golden Globe nominations playing receptionist Jennifer Marlowe on WKRP in Cincinnati (1978–1982) and went on to star in series such as Partners in Crime, Easy Street, and Nurses.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "25 Sept 1978 8:00 PM Mon",
+        "nielsen_rank": "#44 / 68",
+        "rating_share": "15.7 Rating / 25 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e03",
+    "season_episode": "S01E03",
+    "season": 1,
+    "episode_number": 3,
+    "production_code": "0005",
+    "episode_title": "LES ON A LEDGE",
+    "original_air_date": "2 Oct 1978 8:00 PM Mon",
+    "nielsen_rank": "#44 / 62",
+    "rating_share": "15.9 Rating / 26 Share",
+    "synopsis": "Newsman Les Nessman climbs onto a narrow exterior ledge outside the station after an on-air dispute and office misunderstandings.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "2 Oct 1978 8:00 PM Mon",
+        "nielsen_rank": "#44 / 62",
+        "rating_share": "15.9 Rating / 26 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e04",
+    "season_episode": "S01E04",
+    "season": 1,
+    "episode_number": 4,
+    "production_code": "0004",
+    "episode_title": "HOODLUM ROCK",
+    "original_air_date": "9 Oct 1978 8:00 PM Mon",
+    "nielsen_rank": "#37 / 65",
+    "rating_share": "16.9 Rating / 27 Share",
+    "synopsis": "Andy and the staff book a gritty rock band for a live station promotion while dealing with punk/rock attitude and station expectations.",
+    "featured_cast": [
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "9 Oct 1978 8:00 PM Mon",
+        "nielsen_rank": "#37 / 65",
+        "rating_share": "16.9 Rating / 27 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e05",
+    "season_episode": "S01E05",
+    "season": 1,
+    "episode_number": 5,
+    "production_code": "0007",
+    "episode_title": "HOLD UP",
+    "original_air_date": "16 Oct 1978 8:00 PM Mon",
+    "nielsen_rank": "#47 / 65",
+    "rating_share": "15.2 Rating / 24 Share",
+    "synopsis": "A remote broadcast from Del's Stereo And Sound spirals into chaos when a rival jock ('Bobby Boogie') and robbery/remote complications disrupt the event.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "16 Oct 1978 8:00 PM Mon",
+        "nielsen_rank": "#47 / 65",
+        "rating_share": "15.2 Rating / 24 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e06",
+    "season_episode": "S01E06",
+    "season": 1,
+    "episode_number": 6,
+    "production_code": "0006",
+    "episode_title": "BAILEY'S SHOW",
+    "original_air_date": "23 Oct 1978 8:00 PM Mon",
+    "nielsen_rank": "#43 / 59",
+    "rating_share": "16.2 Rating / 26 Share",
+    "synopsis": "Bailey Quarters steps into the spotlight on the air while Johnny Fever and Venus Flytrap navigate shifting booth dynamics and station promotions.",
+    "featured_cast": [
+      "Andy Travis",
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "23 Oct 1978 8:00 PM Mon",
+        "nielsen_rank": "#43 / 59",
+        "rating_share": "16.2 Rating / 26 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e07",
+    "season_episode": "S01E07",
+    "season": 1,
+    "episode_number": 7,
+    "production_code": "0008",
+    "episode_title": "TURKEY'S AWAY",
+    "original_air_date": "30 Oct 1978 9:30 PM Mon",
+    "nielsen_rank": "#23 / 61",
+    "rating_share": "20.7 Rating / 31 Share",
+    "synopsis": "Mr. Carlson stages a Thanksgiving promotion dropping live turkeys from a helicopter over a shopping center parking lot—with disastrously memorable results.",
+    "featured_cast": [
+      "Arthur Carlson",
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. || Pop culture & meme lore: Home to 'As God is my witness, I thought turkeys could fly' and Les Nessman's 'Hindenburg' turkey-drop broadcast.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "30 Oct 1978 9:30 PM Mon",
+        "nielsen_rank": "#23 / 61",
+        "rating_share": "20.7 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e08",
+    "season_episode": "S01E08",
+    "season": 1,
+    "episode_number": 8,
+    "production_code": "0011",
+    "episode_title": "LOVE RETURNS",
+    "original_air_date": "6 Nov 1978 8:00 PM Mon",
+    "nielsen_rank": "#48 / 52 (72)",
+    "rating_share": "14.2 Rating / 21 Share",
+    "synopsis": "Station contests and romantic complications test the WKRP crew as Johnny Fever and the staff handle on-air giveaways and personal missteps.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "6 Nov 1978 8:00 PM Mon",
+        "nielsen_rank": "#48 / 52 (72)",
+        "rating_share": "14.2 Rating / 21 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e09",
+    "season_episode": "S01E09",
+    "season": 1,
+    "episode_number": 9,
+    "production_code": "0015",
+    "episode_title": "MAMA'S REVIEW",
+    "original_air_date": "15 Jan 1979 9:30 PM Mon",
+    "nielsen_rank": "#16 / 60",
+    "rating_share": "23.1 Rating / 33 Share",
+    "synopsis": "Mama Carlson reviews the station's performance and programming while flashbacks and on-air moments highlight WKRP's rock-and-soul identity.",
+    "featured_cast": [
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "15 Jan 1979 9:30 PM Mon",
+        "nielsen_rank": "#16 / 60",
+        "rating_share": "23.1 Rating / 33 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e10",
+    "season_episode": "S01E10",
+    "season": 1,
+    "episode_number": 10,
+    "production_code": "0016",
+    "episode_title": "A DATE WITH JENNIFER",
+    "original_air_date": "22 Jan 1979 9:30 PM Mon",
+    "nielsen_rank": "#16 / 61",
+    "rating_share": "23.2 Rating / 35 Share",
+    "synopsis": "Les Nessman prepares eagerly for a date with Jennifer Marlowe while the rest of the station reacts to the unlikely pairing.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "22 Jan 1979 9:30 PM Mon",
+        "nielsen_rank": "#16 / 61",
+        "rating_share": "23.2 Rating / 35 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e11",
+    "season_episode": "S01E11",
+    "season": 1,
+    "episode_number": 11,
+    "production_code": "0014",
+    "episode_title": "THE CONTEST NOBODY COULD WIN",
+    "original_air_date": "29 Jan 1979 8:30 PM Mon",
+    "nielsen_rank": "#22 / 56",
+    "rating_share": "20.3 Rating / 29 Share",
+    "synopsis": "Andy and Johnny run a high-stakes radio contest where listeners try to identify rapid-fire mystery song snippets for big cash payouts.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "29 Jan 1979 8:30 PM Mon",
+        "nielsen_rank": "#22 / 56",
+        "rating_share": "20.3 Rating / 29 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e12",
+    "season_episode": "S01E12",
+    "season": 1,
+    "episode_number": 12,
+    "production_code": "0017",
+    "episode_title": "TORNADO",
+    "original_air_date": "5 Feb 1979 9:30 PM Mon",
+    "nielsen_rank": "#25 / 62",
+    "rating_share": "20.4 Rating / 29 Share",
+    "synopsis": "Severe weather and a tornado warning put WKRP's emergency broadcast readiness and newsroom teamwork to the test.",
+    "featured_cast": [
+      "Arthur Carlson",
+      "Dr. Johnny Fever",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "5 Feb 1979 9:30 PM Mon",
+        "nielsen_rank": "#25 / 62",
+        "rating_share": "20.4 Rating / 29 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e13",
+    "season_episode": "S01E13",
+    "season": 1,
+    "episode_number": 13,
+    "production_code": "0009",
+    "episode_title": "GOODBYE JOHNNY",
+    "original_air_date": "19 Feb 1979 9:30 PM Mon",
+    "nielsen_rank": "#28 / 58",
+    "rating_share": "19.0 Rating / 27 Share",
+    "synopsis": "A blizzard traps the staff at WKRP while Johnny Fever's future at the station hangs in the balance.",
+    "featured_cast": [
+      "Andy Travis",
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. || Pop culture & licensing lore: Features the 'phone cops' bit and notable music/replacement history around 'I'm Moving On'.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "19 Feb 1979 9:30 PM Mon",
+        "nielsen_rank": "#28 / 58",
+        "rating_share": "19.0 Rating / 27 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e14",
+    "season_episode": "S01E14",
+    "season": 1,
+    "episode_number": 14,
+    "production_code": "0010",
+    "episode_title": "JOHNNY COMES BACK",
+    "original_air_date": "26 Feb 1979 9:30 PM Mon",
+    "nielsen_rank": "#17 / 63",
+    "rating_share": "22.5 Rating / 33 Share",
+    "synopsis": "Johnny Fever returns to the station (as 'Heavy Early' before reclaiming his slot) amid payola/programming tensions and booth shakeups.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "26 Feb 1979 9:30 PM Mon",
+        "nielsen_rank": "#17 / 63",
+        "rating_share": "22.5 Rating / 33 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e15",
+    "season_episode": "S01E15",
+    "season": 1,
+    "episode_number": 15,
+    "production_code": "0019",
+    "episode_title": "NEVER LEAVE ME LUCILLE",
+    "original_air_date": "5 Mar 1979 9:30 PM Mon",
+    "nielsen_rank": "#15 / 65",
+    "rating_share": "23.5 Rating / 35 Share",
+    "synopsis": "Les Nessman pining over his estranged/absent Lucille collides with station antics and Johnny Fever's on-air routines.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "5 Mar 1979 9:30 PM Mon",
+        "nielsen_rank": "#15 / 65",
+        "rating_share": "23.5 Rating / 35 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e16",
+    "season_episode": "S01E16",
+    "season": 1,
+    "episode_number": 16,
+    "production_code": "0012",
+    "episode_title": "I WANT TO KEEP MY BABY",
+    "original_air_date": "19 Mar 1979 9:30 PM Mon",
+    "nielsen_rank": "#19 / 66",
+    "rating_share": "21.8 Rating / 33 Share",
+    "synopsis": "An abandoned baby left at the station turns the DJ booth and staff into makeshift caregivers during broadcast shifts.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "19 Mar 1979 9:30 PM Mon",
+        "nielsen_rank": "#19 / 66",
+        "rating_share": "21.8 Rating / 33 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e17",
+    "season_episode": "S01E17",
+    "season": 1,
+    "episode_number": 17,
+    "production_code": "0020",
+    "episode_title": "A COMMERCIAL BREAK",
+    "original_air_date": "26 Mar 1979 9:30 PM Mon",
+    "nielsen_rank": "#19 / 64",
+    "rating_share": "20.6 Rating / 31 Share",
+    "synopsis": "A controversial or awkward local commercial ('Ferriman') forces WKRP to balance ad revenue against on-air standards.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "26 Mar 1979 9:30 PM Mon",
+        "nielsen_rank": "#19 / 64",
+        "rating_share": "20.6 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e18",
+    "season_episode": "S01E18",
+    "season": 1,
+    "episode_number": 18,
+    "production_code": "0022",
+    "episode_title": "WHO IS GORDON SIMS?",
+    "original_air_date": "2 Apr 1979 9:30 PM Mon",
+    "nielsen_rank": "#16 / 67",
+    "rating_share": "22.5 Rating / 34 Share",
+    "synopsis": "Venus Flytrap's background as Gordon Sims comes into focus as he handles his shift and station relationships.",
+    "featured_cast": [
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "2 Apr 1979 9:30 PM Mon",
+        "nielsen_rank": "#16 / 67",
+        "rating_share": "22.5 Rating / 34 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e19",
+    "season_episode": "S01E19",
+    "season": 1,
+    "episode_number": 19,
+    "production_code": "0021",
+    "episode_title": "I DO I DO...FOR NOW",
+    "original_air_date": "23 Apr 1979 9:30 PM Mon",
+    "nielsen_rank": "#10 / 67",
+    "rating_share": "23.0 Rating / 37 Share",
+    "synopsis": "Relationship drama, Hoyt Axton's guest appearances, and office misunderstandings play out across Jennifer's apartment and the station.",
+    "featured_cast": [
+      "Jennifer Marlowe"
+    ],
+    "notes": "Actor bios: Jennifer Marlowe — Loni Anderson (Aug 5, 1945 – Aug 3, 2025, St. Paul, MN) earned Emmy and Golden Globe nominations playing receptionist Jennifer Marlowe on WKRP in Cincinnati (1978–1982) and went on to star in series such as Partners in Crime, Easy Street, and Nurses.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "23 Apr 1979 9:30 PM Mon",
+        "nielsen_rank": "#10 / 67",
+        "rating_share": "23.0 Rating / 37 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e20",
+    "season_episode": "S01E20",
+    "season": 1,
+    "episode_number": 20,
+    "production_code": "0018",
+    "episode_title": "YOUNG MASTER CARLSON",
+    "original_air_date": "7 May 1979 9:30 PM Mon",
+    "nielsen_rank": "#41 / 60",
+    "rating_share": "13.8 Rating / 22 Share",
+    "synopsis": "Arthur Carlson's young son ('little Arthur') visits WKRP and causes lively chaos in the general manager's office and booth.",
+    "featured_cast": [
+      "Andy Travis",
+      "Arthur Carlson",
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "7 May 1979 9:30 PM Mon",
+        "nielsen_rank": "#41 / 60",
+        "rating_share": "13.8 Rating / 22 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e21",
+    "season_episode": "S01E21",
+    "season": 1,
+    "episode_number": 21,
+    "production_code": "0013",
+    "episode_title": "FISH STORY",
+    "original_air_date": "28 May 1979 9:30 PM Mon",
+    "nielsen_rank": "#19 / 62",
+    "rating_share": "18.0 Rating / 29 Share",
+    "synopsis": "A drunk-driving/sobriety radio promotion challenges Johnny Fever and Venus Flytrap on the air with unexpected results.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "28 May 1979 9:30 PM Mon",
+        "nielsen_rank": "#19 / 62",
+        "rating_share": "18.0 Rating / 29 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s01e22",
+    "season_episode": "S01E22",
+    "season": 1,
+    "episode_number": 22,
+    "production_code": "0003",
+    "episode_title": "PREACHER",
+    "original_air_date": "4 June 1979 9:30 PM Mon",
+    "nielsen_rank": "#13 / 66",
+    "rating_share": "19.8 Rating / 33 Share",
+    "synopsis": "Season 1 wraps up with a visiting preacher/moral storyline intersecting with WKRP's rock-and-roll programming and staff dynamics.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "4 June 1979 9:30 PM Mon",
+        "nielsen_rank": "#13 / 66",
+        "rating_share": "19.8 Rating / 33 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02_rerun",
+    "season_episode": "S02_RERUN",
+    "season": 2,
+    "episode_number": 0,
+    "production_code": "",
+    "episode_title": "Mike Fright (R)",
+    "original_air_date": "17 Mar 1980 8:00 PM Mon",
+    "nielsen_rank": "#41 / 69",
+    "rating_share": "16.9 Rating / 25 Share",
+    "synopsis": "",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "17 Mar 1980 8:00 PM Mon",
+        "nielsen_rank": "#41 / 69",
+        "rating_share": "16.9 Rating / 25 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "7 Apr 1980 8:00 PM Mon",
+        "nielsen_rank": "#45 / 69",
+        "rating_share": "15.6 Rating / 24 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "14 Apr 1980 8:00 PM Mon",
+        "nielsen_rank": "#12t / 62",
+        "rating_share": "19.9 Rating / 30 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "21 Apr 1980 8:00 PM Mon",
+        "nielsen_rank": "#33 / 69",
+        "rating_share": "16.9 Rating / 28 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "28 Apr  1980 8:00 PM Mon",
+        "nielsen_rank": "#29t / 63",
+        "rating_share": "16.5 Rating / 27 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "5 May 1980 8:30 PM Mon",
+        "nielsen_rank": "#47 / 59",
+        "rating_share": "12.9 Rating / 21 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "12 May 1980 8:00 PM Mon",
+        "nielsen_rank": "#45 / 56",
+        "rating_share": "12.7 Rating / 20 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "19 May 1980 8:00 PM Mon",
+        "nielsen_rank": "#29 / 59",
+        "rating_share": "15.1 Rating / 26 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "26 May 1980 8:00 PM Mon",
+        "nielsen_rank": "#37 / 65",
+        "rating_share": "13.4 Rating / 26 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "2 June 1980 8:00 PM Mon",
+        "nielsen_rank": "#20 / 67",
+        "rating_share": "16.3 Rating / 33 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "9 June 1980 8:00 PM Mon",
+        "nielsen_rank": "#13 / 69",
+        "rating_share": "17.3 Rating / 33 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "16 June 1980 8:00 PM Mon",
+        "nielsen_rank": "#28t / 65",
+        "rating_share": "15.6 Rating / 32 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "23 June 1980 8:00 PM Mon",
+        "nielsen_rank": "#19 / 71",
+        "rating_share": "16.5 Rating / 35 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "30 June 1980 8:00 PM Mon",
+        "nielsen_rank": "#24 / 60",
+        "rating_share": "14.3 Rating / 31 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "7 July 1980 8:00 PM Mon",
+        "nielsen_rank": "#31t / 66",
+        "rating_share": "13.4 Rating / 28 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "21 July 1980 8:30 PM Mon",
+        "nielsen_rank": "#31 / 66",
+        "rating_share": "13.6 Rating / 27 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "28 July 1980 8:30 PM Mon",
+        "nielsen_rank": "#15 / 69",
+        "rating_share": "16.2 Rating / 31 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "4 Aug 1980 8:30 PM Mon",
+        "nielsen_rank": "#18t / 64",
+        "rating_share": "15.7 Rating / 30 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "18 Aug 1980 8:30 PM Mon",
+        "nielsen_rank": "#22 / 62",
+        "rating_share": "15.3 Rating / 28 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "25 Aug 1980 8:30 PM Mon",
+        "nielsen_rank": "#14 / 65",
+        "rating_share": "17.1 Rating / 31 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "6 Sept 1980 8:00 Sat",
+        "nielsen_rank": "#59 / 65",
+        "rating_share": "9.7 Rating / 20 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "13 Sept 1980 8:00 Sat",
+        "nielsen_rank": "#47 / 61",
+        "rating_share": "11.3 Rating / 24 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "22 Sept 1980 9:30 PM Mon",
+        "nielsen_rank": "#26 / 62",
+        "rating_share": "17.2 Rating / 26 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "29 Sept 1980 9:30 PM Mon",
+        "nielsen_rank": "#16 / 52",
+        "rating_share": "17.7 Rating / 26 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "6 Oct 1980 8:30 PM Mon",
+        "nielsen_rank": "#30t / 50",
+        "rating_share": "15.9 Rating / 24 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "20 Oct 1980 9:30 PM Mon",
+        "nielsen_rank": "#40 / 58",
+        "rating_share": "15.0 Rating / 22 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "27 Oct 1980 9:30 PM Mon",
+        "nielsen_rank": "#24 / 53",
+        "rating_share": "18.6 Rating / 29 Share",
+        "air_type": "Rerun"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e01",
+    "season_episode": "S02E01",
+    "season": 2,
+    "episode_number": 1,
+    "production_code": "0026",
+    "episode_title": "FOR LOVE OR MONEY PT. 1",
+    "original_air_date": "17 Sept 1979 9:30 PM Mon",
+    "nielsen_rank": "#23 / 61",
+    "rating_share": "20.2 Rating / 30 Share",
+    "synopsis": "Season 2 opens with WKRP chasing ratings and sponsorships ('For Love or Money') as Andy, Carlson, and the DJs adjust to competition.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "17 Sept 1979 9:30 PM Mon",
+        "nielsen_rank": "#23 / 61",
+        "rating_share": "20.2 Rating / 30 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e02",
+    "season_episode": "S02E02",
+    "season": 2,
+    "episode_number": 2,
+    "production_code": "0027",
+    "episode_title": "FOR LOVE OR MONEY PT. 2",
+    "original_air_date": "24 Sept 1979 9:30 PM Mon",
+    "nielsen_rank": "#17 / 66",
+    "rating_share": "20.9 Rating / 32 Share",
+    "synopsis": "The two-part season premiere concludes as WKRP's ratings push and money/ad storylines come to a head.",
+    "featured_cast": [
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "24 Sept 1979 9:30 PM Mon",
+        "nielsen_rank": "#17 / 66",
+        "rating_share": "20.9 Rating / 32 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e03",
+    "season_episode": "S02E03",
+    "season": 2,
+    "episode_number": 3,
+    "production_code": "0023",
+    "episode_title": "BASEBALL",
+    "original_air_date": "15 Oct 1979 9:30 PM Mon",
+    "nielsen_rank": "#4 / 64",
+    "rating_share": "26.8 Rating / 39 Share",
+    "synopsis": "Baseball fever and sports/broadcasting storylines sweep through WKRP's newsroom and promotional plans.",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "15 Oct 1979 9:30 PM Mon",
+        "nielsen_rank": "#4 / 64",
+        "rating_share": "26.8 Rating / 39 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e04",
+    "season_episode": "S02E04",
+    "season": 2,
+    "episode_number": 4,
+    "production_code": "0028",
+    "episode_title": "BAD RISK",
+    "original_air_date": "22 Oct 1979 9:30 PM Mon",
+    "nielsen_rank": "#21 / 66",
+    "rating_share": "20.8 Rating / 31 Share",
+    "synopsis": "Herb Tarlek sells insurance on the side, prompting Johnny Fever and Venus Flytrap to hide out to avoid his pitches.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Les Nessman",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "22 Oct 1979 9:30 PM Mon",
+        "nielsen_rank": "#21 / 66",
+        "rating_share": "20.8 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e05",
+    "season_episode": "S02E05",
+    "season": 2,
+    "episode_number": 5,
+    "production_code": "0024",
+    "episode_title": "JENNIFER FALLS IN LOVE",
+    "original_air_date": "29 Oct 1979 9:30 PM Mon",
+    "nielsen_rank": "#9 / 65",
+    "rating_share": "24.3 Rating / 37 Share",
+    "synopsis": "Romance and office intrigue center around Jennifer Marlowe as admirers and coworkers react to her personal life.",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "29 Oct 1979 9:30 PM Mon",
+        "nielsen_rank": "#9 / 65",
+        "rating_share": "24.3 Rating / 37 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e06",
+    "season_episode": "S02E06",
+    "season": 2,
+    "episode_number": 6,
+    "production_code": "0025",
+    "episode_title": "CARLSON FOR PRESIDENT",
+    "original_air_date": "5 Nov 1979 9:30 PM Mon",
+    "nielsen_rank": "#11 / 62",
+    "rating_share": "23.2 Rating / 34 Share",
+    "synopsis": "Arthur Carlson runs for city council, turning WKRP into an unlikely campaign hub with promotional stunts and political humor.",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "5 Nov 1979 9:30 PM Mon",
+        "nielsen_rank": "#11 / 62",
+        "rating_share": "23.2 Rating / 34 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e07",
+    "season_episode": "S02E07",
+    "season": 2,
+    "episode_number": 7,
+    "production_code": "0034",
+    "episode_title": "MIKE FRIGHT",
+    "original_air_date": "12 Nov 1979 9:30 PM Mon",
+    "nielsen_rank": "#20 / 56",
+    "rating_share": "21.6 Rating / 31 Share",
+    "synopsis": "Johnny Fever experiences sudden 'mike fright' on the air and heads to a local bar to clear his head with Venus Flytrap.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "12 Nov 1979 9:30 PM Mon",
+        "nielsen_rank": "#20 / 56",
+        "rating_share": "21.6 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e08",
+    "season_episode": "S02E08",
+    "season": 2,
+    "episode_number": 8,
+    "production_code": "0031",
+    "episode_title": "THE PATTER OF LITTLE FEET",
+    "original_air_date": "26 Nov 1979 9:30 PM Mon",
+    "nielsen_rank": "#6 / 63",
+    "rating_share": "27.1 Rating / 41 Share",
+    "synopsis": "Mama Carlson's presence and family/station pressure test Arthur Carlson and Venus Flytrap in the booth and executive suite.",
+    "featured_cast": [
+      "Arthur Carlson",
+      "Mama Carlson",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "26 Nov 1979 9:30 PM Mon",
+        "nielsen_rank": "#6 / 63",
+        "rating_share": "27.1 Rating / 41 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e09",
+    "season_episode": "S02E09",
+    "season": 2,
+    "episode_number": 9,
+    "production_code": "0030",
+    "episode_title": "BABY, IF YOU'VE EVER WONDERED",
+    "original_air_date": "3 Dec 1979 9:30 PM Mon",
+    "nielsen_rank": "#14 / 68",
+    "rating_share": "22.8 Rating / 33 Share",
+    "synopsis": "Andy Travis faces frustration and career/programming pressure while a station celebration caps off the episode.",
+    "featured_cast": [
+      "Andy Travis",
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "3 Dec 1979 9:30 PM Mon",
+        "nielsen_rank": "#14 / 68",
+        "rating_share": "22.8 Rating / 33 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e10",
+    "season_episode": "S02E10",
+    "season": 2,
+    "episode_number": 10,
+    "production_code": "0033",
+    "episode_title": "BAILEY'S BIG BREAK",
+    "original_air_date": "10 Dec 1979 9:30 PM Mon",
+    "nielsen_rank": "#14 / 71",
+    "rating_share": "22.7 Rating / 34 Share",
+    "synopsis": "Bailey Quarters gets a bigger on-air/producing opportunity while Johnny Fever and Jennifer Marlowe play out classic booth banter.",
+    "featured_cast": [
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Jennifer Marlowe",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Jennifer Marlowe — Loni Anderson (Aug 5, 1945 – Aug 3, 2025, St. Paul, MN) earned Emmy and Golden Globe nominations playing receptionist Jennifer Marlowe on WKRP in Cincinnati (1978–1982) and went on to star in series such as Partners in Crime, Easy Street, and Nurses.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "10 Dec 1979 9:30 PM Mon",
+        "nielsen_rank": "#14 / 71",
+        "rating_share": "22.7 Rating / 34 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e11",
+    "season_episode": "S02E11",
+    "season": 2,
+    "episode_number": 11,
+    "production_code": "0037",
+    "episode_title": "JENNIFER'S HOME FOR CHRISTMAS",
+    "original_air_date": "17 Dec 1979 8:00 PM Mon",
+    "nielsen_rank": "#20 / 65",
+    "rating_share": "20.8 Rating / 31 Share",
+    "synopsis": "Holiday spirit and Christmas plans bring the WKRP staff together around the station and seasonal broadcasts.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Jennifer Marlowe",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Jennifer Marlowe — Loni Anderson (Aug 5, 1945 – Aug 3, 2025, St. Paul, MN) earned Emmy and Golden Globe nominations playing receptionist Jennifer Marlowe on WKRP in Cincinnati (1978–1982) and went on to star in series such as Partners in Crime, Easy Street, and Nurses. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "17 Dec 1979 8:00 PM Mon",
+        "nielsen_rank": "#20 / 65",
+        "rating_share": "20.8 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e12",
+    "season_episode": "S02E12",
+    "season": 2,
+    "episode_number": 12,
+    "production_code": "0038",
+    "episode_title": "SPARKY",
+    "original_air_date": "24 Dec 1979 8:00 PM Mon",
+    "nielsen_rank": "#44 / 63",
+    "rating_share": "14.0 Rating / 36 Share",
+    "synopsis": "A rival/guest radio personality ('Sparky') creates friction and comedy over station style and airtime.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "24 Dec 1979 8:00 PM Mon",
+        "nielsen_rank": "#44 / 63",
+        "rating_share": "14.0 Rating / 36 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e13",
+    "season_episode": "S02E13",
+    "season": 2,
+    "episode_number": 13,
+    "production_code": "0032",
+    "episode_title": "GOD TALKS TO JOHNNY",
+    "original_air_date": "31 Dec 1979 8:00 PM Mon",
+    "nielsen_rank": "#47 / 62",
+    "rating_share": "15.9 Rating / 28 Share",
+    "synopsis": "Johnny Fever has an eccentric 'God talks to Johnny' moment that sparks humorous reactions around the station.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "31 Dec 1979 8:00 PM Mon",
+        "nielsen_rank": "#47 / 62",
+        "rating_share": "15.9 Rating / 28 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e14",
+    "season_episode": "S02E14",
+    "season": 2,
+    "episode_number": 14,
+    "production_code": "0036",
+    "episode_title": "A FAMILY AFFAIR",
+    "original_air_date": "7 Jan 1980 8:00 PM Mon",
+    "nielsen_rank": "#22 / 64",
+    "rating_share": "22.3 Rating / 32 Share",
+    "synopsis": "Family visitors, subbing in the DJ booth, and bar/jukebox scenes highlight everyday life and clashes at WKRP.",
+    "featured_cast": [
+      "Andy Travis",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "7 Jan 1980 8:00 PM Mon",
+        "nielsen_rank": "#22 / 64",
+        "rating_share": "22.3 Rating / 32 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e15",
+    "season_episode": "S02E15",
+    "season": 2,
+    "episode_number": 15,
+    "production_code": "0040",
+    "episode_title": "HERB'S DAD",
+    "original_air_date": "14 Jan 1980 8:00 PM Mon",
+    "nielsen_rank": "#32 / 64",
+    "rating_share": "19.1 Rating / 28 Share",
+    "synopsis": "Herb Tarlek's father visits and joins a high-stakes game of liar's poker with Johnny Fever and Venus Flytrap.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "14 Jan 1980 8:00 PM Mon",
+        "nielsen_rank": "#32 / 64",
+        "rating_share": "19.1 Rating / 28 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e16",
+    "season_episode": "S02E16",
+    "season": 2,
+    "episode_number": 16,
+    "production_code": "0029",
+    "episode_title": "PUT UP OR SHUT UP",
+    "original_air_date": "21 Jan 1980 8:00 PM Mon",
+    "nielsen_rank": "#27 / 66",
+    "rating_share": "22.1 Rating / 31 Share",
+    "synopsis": "Herb Tarlek tries to impress Jennifer Marlowe with smooth talk and singing while office dynamics play out around them.",
+    "featured_cast": [
+      "Herb Tarlek",
+      "Jennifer Marlowe"
+    ],
+    "notes": "Actor bios: Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms. | Jennifer Marlowe — Loni Anderson (Aug 5, 1945 – Aug 3, 2025, St. Paul, MN) earned Emmy and Golden Globe nominations playing receptionist Jennifer Marlowe on WKRP in Cincinnati (1978–1982) and went on to star in series such as Partners in Crime, Easy Street, and Nurses.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "21 Jan 1980 8:00 PM Mon",
+        "nielsen_rank": "#27 / 66",
+        "rating_share": "22.1 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e17",
+    "season_episode": "S02E17",
+    "season": 2,
+    "episode_number": 17,
+    "production_code": "0039",
+    "episode_title": "THE AMERICANIZATION OF IVAN",
+    "original_air_date": "28 Jan 1980 8:00 PM Mon",
+    "nielsen_rank": "#30 / 67",
+    "rating_share": "21.5 Rating / 31 Share",
+    "synopsis": "A visitor named Ivan experiences American culture and WKRP's radio world alongside Venus Flytrap and Bailey Quarters.",
+    "featured_cast": [
+      "Bailey Quarters",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "28 Jan 1980 8:00 PM Mon",
+        "nielsen_rank": "#30 / 67",
+        "rating_share": "21.5 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e18",
+    "season_episode": "S02E18",
+    "season": 2,
+    "episode_number": 18,
+    "production_code": "0035",
+    "episode_title": "LES' GROUPIE",
+    "original_air_date": "4 Feb 1980 8:00 PM Mon",
+    "nielsen_rank": "#35 / 68",
+    "rating_share": "19.6 Rating / 28 Share",
+    "synopsis": "Les Nessman gets an unexpected groupie/fan, prompting comical reactions from Les and Johnny Fever.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "4 Feb 1980 8:00 PM Mon",
+        "nielsen_rank": "#35 / 68",
+        "rating_share": "19.6 Rating / 28 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e19",
+    "season_episode": "S02E19",
+    "season": 2,
+    "episode_number": 19,
+    "production_code": "0043",
+    "episode_title": "IN CONCERT",
+    "original_air_date": "11 Feb 1980 8:00 PM Mon",
+    "nielsen_rank": "#21 / 56",
+    "rating_share": "21.0 Rating / 31 Share",
+    "synopsis": "Concert ticket giveaways and live-music excitement run through WKRP as Johnny Fever and Venus Flytrap host their shifts.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "11 Feb 1980 8:00 PM Mon",
+        "nielsen_rank": "#21 / 56",
+        "rating_share": "21.0 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e20",
+    "season_episode": "S02E20",
+    "season": 2,
+    "episode_number": 20,
+    "production_code": "0041",
+    "episode_title": "THE DOCTOR'S DAUGHTER",
+    "original_air_date": "18 Feb 1980 8:00 PM Mon",
+    "nielsen_rank": "#22 / 51",
+    "rating_share": "20.4 Rating / 29 Share",
+    "synopsis": "Johnny Fever's daughter Laurie visits/connects with him, revealing a more personal side behind his rock-jock persona.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "18 Feb 1980 8:00 PM Mon",
+        "nielsen_rank": "#22 / 51",
+        "rating_share": "20.4 Rating / 29 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e21",
+    "season_episode": "S02E21",
+    "season": 2,
+    "episode_number": 21,
+    "production_code": "0044/0045",
+    "episode_title": "FILTHY PICTURES",
+    "original_air_date": "3 Mar 1980 8:00 PM Mon",
+    "nielsen_rank": "#26 / 63",
+    "rating_share": "20.3 Rating / 28 Share",
+    "synopsis": "Controversial/risqué photos ('Filthy Pictures') stir up debate and comedy over taste, publicity, and station policy.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "3 Mar 1980 8:00 PM Mon",
+        "nielsen_rank": "#26 / 63",
+        "rating_share": "20.3 Rating / 28 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e22",
+    "season_episode": "S02E22",
+    "season": 2,
+    "episode_number": 22,
+    "production_code": "0042",
+    "episode_title": "VENUS RISING",
+    "original_air_date": "10 Mar 1980 8:00 PM Mon",
+    "nielsen_rank": "#34 / 69",
+    "rating_share": "18.6 Rating / 28 Share",
+    "synopsis": "Venus Flytrap considers an outside opportunity with rival station WREQ while weighing his loyalty to WKRP.",
+    "featured_cast": [
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "10 Mar 1980 8:00 PM Mon",
+        "nielsen_rank": "#34 / 69",
+        "rating_share": "18.6 Rating / 28 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s02e23",
+    "season_episode": "S02E23",
+    "season": 2,
+    "episode_number": 23,
+    "production_code": "0046",
+    "episode_title": "MOST IMPROVED STATION",
+    "original_air_date": "31 Mar 1980 8:00 PM Mon",
+    "nielsen_rank": "#18 / 65",
+    "rating_share": "19.6 Rating / 30 Share",
+    "synopsis": "WKRP celebrates being named 'Most Improved Station' while Johnny Fever and the staff react to the recognition.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "31 Mar 1980 8:00 PM Mon",
+        "nielsen_rank": "#18 / 65",
+        "rating_share": "19.6 Rating / 30 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03_rerun",
+    "season_episode": "S03_RERUN",
+    "season": 3,
+    "episode_number": 0,
+    "production_code": "",
+    "episode_title": "Turkey's Away (R)",
+    "original_air_date": "27 Dec 1980 8:00 PM Sat",
+    "nielsen_rank": "#18 / 63",
+    "rating_share": "19.1 Rating / 33 Share",
+    "synopsis": "",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "27 Dec 1980 8:00 PM Sat",
+        "nielsen_rank": "#18 / 63",
+        "rating_share": "19.1 Rating / 33 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "7 Mar 1981 8:00 PM Sat",
+        "nielsen_rank": "#51 / 65",
+        "rating_share": "14.4 Rating / 23 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "18 Apr 1981 8:00 PM Sat",
+        "nielsen_rank": "#64 / 70",
+        "rating_share": "10.7 Rating / 20 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "2 May 1981 8:00 PM Sat",
+        "nielsen_rank": "#64 / 65",
+        "rating_share": "9.2 Rating / 20 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "9 May 1981 8:00 PM Sat",
+        "nielsen_rank": "#63t / 68",
+        "rating_share": "10.8 Rating / 22 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "1 June 1981 8:00 PM Mon",
+        "nielsen_rank": "#47t / 63",
+        "rating_share": "11.4 Rating / 21 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "8 June 1981 8:00 PM Mon",
+        "nielsen_rank": "#36 / 66",
+        "rating_share": "13.5 Rating / 27 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "15 June 1981 8:00 PM Mon",
+        "nielsen_rank": "#33 / 65",
+        "rating_share": "13.3 Rating / 29 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "22 June 1981 8:00 PM Mon",
+        "nielsen_rank": "#30 / 66",
+        "rating_share": "14.4 Rating / 30 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "29 June 1981 8:00 PM Mon",
+        "nielsen_rank": "#39t / 66",
+        "rating_share": "12.2 Rating / 27 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "6 July 1981 8:00 PM Mon",
+        "nielsen_rank": "#30 / 66",
+        "rating_share": "13.9 Rating / 30 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "13 July 1981 8:00 PM Mon",
+        "nielsen_rank": "#33t / 67",
+        "rating_share": "13.7 Rating / 28 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "27 July 1981 8:00 PM Mon",
+        "nielsen_rank": "#22t / 63",
+        "rating_share": "14.7 Rating / 28 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "3 Aug 1981 8:00 PM Mon",
+        "nielsen_rank": "#31t / 65",
+        "rating_share": "14.0 Rating / 28 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "10 Aug 1981 8:00 PM Mon",
+        "nielsen_rank": "#35 / 69",
+        "rating_share": "13.0 Rating / 27 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "17 Aug 1981 8:00 PM Mon",
+        "nielsen_rank": "#26 / 66",
+        "rating_share": "14.8 Rating / 28 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "24 Aug 1981 8:00 PM Mon",
+        "nielsen_rank": "#43t / 65",
+        "rating_share": "12.9 Rating",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "31 Aug 1981 8:00 PM Mon",
+        "nielsen_rank": "#30 / 60",
+        "rating_share": "14.4 Rating / 26 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "7 Sept 1981 8:00 PM Mon",
+        "nielsen_rank": "#16 / 58",
+        "rating_share": "17.2 Rating / 30 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "14 Sept 1981 8:00 PM Mon",
+        "nielsen_rank": "#35t / 60",
+        "rating_share": "14.7 Rating / 24 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "21 Sept 1981 8:00 PM Mon",
+        "nielsen_rank": "#45t / 59",
+        "rating_share": "12.6 Rating / 21 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "28 Sept 1981 8:00 PM Mon",
+        "nielsen_rank": "#22t / 58",
+        "rating_share": "16.9 Rating / 28 Share",
+        "air_type": "Rerun"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e01",
+    "season_episode": "S03E01",
+    "season": 3,
+    "episode_number": 1,
+    "production_code": "0047",
+    "episode_title": "THE AIRPLANE SHOW",
+    "original_air_date": "1 Nov 1980 8:00 PM Sat",
+    "nielsen_rank": "#42t / 53",
+    "rating_share": "14.8 Rating / 25 Share",
+    "synopsis": "Les Nessman goes up in a small airplane with pilot Buddy to cover a story, turning a routine assignment into a high-altitude broadcast ordeal.",
+    "featured_cast": [
+      "Arthur Carlson",
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Les Nessman",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "1 Nov 1980 8:00 PM Sat",
+        "nielsen_rank": "#42t / 53",
+        "rating_share": "14.8 Rating / 25 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e02",
+    "season_episode": "S03E02",
+    "season": 3,
+    "episode_number": 2,
+    "production_code": "0048",
+    "episode_title": "JENNIFER MOVES",
+    "original_air_date": "8 Nov 1980 8:00 PM Sat",
+    "nielsen_rank": "#46t / 67",
+    "rating_share": "15.4 Rating / 27 Share",
+    "synopsis": "Jennifer Marlowe moves to a new apartment, sparking help, curiosity, and comedy among the WKRP staff.",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "8 Nov 1980 8:00 PM Sat",
+        "nielsen_rank": "#46t / 67",
+        "rating_share": "15.4 Rating / 27 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e03",
+    "season_episode": "S03E03",
+    "season": 3,
+    "episode_number": 3,
+    "production_code": "0049",
+    "episode_title": "REAL FAMILIES",
+    "original_air_date": "15 Nov 1980 8:00 PM Sat",
+    "nielsen_rank": "#46 / 56",
+    "rating_share": "15.0 Rating / 26 Share",
+    "synopsis": "A television crew ('Real Families') profiles WKRP's staff and office life, leading to candid—and chaotic—interviews.",
+    "featured_cast": [
+      "Andy Travis",
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Jennifer Marlowe",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "15 Nov 1980 8:00 PM Sat",
+        "nielsen_rank": "#46 / 56",
+        "rating_share": "15.0 Rating / 26 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e04",
+    "season_episode": "S03E04",
+    "season": 3,
+    "episode_number": 4,
+    "production_code": "0051",
+    "episode_title": "THE BABY",
+    "original_air_date": "22 Nov 1980 8:00 PM Sat",
+    "nielsen_rank": "#40 / 60",
+    "rating_share": "17.9 Rating / 30 Share",
+    "synopsis": "Hospital and baby-related comedy unfolds as Johnny Fever, Venus Flytrap, and the crew deal with unexpected situations.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "22 Nov 1980 8:00 PM Sat",
+        "nielsen_rank": "#40 / 60",
+        "rating_share": "17.9 Rating / 30 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e05",
+    "season_episode": "S03E05",
+    "season": 3,
+    "episode_number": 5,
+    "production_code": "0050",
+    "episode_title": "HOTEL OCEANVIEW",
+    "original_air_date": "29 Nov 1980 8:00 PM Sat",
+    "nielsen_rank": "#40 / 64",
+    "rating_share": "16.9 Rating / 28 Share",
+    "synopsis": "A trip to Hotel Oceanview mixes Herb Tarlek's romantic schemes, station moments, and lobby/room comedy.",
+    "featured_cast": [
+      "Herb Tarlek"
+    ],
+    "notes": "Actor bios: Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "29 Nov 1980 8:00 PM Sat",
+        "nielsen_rank": "#40 / 64",
+        "rating_share": "16.9 Rating / 28 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e06",
+    "season_episode": "S03E06",
+    "season": 3,
+    "episode_number": 6,
+    "production_code": "0053",
+    "episode_title": "A MILE IN MY SHOES",
+    "original_air_date": "6 Dec 1980 8:00 PM Sat",
+    "nielsen_rank": "#38t / 66",
+    "rating_share": "17.3 Rating / 30 Share",
+    "synopsis": "Role reversal and perspective shifts ('A Mile in My Shoes') push Johnny Fever and Venus Flytrap into unfamiliar territory.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "6 Dec 1980 8:00 PM Sat",
+        "nielsen_rank": "#38t / 66",
+        "rating_share": "17.3 Rating / 30 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e07",
+    "season_episode": "S03E07",
+    "season": 3,
+    "episode_number": 7,
+    "production_code": "0052",
+    "episode_title": "BAH HUMBUG",
+    "original_air_date": "20 Dec 1980 8:00 PM Sat",
+    "nielsen_rank": "#36 / 72",
+    "rating_share": "18.1 Rating / 30 Share",
+    "synopsis": "In a WKRP holiday twist on A Christmas Carol, Arthur Carlson experiences flashbacks to WKRP in 1954 and visits from spectral guides.",
+    "featured_cast": [
+      "Arthur Carlson",
+      "Les Nessman",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "20 Dec 1980 8:00 PM Sat",
+        "nielsen_rank": "#36 / 72",
+        "rating_share": "18.1 Rating / 30 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e08",
+    "season_episode": "S03E08",
+    "season": 3,
+    "episode_number": 8,
+    "production_code": "0054",
+    "episode_title": "BABY, IT'S COLD INSIDE",
+    "original_air_date": "3 Jan 1981 8:00 PM Sat",
+    "nielsen_rank": "#16 / 65",
+    "rating_share": "21.9 Rating / 35 Share",
+    "synopsis": "A heating/cold-snap crisis hits the station ('Baby, It's Cold Inside'), forcing the staff to broadcast through freezing conditions.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Mama Carlson",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "3 Jan 1981 8:00 PM Sat",
+        "nielsen_rank": "#16 / 65",
+        "rating_share": "21.9 Rating / 35 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e09",
+    "season_episode": "S03E09",
+    "season": 3,
+    "episode_number": 9,
+    "production_code": "0055",
+    "episode_title": "THE PAINTING",
+    "original_air_date": "10 Jan 1981 8:00 PM Sat",
+    "nielsen_rank": "#34t / 68",
+    "rating_share": "18.8 Rating / 31 Share",
+    "synopsis": "A painting brought into the station sparks debate, appraisal curiosity, and banter among Bailey, Andy, Johnny, and Venus.",
+    "featured_cast": [
+      "Andy Travis",
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "10 Jan 1981 8:00 PM Sat",
+        "nielsen_rank": "#34t / 68",
+        "rating_share": "18.8 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e10",
+    "season_episode": "S03E10",
+    "season": 3,
+    "episode_number": 10,
+    "production_code": "0056",
+    "episode_title": "DAYDREAMS",
+    "original_air_date": "17 Jan 1981 8:00 PM Sat",
+    "nielsen_rank": "#43t / 67",
+    "rating_share": "17.3 Rating / 28 Share",
+    "synopsis": "Daydreams allow Jennifer Marlowe, Les Nessman, and Andy Travis to step into imaginative inner fantasies.",
+    "featured_cast": [
+      "Andy Travis",
+      "Jennifer Marlowe",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Jennifer Marlowe — Loni Anderson (Aug 5, 1945 – Aug 3, 2025, St. Paul, MN) earned Emmy and Golden Globe nominations playing receptionist Jennifer Marlowe on WKRP in Cincinnati (1978–1982) and went on to star in series such as Partners in Crime, Easy Street, and Nurses. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "17 Jan 1981 8:00 PM Sat",
+        "nielsen_rank": "#43t / 67",
+        "rating_share": "17.3 Rating / 28 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e11",
+    "season_episode": "S03E11",
+    "season": 3,
+    "episode_number": 11,
+    "production_code": "0057",
+    "episode_title": "FROG STORY",
+    "original_air_date": "24 Jan 1981 8:00 PM Sat",
+    "nielsen_rank": "#25t / 67",
+    "rating_share": "19.3 Rating / 32 Share",
+    "synopsis": "Les Nessman's dramatic self-diagnosis of a rare/exotic ailment ('Frog Story') turns the newsroom into a comedy stage.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "24 Jan 1981 8:00 PM Sat",
+        "nielsen_rank": "#25t / 67",
+        "rating_share": "19.3 Rating / 32 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e12",
+    "season_episode": "S03E12",
+    "season": 3,
+    "episode_number": 12,
+    "production_code": "0060",
+    "episode_title": "VENUS AND THE MAN",
+    "original_air_date": "31 Jan 1981 8:00 PM Sat",
+    "nielsen_rank": "#39t / 68",
+    "rating_share": "18.4 Rating / 30 Share",
+    "synopsis": "Venus Flytrap's personal life and relationships take center stage alongside Mr. Carlson's PSAs and office scenes.",
+    "featured_cast": [
+      "Andy Travis",
+      "Arthur Carlson",
+      "Bailey Quarters",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "31 Jan 1981 8:00 PM Sat",
+        "nielsen_rank": "#39t / 68",
+        "rating_share": "18.4 Rating / 30 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e13",
+    "season_episode": "S03E13",
+    "season": 3,
+    "episode_number": 13,
+    "production_code": "0058/0059",
+    "episode_title": "DR. FEVER AND MR. TIDE",
+    "original_air_date": "7 Feb 1981 8:00 PM Sat",
+    "nielsen_rank": "#26t / 64",
+    "rating_share": "19.7 Rating / 31 Share",
+    "synopsis": "WKRP ties into the 'Gotta Dance' television dance phenomenon with flashy host Rip Tide, clashing with Johnny Fever's rock sensibilities.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "7 Feb 1981 8:00 PM Sat",
+        "nielsen_rank": "#26t / 64",
+        "rating_share": "19.7 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e14",
+    "season_episode": "S03E14",
+    "season": 3,
+    "episode_number": 14,
+    "production_code": "0061",
+    "episode_title": "ASK JENNIFER",
+    "original_air_date": "14 Feb 1981 8:00 PM Sat",
+    "nielsen_rank": "#49 / 66",
+    "rating_share": "15.9 Rating / 27 Share",
+    "synopsis": "Jennifer Marlowe fields relationship and advice questions ('Ask Jennifer'), showcasing her deadpan wisdom.",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "14 Feb 1981 8:00 PM Sat",
+        "nielsen_rank": "#49 / 66",
+        "rating_share": "15.9 Rating / 27 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e15",
+    "season_episode": "S03E15",
+    "season": 3,
+    "episode_number": 15,
+    "production_code": "0062",
+    "episode_title": "I AM WOMAN",
+    "original_air_date": "21 Feb 1981 8:00 PM Sat",
+    "nielsen_rank": "#39 / 69",
+    "rating_share": "18.4 Rating / 31 Share",
+    "synopsis": "A campaign to save the historic Flimm building rallies WKRP's staff and on-air voices behind a local preservation cause.",
+    "featured_cast": [
+      "Andy Travis",
+      "Arthur Carlson",
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "21 Feb 1981 8:00 PM Sat",
+        "nielsen_rank": "#39 / 69",
+        "rating_share": "18.4 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e16",
+    "season_episode": "S03E16",
+    "season": 3,
+    "episode_number": 16,
+    "production_code": "0063",
+    "episode_title": "SECRETS OF DAYTON HEIGHTS",
+    "original_air_date": "28 Feb 1981 8:00 PM Sat",
+    "nielsen_rank": "#25t / 62",
+    "rating_share": "18.9 Rating / 33 Share",
+    "synopsis": "Neighborhood lore ('Secrets of Dayton Heights'), barber-shop scenes, and booth chaos build toward an explosive console moment.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "28 Feb 1981 8:00 PM Sat",
+        "nielsen_rank": "#25t / 62",
+        "rating_share": "18.9 Rating / 33 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e17",
+    "season_episode": "S03E17",
+    "season": 3,
+    "episode_number": 17,
+    "production_code": "0064",
+    "episode_title": "OUT TO LUNCH",
+    "original_air_date": "14 Mar 1981 8:00 PM Sat",
+    "nielsen_rank": "#42t / 69",
+    "rating_share": "16.0 Rating / 27 Share",
+    "synopsis": "Herb Tarlek lands a big lunch/client opportunity with Charlie Bathgate while sweepstakes excitement ripples through the station.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Herb Tarlek"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "14 Mar 1981 8:00 PM Sat",
+        "nielsen_rank": "#42t / 69",
+        "rating_share": "16.0 Rating / 27 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e18",
+    "season_episode": "S03E18",
+    "season": 3,
+    "episode_number": 18,
+    "production_code": "0065",
+    "episode_title": "A SIMPLE LITTLE WEDDING",
+    "original_air_date": "21 Mar 1981 8:00 PM Sat",
+    "nielsen_rank": "#35 / 63",
+    "rating_share": "16.3 Rating / 28 Share",
+    "synopsis": "Wedding plans and a bachelor party bring out classic WKRP camaraderie, music, and comic mishaps.",
+    "featured_cast": [
+      "Jennifer Marlowe"
+    ],
+    "notes": "Actor bios: Jennifer Marlowe — Loni Anderson (Aug 5, 1945 – Aug 3, 2025, St. Paul, MN) earned Emmy and Golden Globe nominations playing receptionist Jennifer Marlowe on WKRP in Cincinnati (1978–1982) and went on to star in series such as Partners in Crime, Easy Street, and Nurses.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "21 Mar 1981 8:00 PM Sat",
+        "nielsen_rank": "#35 / 63",
+        "rating_share": "16.3 Rating / 28 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e19",
+    "season_episode": "S03E19",
+    "season": 3,
+    "episode_number": 19,
+    "production_code": "0066",
+    "episode_title": "NOTHING TO FEAR BUT...",
+    "original_air_date": "28 Mar 1981 8:00 PM Sat",
+    "nielsen_rank": "#51 / 65",
+    "rating_share": "13.9 Rating / 25 Share",
+    "synopsis": "Post-wedding reception scenes, station jitters, and late-shift alarms keep the staff on their toes.",
+    "featured_cast": [
+      "Andy Travis",
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Les Nessman",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "28 Mar 1981 8:00 PM Sat",
+        "nielsen_rank": "#51 / 65",
+        "rating_share": "13.9 Rating / 25 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e20",
+    "season_episode": "S03E20",
+    "season": 3,
+    "episode_number": 20,
+    "production_code": "0067",
+    "episode_title": "TIL DEBT DO US PART",
+    "original_air_date": "4 Apr 1981 8:00 PM Sat",
+    "nielsen_rank": "#46 / 62",
+    "rating_share": "15.0 Rating / 26 Share",
+    "synopsis": "Money troubles, debt jokes, and vacation ticket payoffs drive the comedy for Johnny Fever and the crew.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "4 Apr 1981 8:00 PM Sat",
+        "nielsen_rank": "#46 / 62",
+        "rating_share": "15.0 Rating / 26 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s03e21",
+    "season_episode": "S03E21",
+    "season": 3,
+    "episode_number": 21,
+    "production_code": "0068",
+    "episode_title": "CLEAN UP RADIO EVERYWHERE",
+    "original_air_date": "11 Apr 1981 8:00 PM Sat",
+    "nielsen_rank": "#49t / 64",
+    "rating_share": "13.9 Rating / 25 Share",
+    "synopsis": "A 'clean up radio' push and Dr. Bob Halyers's broadcast/office antics challenge WKRP's edgy on-air style.",
+    "featured_cast": [
+      "Arthur Carlson"
+    ],
+    "notes": "Actor bios: Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "11 Apr 1981 8:00 PM Sat",
+        "nielsen_rank": "#49t / 64",
+        "rating_share": "13.9 Rating / 25 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04_rerun",
+    "season_episode": "S04_RERUN",
+    "season": 4,
+    "episode_number": 0,
+    "production_code": "",
+    "episode_title": "Bah Humbug (R)",
+    "original_air_date": "23 Dec 1981 8:30 PM Wed",
+    "nielsen_rank": "#42t / 69",
+    "rating_share": "14.2 Rating / 25 Share",
+    "synopsis": "",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "23 Dec 1981 8:30 PM Wed",
+        "nielsen_rank": "#42t / 69",
+        "rating_share": "14.2 Rating / 25 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "7 Jun 1982 8:30 PM Mon",
+        "nielsen_rank": "#17 / 69",
+        "rating_share": "15.7 Rating / 28 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "14 Jun 1982 8:30 PM Mon",
+        "nielsen_rank": "#13 / 67",
+        "rating_share": "16.2 Rating / 31 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "21 Jun 1982 8:30 PM Mon",
+        "nielsen_rank": "#14 / 64",
+        "rating_share": "16.1 Rating / 30 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "28 Jun 1982 8:30 PM Mon",
+        "nielsen_rank": "#6 / 68",
+        "rating_share": "17.3 Rating / 31 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "5 Jul 1982 8:30 PM Mon",
+        "nielsen_rank": "#15t / 70",
+        "rating_share": "15.7 Rating / 32 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "12 Jul 1982 8:30 PM Mon",
+        "nielsen_rank": "#18 / 63",
+        "rating_share": "14.4 Rating / 28 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "19 Jul 1982 8:30 PM Mon",
+        "nielsen_rank": "#10 / 73",
+        "rating_share": "16.6 Rating / 31 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "26 Jul 1982 8:30 PM Mon",
+        "nielsen_rank": "#4t / 66",
+        "rating_share": "18.0 Rating / 34 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "2 Aug 1982 8:30 PM Mon",
+        "nielsen_rank": "#11 / 69",
+        "rating_share": "16.7 Rating / 31 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "16 Aug 1982 8:30 PM Mon",
+        "nielsen_rank": "#18 / 59",
+        "rating_share": "14.1 Rating / 26 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "23 Aug 1982 8:30 PM Mon",
+        "nielsen_rank": "#7 / 61",
+        "rating_share": "20.2 Rating / 35 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "30 Aug 1982 8:30 PM Mon",
+        "nielsen_rank": "#7 / 66",
+        "rating_share": "18.3 Rating / 32 Share",
+        "air_type": "Rerun"
+      },
+      {
+        "air_date": "13 Sept 1982 8:30 PM Mon",
+        "nielsen_rank": "#16 / 61",
+        "rating_share": "16.2 Rating / 25 Share",
+        "air_type": "Rerun"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e01",
+    "season_episode": "S04E01",
+    "season": 4,
+    "episode_number": 1,
+    "production_code": "0070",
+    "episode_title": "AN EXPLOSIVE AFFAIR PT. 1",
+    "original_air_date": "7 Oct 1981 8:30 PM Wed",
+    "nielsen_rank": "#15 / 54",
+    "rating_share": "21.8 Rating / 34 Share",
+    "synopsis": "An explosive mishap at the transmitter site leaves Johnny Fever and Venus Flytrap stranded together in a tense two-part opener.",
+    "featured_cast": [
+      "Arthur Carlson",
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "7 Oct 1981 8:30 PM Wed",
+        "nielsen_rank": "#15 / 54",
+        "rating_share": "21.8 Rating / 34 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e02",
+    "season_episode": "S04E02",
+    "season": 4,
+    "episode_number": 2,
+    "production_code": "0071",
+    "episode_title": "AN EXPLOSIVE AFFAIR PT. 2",
+    "original_air_date": "14 Oct 1981 8:30 PM Wed",
+    "nielsen_rank": "#30 / 57",
+    "rating_share": "18.7 Rating / 28 Share",
+    "synopsis": "Stranded at the transmitter in Part 2, Johnny Fever and Venus Flytrap pass time, troubleshoot, and face the climax of the crisis.",
+    "featured_cast": [
+      "Andy Travis",
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "14 Oct 1981 8:30 PM Wed",
+        "nielsen_rank": "#30 / 57",
+        "rating_share": "18.7 Rating / 28 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e03",
+    "season_episode": "S04E03",
+    "season": 4,
+    "episode_number": 3,
+    "production_code": "0069",
+    "episode_title": "THE UNION",
+    "original_air_date": "21 Oct 1981 8:30 PM Wed",
+    "nielsen_rank": "#33 / 58",
+    "rating_share": "17.7 Rating / 27 Share",
+    "synopsis": "Unionization talk and workplace organizing stir up debates among Les Nessman, Herb Tarlek, the DJs, and management.",
+    "featured_cast": [
+      "Andy Travis",
+      "Arthur Carlson",
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Jennifer Marlowe",
+      "Les Nessman",
+      "Mama Carlson",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "21 Oct 1981 8:30 PM Wed",
+        "nielsen_rank": "#33 / 58",
+        "rating_share": "17.7 Rating / 27 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e04",
+    "season_episode": "S04E04",
+    "season": 4,
+    "episode_number": 4,
+    "production_code": "0072",
+    "episode_title": "RUMORS",
+    "original_air_date": "28 Oct 1981 8:30 PM Wed",
+    "nielsen_rank": "#42t / 67",
+    "rating_share": "15.8 Rating / 22 Share",
+    "synopsis": "Station rumors about Johnny Fever and Bailey Quarters spread through WKRP while substitute DJ Rex Erhardt fills in.",
+    "featured_cast": [
+      "Andy Travis",
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "28 Oct 1981 8:30 PM Wed",
+        "nielsen_rank": "#42t / 67",
+        "rating_share": "15.8 Rating / 22 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e05",
+    "season_episode": "S04E05",
+    "season": 4,
+    "episode_number": 5,
+    "production_code": "0073",
+    "episode_title": "STRAIGHT FROM THE HEART",
+    "original_air_date": "4 Nov 1981 8:30 PM Wed",
+    "nielsen_rank": "#57 / 69",
+    "rating_share": "14.1 Rating / 22 Share",
+    "synopsis": "Heart-to-heart moments and booth conversations highlight Venus Flytrap, Johnny Fever, and Bailey Quarters.",
+    "featured_cast": [
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "4 Nov 1981 8:30 PM Wed",
+        "nielsen_rank": "#57 / 69",
+        "rating_share": "14.1 Rating / 22 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e06",
+    "season_episode": "S04E06",
+    "season": 4,
+    "episode_number": 6,
+    "production_code": "0074",
+    "episode_title": "WHO'S ON FIRST",
+    "original_air_date": "11 Nov 1981 8:30 PM Wed",
+    "nielsen_rank": "#45 / 73",
+    "rating_share": "16.9 Rating / 25 Share",
+    "synopsis": "Classic comedy timing and cash/money antics play out across the bullpen and studio in 'Who's on First'.",
+    "featured_cast": [
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Les Nessman",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "11 Nov 1981 8:30 PM Wed",
+        "nielsen_rank": "#45 / 73",
+        "rating_share": "16.9 Rating / 25 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e07",
+    "season_episode": "S04E07",
+    "season": 4,
+    "episode_number": 7,
+    "production_code": "0075",
+    "episode_title": "THREE DAYS OF THE CONDO",
+    "original_air_date": "18 Nov 1981 8:30 PM Wed",
+    "nielsen_rank": "#50t / 65",
+    "rating_share": "14.0 Rating / 21 Share",
+    "synopsis": "Condo living, mail sorting, and real-estate/commercial humor unfold around Johnny Fever, Venus Flytrap, and Herb Tarlek.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "18 Nov 1981 8:30 PM Wed",
+        "nielsen_rank": "#50t / 65",
+        "rating_share": "14.0 Rating / 21 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e08",
+    "season_episode": "S04E08",
+    "season": 4,
+    "episode_number": 8,
+    "production_code": "0076",
+    "episode_title": "JENNIFER AND THE WILL",
+    "original_air_date": "2 Dec 1981 8:30 PM Wed",
+    "nielsen_rank": "#57 / 71",
+    "rating_share": "13.7 Rating / 21 Share",
+    "synopsis": "A will and inheritance storyline involving Jennifer Marlowe sparks speculation and antics across the station.",
+    "featured_cast": [
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Jennifer Marlowe",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "2 Dec 1981 8:30 PM Wed",
+        "nielsen_rank": "#57 / 71",
+        "rating_share": "13.7 Rating / 21 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e09",
+    "season_episode": "S04E09",
+    "season": 4,
+    "episode_number": 9,
+    "production_code": "0078",
+    "episode_title": "LOVE, EXCITING AND NEW",
+    "original_air_date": "9 Dec 1981 8:30 PM Wed",
+    "nielsen_rank": "#65t / 73",
+    "rating_share": "11.7 Rating / 17 Share",
+    "synopsis": "New formats, fresh angles, and station shakeups test WKRP's lineup as Season 4 continues.",
+    "featured_cast": [],
+    "notes": "",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "9 Dec 1981 8:30 PM Wed",
+        "nielsen_rank": "#65t / 73",
+        "rating_share": "11.7 Rating / 17 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e10",
+    "season_episode": "S04E10",
+    "season": 4,
+    "episode_number": 10,
+    "production_code": "0077",
+    "episode_title": "THE CONSULTANT",
+    "original_air_date": "30 Dec 1981 8:30 PM Wed",
+    "nielsen_rank": "#40t / 66",
+    "rating_share": "15.5 Rating / 24 Share",
+    "synopsis": "An outside broadcast consultant (Norris Breeze) evaluates WKRP, clashing with the station's established habits.",
+    "featured_cast": [
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "30 Dec 1981 8:30 PM Wed",
+        "nielsen_rank": "#40t / 66",
+        "rating_share": "15.5 Rating / 24 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e11",
+    "season_episode": "S04E11",
+    "season": 4,
+    "episode_number": 11,
+    "production_code": "0079",
+    "episode_title": "YOU CAN'T GO OUT OF TOWN AGAIN",
+    "original_air_date": "6 Jan 1982 8:30 PM Wed",
+    "nielsen_rank": "#48 / 70",
+    "rating_share": "16.1 Rating / 24 Share",
+    "synopsis": "Arthur Carlson's bar/jukebox outings, Venus Flytrap's appointments, and station routines weave together in 'You Can't Go Out of Town Again'.",
+    "featured_cast": [
+      "Arthur Carlson",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Arthur Carlson — Gordon Jump (Apr 1, 1932 – Sep 22, 2003, Dayton, OH) worked in television broadcasting in Topeka and theater in California before playing general manager Arthur 'Big Guy' Carlson on WKRP in Cincinnati (1978–1982), later appearing on Growing Pains and Seinfeld and serving as the Maytag repairman in commercials. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "6 Jan 1982 8:30 PM Wed",
+        "nielsen_rank": "#48 / 70",
+        "rating_share": "16.1 Rating / 24 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e12",
+    "season_episode": "S04E12",
+    "season": 4,
+    "episode_number": 12,
+    "production_code": "0082",
+    "episode_title": "JENNIFER AND JOHNNY'S CHARITY",
+    "original_air_date": "13 Jan 1982 8:00 PM Wed",
+    "nielsen_rank": "#52 / 70",
+    "rating_share": "15.8 Rating / 22 Share",
+    "synopsis": "Johnny Fever and Jennifer Marlowe organize a charity drive, hitting up coworkers for donations with mixed results.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Les Nessman",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "13 Jan 1982 8:00 PM Wed",
+        "nielsen_rank": "#52 / 70",
+        "rating_share": "15.8 Rating / 22 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e13",
+    "season_episode": "S04E13",
+    "season": 4,
+    "episode_number": 13,
+    "production_code": "0080",
+    "episode_title": "PILLS",
+    "original_air_date": "20 Jan 1982 8:00 PM Wed",
+    "nielsen_rank": "#54t / 72",
+    "rating_share": "14.9 Rating / 22 Share",
+    "synopsis": "Pills found in the studio spark concern, investigation, and syndication/tape comedy among Andy, Johnny, and Venus.",
+    "featured_cast": [
+      "Andy Travis",
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "20 Jan 1982 8:00 PM Wed",
+        "nielsen_rank": "#54t / 72",
+        "rating_share": "14.9 Rating / 22 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e14",
+    "season_episode": "S04E14",
+    "season": 4,
+    "episode_number": 14,
+    "production_code": "0081",
+    "episode_title": "CHANGES",
+    "original_air_date": "3 Feb 1982 8:00 PM Wed",
+    "nielsen_rank": "#49t / 71",
+    "rating_share": "15.4 Rating / 23 Share",
+    "synopsis": "Changes in station life, record shelving, and interviews highlight transitions for Venus Flytrap, Johnny Fever, and the newsroom.",
+    "featured_cast": [
+      "Bailey Quarters",
+      "Dr. Johnny Fever",
+      "Les Nessman",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Bailey Quarters — Jan Smithers (b. Jul 3, 1949, North Hollywood, CA) began in fashion modeling and music before winning her signature role as Bailey Quarters on WKRP in Cincinnati (1978–1982), followed by guest and recurring roles on TV dramas and comedies including The Love Boat, Hotel, and Murder, She Wrote. | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "3 Feb 1982 8:00 PM Wed",
+        "nielsen_rank": "#49t / 71",
+        "rating_share": "15.4 Rating / 23 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e15",
+    "season_episode": "S04E15",
+    "season": 4,
+    "episode_number": 15,
+    "production_code": "0083",
+    "episode_title": "I'LL TAKE ROMANCE",
+    "original_air_date": "17 Feb 1982 8:00 PM Wed",
+    "nielsen_rank": "#37 / 72",
+    "rating_share": "16.9 Rating / 26 Share",
+    "synopsis": "A broadcasters' dinner-dance and dating-service storyline ('I'll Take Romance') brings out formalwear and awkward comedy.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Jennifer Marlowe",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms. | Jennifer Marlowe — Loni Anderson (Aug 5, 1945 – Aug 3, 2025, St. Paul, MN) earned Emmy and Golden Globe nominations playing receptionist Jennifer Marlowe on WKRP in Cincinnati (1978–1982) and went on to star in series such as Partners in Crime, Easy Street, and Nurses.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "17 Feb 1982 8:00 PM Wed",
+        "nielsen_rank": "#37 / 72",
+        "rating_share": "16.9 Rating / 26 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e16",
+    "season_episode": "S04E16",
+    "season": 4,
+    "episode_number": 16,
+    "production_code": "0086",
+    "episode_title": "CIRCUMSTANTIAL EVIDENCE",
+    "original_air_date": "24 Feb 1982 8:00 PM Wed",
+    "nielsen_rank": "#53 / 64",
+    "rating_share": "13.2 Rating / 21 Share",
+    "synopsis": "Suspicion and circumstantial clues around the station keep Johnny Fever and Venus Flytrap trading banter.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "24 Feb 1982 8:00 PM Wed",
+        "nielsen_rank": "#53 / 64",
+        "rating_share": "13.2 Rating / 21 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e17",
+    "season_episode": "S04E17",
+    "season": 4,
+    "episode_number": 17,
+    "production_code": "0084",
+    "episode_title": "FIRE",
+    "original_air_date": "17 Mar 1982 9:00 PM Wed",
+    "nielsen_rank": "#39t / 68",
+    "rating_share": "16.0 Rating / 26 Share",
+    "synopsis": "A fire scare or emergency storyline tests WKRP's response and office coordination.",
+    "featured_cast": [
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "17 Mar 1982 9:00 PM Wed",
+        "nielsen_rank": "#39t / 68",
+        "rating_share": "16.0 Rating / 26 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e18",
+    "season_episode": "S04E18",
+    "season": 4,
+    "episode_number": 18,
+    "production_code": "0085",
+    "episode_title": "DEAR LIAR",
+    "original_air_date": "24 Mar 1982 9:00 PM Wed",
+    "nielsen_rank": "#54t / 69",
+    "rating_share": "14.0 Rating / 22 Share",
+    "synopsis": "Misunderstandings and tall tales ('Dear Liar') ripple through Les Nessman's news desk and Johnny Fever's show.",
+    "featured_cast": [
+      "Dr. Johnny Fever",
+      "Les Nessman"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "24 Mar 1982 9:00 PM Wed",
+        "nielsen_rank": "#54t / 69",
+        "rating_share": "14.0 Rating / 22 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e19",
+    "season_episode": "S04E19",
+    "season": 4,
+    "episode_number": 19,
+    "production_code": "0087",
+    "episode_title": "THE CREATION OF VENUS",
+    "original_air_date": "31 Mar 1982 9:00 PM Wed",
+    "nielsen_rank": "#36 / 69",
+    "rating_share": "15.6 Rating / 25 Share",
+    "synopsis": "Flashbacks and station lore trace how Venus Flytrap came to join WKRP and shape its nighttime sound.",
+    "featured_cast": [
+      "Andy Travis",
+      "Dr. Johnny Fever",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "31 Mar 1982 9:00 PM Wed",
+        "nielsen_rank": "#36 / 69",
+        "rating_share": "15.6 Rating / 25 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e20",
+    "season_episode": "S04E20",
+    "season": 4,
+    "episode_number": 20,
+    "production_code": "0090",
+    "episode_title": "UP AND DOWN THE DIAL",
+    "original_air_date": "21 Apr 1982 9:00 PM Wed",
+    "nielsen_rank": "#59 / 72",
+    "rating_share": "11.0 Rating / 18 Share",
+    "synopsis": "Dial-hopping, booth hangouts, and late-night camaraderie bring Johnny Fever, Venus Flytrap, Andy, and Herb together.",
+    "featured_cast": [
+      "Andy Travis",
+      "Dr. Johnny Fever",
+      "Herb Tarlek",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Andy Travis — Gary Sandy (b. Dec 25, 1945, Dayton, OH) studied at Wilmington College and the American Academy of Dramatic Arts, worked in daytime TV and Broadway (including Saturday Sunday Monday and The Pirates of Penzance), and played program director Andy Travis across WKRP in Cincinnati (1978–1982). | Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class. | Herb Tarlek — Frank Bonner (Feb 28, 1942 – Jun 16, 2021, Little Rock, AR) played ad sales manager Herb Tarlek across WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), while also directing episodes of WKRP and numerous other sitcoms.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "21 Apr 1982 9:00 PM Wed",
+        "nielsen_rank": "#59 / 72",
+        "rating_share": "11.0 Rating / 18 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e21",
+    "season_episode": "S04E21",
+    "season": 4,
+    "episode_number": 21,
+    "production_code": "0089",
+    "episode_title": "TO ERR IS HUMAN",
+    "original_air_date": "9 Aug 1982 8:30 PM Mon",
+    "nielsen_rank": "#4 / 69",
+    "rating_share": "18.7 Rating / 33 Share",
+    "synopsis": "Human error, commercials, and on-air blunders take center stage in 'To Err Is Human'.",
+    "featured_cast": [
+      "Dr. Johnny Fever"
+    ],
+    "notes": "Actor bios: Dr. Johnny Fever — Howard Hesseman (Feb 27, 1940 – Jan 29, 2022, Lebanon, OR) came from improv comedy (The Committee) and real-world FM radio DJ work before playing Dr. Johnny Fever on WKRP in Cincinnati (1978–1982) and Charlie Moore on Head of the Class.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "9 Aug 1982 8:30 PM Mon",
+        "nielsen_rank": "#4 / 69",
+        "rating_share": "18.7 Rating / 33 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  },
+  {
+    "episode_id": "s04e22",
+    "season_episode": "S04E22",
+    "season": 4,
+    "episode_number": 22,
+    "production_code": "0088",
+    "episode_title": "THE IMPOSSIBLE DREAM",
+    "original_air_date": "20 Sept 1982 8:30 PM Mon",
+    "nielsen_rank": "#8 / 60",
+    "rating_share": "20.8 Rating / 31 Share",
+    "synopsis": "Season 4 concludes with ambitious dreams and station moments for Venus Flytrap, Les Nessman, and the WKRP crew.",
+    "featured_cast": [
+      "Les Nessman",
+      "Venus Flytrap"
+    ],
+    "notes": "Actor bios: Les Nessman — Richard Sanders (b. Aug 23, 1940) built a long television career as newsman Les Nessman on WKRP in Cincinnati (1978–1982) and The New WKRP in Cincinnati (1991–1993), also writing episodes for the original series and voicing Bernard Bernoulli in Day of the Tentacle. | Venus Flytrap — Tim Reid (b. Dec 19, 1944, Norfolk, VA) started in comedy as part of the 'Tim and Tom' duo and on The Richard Pryor Show before starring as Venus Flytrap on WKRP in Cincinnati (1978–1982), later starring in Simon & Simon, Frank's Place, and Sister, Sister and directing films/TV.",
+    "images": [],
+    "videos": [],
+    "airings": [
+      {
+        "air_date": "20 Sept 1982 8:30 PM Mon",
+        "nielsen_rank": "#8 / 60",
+        "rating_share": "20.8 Rating / 31 Share",
+        "air_type": "Original Broadcast"
+      }
+    ]
+  }
+]

@@ -3,3 +3,12 @@ _site/
 .wrangler/
 .env
 .DS_Store
+# Local secrets, caches, and staging notes
+*token*
+*oauth*
+*client_secret*
+browser.json
+__pycache__/
+*.pyc
+.~lock.*
+sources/silvia-dashboard/
