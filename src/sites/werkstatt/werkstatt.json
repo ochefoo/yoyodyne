@@ -2,5 +2,5 @@
   "siteId": "ochenas",
   "subdomain": "werkstatt",
   "siteName": "Werkstatt — 504 Brooks Creek 3D",
-  "permalink": "/werkstatt/{{ page.fileSlug }}/"
+  "permalink": "/werkstatt/index.html"
 }

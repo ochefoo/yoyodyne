@@ -87,6 +87,12 @@
   --ds-secondary: #312E81;
 }
 
+[data-site="ochenas"][data-subdomain="werkstatt"] {
+  --ds-accent: #22C55E;
+  --ds-accent-contrast: #FFFFFF;
+  --ds-secondary: #14532D;
+}
+
 /* Base Layout & Shared Components */
 *, *::before, *::after { box-sizing: border-box; }
 body {

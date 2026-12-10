@@ -21,9 +21,15 @@
         </div>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        {% for item in nav %}
-          <a href="{{ item.href }}">{{ item.label }}</a>
-        {% endfor %}
+        {% if siteKey == "ochenas" %}
+          <a href="https://wkrp.ochenas.com/">WKRP</a>
+          <a href="https://concerts.ochenas.com/">Concerts</a>
+          <a href="https://werkstatt.ochenas.com/">Werkstatt</a>
+        {% else %}
+          {% for item in nav %}
+            <a href="{{ item.href }}">{{ item.label }}</a>
+          {% endfor %}
+        {% endif %}
         {% if ctaHref %}
           <a href="{{ ctaHref }}" class="ds-btn-primary" style="padding:0.45rem 0.9rem; font-size:0.8rem;" {% if ctaExternal %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ ctaLabel }}</a>
         {% endif %}
@@ -50,6 +56,8 @@
         <a href="https://wkrp.ochenas.com">wkrp.ochenas.com</a>
         <span>·</span>
         <a href="https://concerts.ochenas.com">concerts.ochenas.com</a>
+        <span>·</span>
+        <a href="https://werkstatt.ochenas.com">werkstatt.ochenas.com</a>
       </div>
     </div>
   </footer>
