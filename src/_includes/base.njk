@@ -41,25 +41,6 @@
     {{ content | safe }}
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>{{ siteTitle }}</strong> <span class="ds-muted">· {{ domain }}</span>
-      </div>
-      <div class="footer-network">
-        <a href="https://coachwrightrv.com">coachwrightrv.com</a>
-        <span>·</span>
-        <a href="https://campsilvia.com">campsilvia.com</a>
-        <span>·</span>
-        <a href="https://ochenas.com">ochenas.com</a>
-        <span>·</span>
-        <a href="https://wkrp.ochenas.com">wkrp.ochenas.com</a>
-        <span>·</span>
-        <a href="https://concerts.ochenas.com">concerts.ochenas.com</a>
-        <span>·</span>
-        <a href="https://werkstatt.ochenas.com">werkstatt.ochenas.com</a>
-      </div>
-    </div>
-  </footer>
+  {% include "footer.njk" %}
 </body>
 </html>

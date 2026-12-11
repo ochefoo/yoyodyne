@@ -1,0 +1,20 @@
+<!-- Yoyodyne Propulsion Systems — Grover's Mill, NJ | Oscillation Overthruster: NOMINAL -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-inner">
+    <div class="yoyo-brand">
+      <span class="yoyo-dot" title="Oscillation Overthruster: Nominal" aria-hidden="true"></span>
+      <span>Part of the <button type="button" class="yoyo-trigger" title="Why is there a watermelon there?" data-yoyo-trigger>Yoyodyne</button> network &mdash; where the future begins tomorrow.</span>
+      <span class="yoyo-whisper ds-muted" data-yoyo-whisper aria-live="polite"></span>
+    </div>
+    <nav class="footer-network" aria-label="Yoyodyne Network">
+      {%- for item in yoyodyneNetwork -%}
+        {%- set isCurrent = (domain == item.domain) -%}
+        <a href="{{ item.url }}"{% if isCurrent %} class="is-active" aria-current="page"{% endif %}>{{ item.domain }}</a>
+        {%- if not loop.last %}<span>·</span>{% endif -%}
+      {%- endfor -%}
+    </nav>
+  </div>
+</footer>
+<script>
+(function(){if(!window.__yoyodyneLogged){window.__yoyodyneLogged=true;console.log("%cYoyodyne Network%c // Dimension 8 link: STABLE. \"Laugh-a while you can, monkey-boy.\"","color:#34d399;font-weight:700;","color:inherit;");}var t=document.querySelector("[data-yoyo-trigger]"),w=document.querySelector("[data-yoyo-whisper]");if(!t||!w)return;var lines=["Why is there a watermelon there?","I'll tell you later.","No matter where you go, there you are."],i=0;t.addEventListener("click",function(){w.textContent="· "+lines[i];t.title=lines[(i+1)%lines.length];i=(i+1)%lines.length;});})();
+</script>
