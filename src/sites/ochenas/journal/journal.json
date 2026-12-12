@@ -1,0 +1,5 @@
+{
+  "layout": "journalPost.njk",
+  "tags": ["ochenasJournal"],
+  "permalink": "/ochenas/journal/{{ page.fileSlug }}/index.html"
+}

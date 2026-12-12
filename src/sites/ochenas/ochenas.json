@@ -3,5 +3,12 @@
   "siteTitle": "ochenas.com",
   "domain": "ochenas.com",
   "brandMonogram": "JO",
-  "layout": "base.njk"
+  "layout": "base.njk",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Projects", "href": "/projects/" },
+    { "label": "Journal", "href": "/journal/" },
+    { "label": "Now", "href": "/now/" },
+    { "label": "About", "href": "/about/" }
+  ]
 }

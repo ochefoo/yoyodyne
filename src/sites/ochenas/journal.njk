@@ -1,0 +1,79 @@
+---
+title: Journal
+description: Writing and field notes across Human, Physical, Digital, and Property projects.
+permalink: /ochenas/journal/index.html
+---
+<section class="hub-page">
+  <div class="container" style="display:flex; flex-direction:column; gap:1.5rem;">
+    <div class="ds-card hub-hero-card">
+      <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <span class="ds-badge ds-badge-accent">OCHENAS.COM / JOURNAL</span>
+        <span class="hub-stamp" id="journal-count-stamp">{{ collections.ochenasJournal.length }} ENTRIES · MARKDOWN-BACKED</span>
+      </div>
+      <div>
+        <h1 class="ds-display" style="font-size:clamp(1.75rem,3.4vw,2.5rem); margin:0 0 0.45rem;">Journal &amp; Field Notes</h1>
+        <p class="ds-muted" style="margin:0; max-width:66ch;">Notes, build decisions, music rabbit holes, and property logs across four project lenses: <strong>Human, Physical, Digital, and Property</strong>.</p>
+      </div>
+      <div id="journal-filters" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <button type="button" data-cat="All" class="ds-btn-secondary is-active">All ({{ collections.ochenasJournal.length }})</button>
+        <button type="button" data-cat="Human" class="ds-btn-secondary">Human</button>
+        <button type="button" data-cat="Physical" class="ds-btn-secondary">Physical</button>
+        <button type="button" data-cat="Digital" class="ds-btn-secondary">Digital</button>
+        <button type="button" data-cat="Property" class="ds-btn-secondary">Property</button>
+      </div>
+    </div>
+
+    <div id="journal-grid" class="grid-2">
+      {% for post in collections.ochenasJournal | reverse %}
+        {% set catName = post.data.category or "Digital" %}
+        <a
+          href="/journal/{{ post.fileSlug }}/"
+          class="ds-card hub-journal-card journal-item"
+          data-category="{{ catName }}"
+        >
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.6rem;">
+              <span class="ds-badge hub-cat-{{ catName | lower }}">{{ catName }}</span>
+              <span class="ds-mono ds-muted" style="font-size:0.75rem;">{{ post.data.dateString }}</span>
+            </div>
+            <h2 class="ds-display" style="font-size:1.2rem; margin:0 0 0.45rem;">{{ post.data.title }}</h2>
+            {% if post.data.summary %}<p class="ds-muted" style="font-size:0.9rem; margin:0;">{{ post.data.summary }}</p>{% endif %}
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.75rem; border-top:1px solid var(--ds-border); font-size:0.76rem;" class="ds-mono">
+            <span class="ds-muted">/journal/{{ post.fileSlug }}/</span>
+            <span style="color:#FFA057; font-weight:600;">Read →</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('#journal-filters button'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#journal-grid .journal-item'));
+  var stamp = document.getElementById('journal-count-stamp');
+
+  function setCat(cat) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = cat === 'All' || card.getAttribute('data-category') === cat;
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    buttons.forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-cat') === cat);
+    });
+    if (stamp) stamp.textContent = shown + (shown === 1 ? ' ENTRY' : ' ENTRIES') + (cat === 'All' ? ' · ALL CATEGORIES' : ' · ' + cat.toUpperCase());
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setCat(b.getAttribute('data-cat')); });
+  });
+
+  var initCat = new URLSearchParams(window.location.search).get('category');
+  if (initCat) setCat(initCat);
+})();
+</script>

@@ -1,55 +1,259 @@
 ---
 title: Home
-description: Personal hub for WKRP, Concerts, and Werkstatt.
+description: Personal hub for Jonathan Ochenas — cross-archive search, WKRP, Concerts, Werkstatt, and field journal.
 permalink: /ochenas/index.html
 ---
-<section class="hero-section">
-  <div class="container hero-grid">
-    <span class="ds-badge ds-badge-accent">ochenas.com</span>
-    <h1 class="ds-display hero-title">Jonathan Ochenas</h1>
-    <p class="hero-lead">Personal hub for radio history, live show archives, and workshop builds.</p>
-    <div class="hero-actions">
-      <a href="/projects/" class="ds-btn-primary">Explore Projects</a>
+<section class="hub-page">
+  <div class="container" style="display:flex; flex-direction:column; gap:1.75rem;">
+    <!-- Hero + Cross-Archive Omnisearch -->
+    <div class="ds-card hub-hero-card">
+      <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <span class="ds-badge ds-badge-accent">OCHENAS.COM · SPEC SHEET &amp; FIELD HUB</span>
+        <span class="hub-stamp">HUMAN · PHYSICAL · DIGITAL · PROPERTY</span>
+      </div>
+      <div>
+        <h1 class="ds-display" style="font-size:clamp(2rem,4vw,3rem); margin:0.25rem 0 0.5rem;">Jonathan Ochenas</h1>
+        <p class="ds-muted" style="font-size:1.02rem; max-width:64ch; margin:0;">
+          Builder, archivist, and recovering industrial UI patent holder. Field notes, 40 years of concert stubs, 1970s radio history, and a 40'&times;50' steel workshop — all wired under one roof.
+        </p>
+      </div>
+
+      <!-- Cross-Archive Omnisearch -->
+      <div>
+        <div class="hub-omni-box">
+          <span class="ds-mono" style="color:#FF7A1A; font-size:0.95rem;" aria-hidden="true">&#8981;</span>
+          <input
+            id="hub-omni-input"
+            type="search"
+            class="hub-omni-input"
+            placeholder="Search across {{ wkrp.counts.totalSongRecords }} WKRP songs, {{ concerts.counts.totalShows }} concerts, Werkstatt BOM, and Journal..."
+            aria-label="Search across all ochenas.com archives"
+            autocomplete="off"
+          />
+          <span class="hub-omni-kbd">Ctrl K</span>
+        </div>
+        <div id="hub-omni-results" class="hub-omni-results" hidden></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem; margin-top:0.5rem; font-size:0.78rem;" class="ds-muted">
+          <span class="ds-mono">Try:</span>
+          <button type="button" class="hub-omni-chip" data-omni-q="Hendrix">Hendrix</button>
+          <button type="button" class="hub-omni-chip" data-omni-q="Orange Peel">Orange Peel</button>
+          <button type="button" class="hub-omni-chip" data-omni-q="Slab">Slab</button>
+          <button type="button" class="hub-omni-chip" data-omni-q="Metallica">Metallica</button>
+          <button type="button" class="hub-omni-chip" data-omni-q="Yoyodyne">Yoyodyne</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+        <a href="/projects/" class="ds-btn-primary">Explore All Projects →</a>
+        <a href="/journal/" class="ds-btn-secondary">Read the Journal</a>
+        <a href="/now/" class="ds-btn-secondary">What I'm Doing Now</a>
+        <a href="/about/" class="ds-btn-secondary">Background &amp; Career</a>
+      </div>
+    </div>
+
+    <!-- Channel-Matched Subdomain Portals -->
+    <div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.85rem;">
+        <span class="hub-stamp">SUBDOMAIN CHANNELS · ONE CHASSIS, THREE SIGNALS</span>
+        <a href="/projects/" class="ds-mono ds-muted" style="font-size:0.75rem; text-underline-offset:3px;">View full Yoyodyne portfolio →</a>
+      </div>
+      <div class="grid-3">
+        <article class="hub-portal hub-ch-wkrp">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem;">
+              <span class="hub-portal-tag">CH-01 · wkrp.ochenas.com</span>
+              <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ wkrp.counts.totalSongRecords }} cues</span>
+            </div>
+            <h2 class="ds-display" style="font-size:1.35rem; margin:0 0 0.4rem;">WKRP Music Archive</h2>
+            <p class="ds-muted" style="font-size:0.9rem; margin:0;">Warm 70s FM broadcast log — {{ wkrp.counts.originalEpisodes }} original episodes, chronological song cues, cast bios, and DVD licensing history.</p>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--ds-border); font-size:0.76rem;" class="ds-mono">
+            <span style="color:var(--ch-text);">Harvest Gold · 70s FM</span>
+            <a href="https://wkrp.ochenas.com/" style="text-decoration:none; font-weight:700;">Open WKRP →</a>
+          </div>
+        </article>
+
+        <article class="hub-portal hub-ch-concerts">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem;">
+              <span class="hub-portal-tag">CH-02 · concerts.ochenas.com</span>
+              <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ concerts.counts.totalShows }} shows</span>
+            </div>
+            <h2 class="ds-display" style="font-size:1.35rem; margin:0 0 0.4rem;">Concert Archive</h2>
+            <p class="ds-muted" style="font-size:0.9rem; margin:0;">40-year personal gigography ({{ concerts.counts.firstYear }}–{{ concerts.counts.lastYear }}) with ticket stubs, venues, openers, and {{ concerts.counts.totalLoggedSongs }} logged setlist songs.</p>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--ds-border); font-size:0.76rem;" class="ds-mono">
+            <span style="color:var(--ch-text);">Club Stage · Setlists</span>
+            <a href="https://concerts.ochenas.com/" style="text-decoration:none; font-weight:700;">Open Concerts →</a>
+          </div>
+        </article>
+
+        <article class="hub-portal hub-ch-werkstatt">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem;">
+              <span class="hub-portal-tag">CH-03 · werkstatt.ochenas.com</span>
+              <span class="ds-mono" style="font-size:0.72rem; padding:0.15rem 0.45rem; border-radius:4px; background:rgba(16,185,129,0.2); color:#6EE7B7;">3D CAD</span>
+            </div>
+            <h2 class="ds-display" style="font-size:1.35rem; margin:0 0 0.4rem; color:#F8FAFC;">Werkstatt 3D</h2>
+            <p class="ds-muted" style="font-size:0.9rem; margin:0;">Interactive Three.js structural, XPS thermal, hydronic, and under-grade plumbing model + BOM for 504 Brooks Creek Crossing.</p>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid rgba(148,163,184,0.22); font-size:0.76rem;" class="ds-mono">
+            <span style="color:#7DD3FC;">Blueprint Navy · 3D HUD</span>
+            <a href="https://werkstatt.ochenas.com/" style="text-decoration:none; font-weight:700; color:#F8FAFC;">Launch Viewer →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Latest Journal Entries -->
+    <div class="ds-card" style="padding:1.5rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <div>
+          <div class="hub-stamp">RECENT FIELD NOTES</div>
+          <h2 class="ds-display" style="font-size:1.35rem; margin:0.2rem 0 0;">Latest from the Journal</h2>
+        </div>
+        <a href="/journal/" class="ds-btn-secondary">All Journal Entries →</a>
+      </div>
+      <div class="grid-3">
+        {% set latestPosts = collections.ochenasJournal | reverse %}
+        {% for post in latestPosts.slice(0, 3) %}
+          {% set catName = post.data.category or "Digital" %}
+          <a href="/journal/{{ post.fileSlug }}/" class="ds-card ds-surface-alt hub-journal-card" style="padding:1rem;">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
+                <span class="ds-badge hub-cat-{{ catName | lower }}">{{ catName }}</span>
+                <span class="ds-mono ds-muted" style="font-size:0.72rem;">{{ post.data.dateString }}</span>
+              </div>
+              <h3 class="ds-display" style="font-size:1.05rem; margin:0 0 0.35rem;">{{ post.data.title }}</h3>
+              {% if post.data.summary %}<p class="ds-muted" style="font-size:0.84rem; margin:0;">{{ post.data.summary }}</p>{% endif %}
+            </div>
+            <span class="ds-mono" style="font-size:0.75rem; color:#FFA057; font-weight:600;">Read note →</span>
+          </a>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>
 
-<section class="page-section">
-  <div class="container">
-    <div class="section-kicker">Subdomains</div>
-    <div class="grid-3">
-      <article class="ds-card">
-        <div>
-          <span class="ds-badge ds-badge-accent">wkrp.ochenas.com</span>
-          <h2 class="ds-display" style="font-size:1.35rem; margin:0.65rem 0 0.4rem;">WKRP</h2>
-          <p class="ds-muted">Episode guide, song cues, cast notes, and syndication history on WKRP in Cincinnati.</p>
-        </div>
-        <div>
-          <a href="https://wkrp.ochenas.com/" class="ds-btn-secondary">Open WKRP</a>
-        </div>
-      </article>
+<script id="hub-search-wkrp" type="application/json">[{% for s in wkrp.songs %}{"t":{{ (s.title or "(Unidentified Track)") | dump | safe }},"a":{{ (s.artist or "") | dump | safe }},"e":{{ (s.season_episode or "") | dump | safe }},"ep":{{ (s.episode_title or "") | dump | safe }},"sc":{{ (s.scene_context or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
+<script id="hub-search-concerts" type="application/json">[{% for s in concerts.shows %}{"id":{{ s.id | dump | safe }},"d":{{ s.date | dump | safe }},"h":{{ s.headliner | dump | safe }},"o":{{ (s.openersRaw or "") | dump | safe }},"v":{{ (s.venue or "") | dump | safe }},"c":{{ (s.cityState or "") | dump | safe }},"f":{{ (s.festival or "") | dump | safe }},"tr":{{ (s.tour or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
+<script id="hub-search-werkstatt" type="application/json">{{ werkstattBom | dump | safe }}</script>
+<script id="hub-search-journal" type="application/json">[{% for p in collections.ochenasJournal %}{"slug":{{ p.fileSlug | dump | safe }},"t":{{ (p.data.title or "") | dump | safe }},"cat":{{ (p.data.category or "Journal") | dump | safe }},"d":{{ (p.data.dateString or "") | dump | safe }},"s":{{ (p.data.summary or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 
-      <article class="ds-card">
-        <div>
-          <span class="ds-badge ds-badge-accent">concerts.ochenas.com</span>
-          <h2 class="ds-display" style="font-size:1.35rem; margin:0.65rem 0 0.4rem;">Concerts</h2>
-          <p class="ds-muted">Live concert archive with setlists, opening acts, venues, and show notes.</p>
-        </div>
-        <div>
-          <a href="https://concerts.ochenas.com/" class="ds-btn-secondary">Open Concerts</a>
-        </div>
-      </article>
+<script>
+(function () {
+  var inp = document.getElementById('hub-omni-input');
+  var box = document.getElementById('hub-omni-results');
+  if (!inp || !box) return;
 
-      <article class="ds-card">
-        <div>
-          <span class="ds-badge ds-badge-accent">werkstatt.ochenas.com</span>
-          <h2 class="ds-display" style="font-size:1.35rem; margin:0.65rem 0 0.4rem;">Werkstatt</h2>
-          <p class="ds-muted">Interactive Three.js structural, XPS thermal, hydronic, and under-grade plumbing model for 504 Brooks Creek Crossing.</p>
-        </div>
-        <div>
-          <a href="https://werkstatt.ochenas.com/" class="ds-btn-secondary">Open Werkstatt</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+  function loadJson(id) {
+    var el = document.getElementById(id);
+    if (!el) return [];
+    try { return JSON.parse(el.textContent || '[]'); } catch (e) { return []; }
+  }
+
+  var wkrp = loadJson('hub-search-wkrp').map(function (s) {
+    return {
+      ch: 'hub-ch-wkrp',
+      source: 'WKRP · ' + s.e,
+      title: s.t + (s.a ? ' — ' + s.a : ''),
+      sub: [s.ep, s.sc].filter(Boolean).join(' · '),
+      url: 'https://wkrp.ochenas.com/music/',
+      external: true,
+      hay: (s.t + ' ' + s.a + ' ' + s.e + ' ' + s.ep + ' ' + s.sc + ' wkrp').toLowerCase()
+    };
+  });
+
+  var concerts = loadJson('hub-search-concerts').map(function (s) {
+    return {
+      ch: 'hub-ch-concerts',
+      source: 'Concerts · ' + s.d,
+      title: s.h + (s.f ? ' (' + s.f + ')' : ''),
+      sub: [s.v, s.c, s.o ? 'w/ ' + s.o : '', s.tr].filter(Boolean).join(' · '),
+      url: 'https://concerts.ochenas.com/shows/?show=' + encodeURIComponent(s.id),
+      external: true,
+      hay: (s.d + ' ' + s.h + ' ' + s.o + ' ' + s.v + ' ' + s.c + ' ' + s.f + ' ' + s.tr + ' concerts').toLowerCase()
+    };
+  });
+
+  var werkstatt = loadJson('hub-search-werkstatt').map(function (b) {
+    return {
+      ch: 'hub-ch-werkstatt',
+      source: 'Werkstatt · ' + (b.cat || 'BOM'),
+      title: b.item || b.id,
+      sub: [b.qty ? (b.qty + ' ' + (b.unit || '')) : '', b.status || '', b.systemId || ''].filter(Boolean).join(' · '),
+      url: 'https://werkstatt.ochenas.com/',
+      external: true,
+      hay: ((b.item || '') + ' ' + (b.cat || '') + ' ' + (b.systemId || '') + ' ' + (b.subLayerId || '') + ' werkstatt bom').toLowerCase()
+    };
+  });
+
+  var journal = loadJson('hub-search-journal').map(function (p) {
+    return {
+      ch: 'hub-ch-hub',
+      source: 'Journal · ' + p.cat,
+      title: p.t,
+      sub: [p.d, p.s].filter(Boolean).join(' · '),
+      url: '/journal/' + p.slug + '/',
+      external: false,
+      hay: (p.t + ' ' + p.cat + ' ' + p.s + ' ' + p.d + ' journal').toLowerCase()
+    };
+  });
+
+  var allItems = journal.concat(concerts, wkrp, werkstatt);
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function runSearch(raw) {
+    var q = (raw || '').trim().toLowerCase();
+    if (!q) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    var hits = allItems.filter(function (item) { return item.hay.indexOf(q) !== -1; });
+    box.hidden = false;
+    if (!hits.length) {
+      box.innerHTML = '<div class="ds-mono ds-muted" style="font-size:0.78rem;">No matches across WKRP, Concerts, Werkstatt, or Journal for &ldquo;' + esc(raw.trim()) + '&rdquo;.</div>';
+      return;
+    }
+    var shown = hits.slice(0, 10);
+    var header = '<div class="ds-mono ds-muted" style="font-size:0.74rem;">Showing ' + shown.length + ' of ' + hits.length + ' match' + (hits.length === 1 ? '' : 'es') + ' across the network</div>';
+    var listHtml = shown.map(function (h) {
+      var attrs = h.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return '<a class="hub-omni-hit" href="' + esc(h.url) + '"' + attrs + '>' +
+        '<div>' +
+          '<span class="hub-portal-tag ' + h.ch + '" style="margin-bottom:0.3rem;">' + esc(h.source) + '</span>' +
+          '<div style="font-weight:600; font-size:0.9rem;">' + esc(h.title) + '</div>' +
+          (h.sub ? '<div class="ds-muted" style="font-size:0.78rem;">' + esc(h.sub) + '</div>' : '') +
+        '</div>' +
+        '<span class="ds-mono" style="font-size:0.75rem; color:#FFA057; font-weight:600;">Open →</span>' +
+      '</a>';
+    }).join('');
+    box.innerHTML = header + listHtml;
+  }
+
+  inp.addEventListener('input', function () { runSearch(inp.value); });
+  document.querySelectorAll('[data-omni-q]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      inp.value = btn.getAttribute('data-omni-q') || '';
+      runSearch(inp.value);
+      inp.focus();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      inp.focus();
+      inp.select();
+    }
+  });
+})();
+</script>

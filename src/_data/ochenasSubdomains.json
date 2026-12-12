@@ -1,0 +1,30 @@
+[
+  {
+    "domain": "ochenas.com",
+    "label": "Hub",
+    "short": "hub",
+    "url": "https://ochenas.com/",
+    "flavor": "Banzai Institute // Sub-Net"
+  },
+  {
+    "domain": "wkrp.ochenas.com",
+    "label": "WKRP",
+    "short": "wkrp",
+    "url": "https://wkrp.ochenas.com/",
+    "flavor": "50,000 Watts · Hong Kong Cavaliers Approved"
+  },
+  {
+    "domain": "concerts.ochenas.com",
+    "label": "Concerts",
+    "short": "concerts",
+    "url": "https://concerts.ochenas.com/",
+    "flavor": "Still waiting for the Hong Kong Cavaliers tour"
+  },
+  {
+    "domain": "werkstatt.ochenas.com",
+    "label": "Werkstatt",
+    "short": "werkstatt",
+    "url": "https://werkstatt.ochenas.com/",
+    "flavor": "Jet Car Bay // Overthruster Clearance: 12'0\""
+  }
+]
