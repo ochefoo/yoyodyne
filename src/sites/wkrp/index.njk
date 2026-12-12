@@ -2,44 +2,63 @@
 title: "Overview"
 permalink: /wkrp/index.html
 ---
-<section class="ds-surface-alt" style="padding:2rem 0;">
+<section class="wkrp-page">
   <div class="container">
-    <div class="ds-card">
-      <span class="ds-badge">1490 / 550 AM · CINCINNATI SOUND &amp; EPISODE LOG</span>
-      <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
-      <p class="ds-muted">Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} Song Cues &amp; {{ wkrp.counts.originalEpisodes }} Original Broadcasts</p>
+    <div class="ds-card wkrp-hero-card">
+      <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
 
-      <div class="ds-callout" style="margin-top:1rem;">
+      <div id="wkrp-tuner-dial" class="wkrp-dial" title="Click along the dial to tune">
+        <div class="wkrp-dial__meta">
+          <span class="wkrp-dial__band">AM / FM STEREO RECEIVER · CINCINNATI</span>
+          <span id="wkrp-dial-readout" class="wkrp-dial__readout">TUNED: <strong>1490 AM · WKRP</strong></span>
+        </div>
+        <div class="wkrp-dial__track">
+          <div class="wkrp-dial__scale" aria-hidden="true">
+            <span>550</span><span>700</span><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span><span>1490</span>
+          </div>
+          <div class="wkrp-dial__ticks" aria-hidden="true"></div>
+          <div id="wkrp-dial-needle" class="wkrp-dial__needle" style="left: 91%;" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+        <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>1490 / 550 AM · CINCINNATI SOUND &amp; EPISODE LOG</span>
+        <span class="ds-mono ds-muted" style="font-size:0.75rem;">SEASONS 1–4 · 1978–1982</span>
+      </div>
+      <h1 class="ds-display" style="margin:0.25rem 0 0;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
+      <p class="ds-muted" style="margin:0;">Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} Song Cues &amp; {{ wkrp.counts.originalEpisodes }} Original Broadcasts</p>
+
+      <div class="ds-callout">
         <strong>Playlist Sync (<code>{{ wkrp.playlistId }}</code>):</strong> {{ wkrp.counts.playlistReadySongs }} playlist-ready cues out of {{ wkrp.counts.totalSongRecords }} total catalog entries ({{ wkrp.counts.reviewSongs }} in review, {{ wkrp.counts.nonReadySongs }} cast/spoken/unidentified).
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;margin-top:1rem;">
-        <div class="ds-callout" style="margin:0;">
-          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.totalSongRecords }}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;">
+        <div class="wkrp-vu-stat">
+          <div class="wkrp-vu-num">{{ wkrp.counts.totalSongRecords }}</div>
           <small class="ds-muted">Song Cues</small>
         </div>
-        <div class="ds-callout" style="margin:0;">
-          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.originalEpisodes }}</div>
+        <div class="wkrp-vu-stat">
+          <div class="wkrp-vu-num">{{ wkrp.counts.originalEpisodes }}</div>
           <small class="ds-muted">Original Episodes</small>
         </div>
-        <div class="ds-callout" style="margin:0;">
-          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.rerunEntries }}</div>
+        <div class="wkrp-vu-stat">
+          <div class="wkrp-vu-num">{{ wkrp.counts.rerunEntries }}</div>
           <small class="ds-muted">Rerun Blocks</small>
         </div>
-        <div class="ds-callout" style="margin:0;">
-          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.playlistReadySongs }}</div>
+        <div class="wkrp-vu-stat">
+          <div class="wkrp-vu-num">{{ wkrp.counts.playlistReadySongs }}</div>
           <small class="ds-muted">Playlist Ready</small>
         </div>
-        <div class="ds-callout" style="margin:0;">
-          <div class="ds-display" style="font-size:1.4rem;font-weight:700;">{{ wkrp.counts.dvdNoteSongs }}</div>
+        <div class="wkrp-vu-stat wkrp-vu-stat--alert">
+          <div class="wkrp-vu-num">{{ wkrp.counts.dvdNoteSongs }}</div>
           <small class="ds-muted">DVD / Syndication Flags</small>
         </div>
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1.25rem;">
       <article class="ds-card">
-        <span class="ds-badge">Chronological Log</span>
+        <span class="ds-badge ds-badge-accent">Chronological Log</span>
         <h2 class="ds-display">Songs ({{ wkrp.counts.totalSongRecords }})</h2>
         <p>Filter every song cue by season, artist, entry type, scene role, DVD/syndication flags, and YouTube Music links.</p>
         <a class="ds-btn-primary" href="/music/">Browse Songs</a>
@@ -64,3 +83,28 @@ permalink: /wkrp/index.html
     </div>
   </div>
 </section>
+<script>
+(function () {
+  var dial = document.getElementById('wkrp-tuner-dial');
+  var needle = document.getElementById('wkrp-dial-needle');
+  var readout = document.getElementById('wkrp-dial-readout');
+  if (!dial || !needle || !readout) return;
+  var stations = [
+    { pct: 6, label: '550 AM · WKRP (EARLY DIAL)' },
+    { pct: 26, label: '88.9 FM · CINCINNATI ROCK' },
+    { pct: 50, label: '96.5 FM · LATE NIGHT BOOTH' },
+    { pct: 74, label: '104.3 FM · VENUS AFTER DARK' },
+    { pct: 91, label: '1490 AM · WKRP' }
+  ];
+  dial.addEventListener('click', function (e) {
+    var rect = dial.getBoundingClientRect();
+    var pct = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
+    needle.style.left = pct.toFixed(1) + '%';
+    var nearest = stations[0];
+    stations.forEach(function (s) {
+      if (Math.abs(s.pct - pct) < Math.abs(nearest.pct - pct)) nearest = s;
+    });
+    readout.innerHTML = 'TUNED: <strong>' + nearest.label + '</strong>';
+  });
+})();
+</script>

@@ -2,10 +2,11 @@
 title: "Cast & Lore"
 permalink: /wkrp/lore/index.html
 ---
-<section class="ds-surface-alt" style="padding:2rem 0;">
+<section class="wkrp-page">
   <div class="container">
-    <div class="ds-card">
-      <span class="ds-badge">1490 / 550 AM · CAST, LORE &amp; BROADCAST ARCHIVE</span>
+    <div class="ds-card wkrp-hero-card">
+      <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>1490 / 550 AM · CAST, LORE &amp; BROADCAST ARCHIVE</span>
       <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Cast &amp; Bios, Lore, Episode Guide &amp; Syndication Notes</h1>
       <p class="ds-muted" style="margin:0 0 0.9rem;">Complete WKRP in Cincinnati ensemble profiles, broadcast &amp; pop-culture lore, four-season episode guide, and DVD/syndication music replacement notes.</p>
       <nav aria-label="Page sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
@@ -83,7 +84,7 @@ permalink: /wkrp/lore/index.html
               <td class="ds-mono">{{ song.song_id }}</td>
               <td><span class="ds-badge">{{ song.season_episode }}</span><div>{{ song.episode_title }}</div></td>
               <td><strong>{{ song.title }}</strong>{% if song.artist %}<div>{{ song.artist }}</div>{% endif %}</td>
-              <td><span class="ds-badge">{{ song.dvd_note_flag }}</span></td>
+              <td><span class="ds-badge wkrp-badge-dvd">{{ song.dvd_note_flag }}</span></td>
               <td>{{ song.notes }}{% if song.scene_context %}<div><small class="ds-muted">Scene: {{ song.scene_context }}</small></div>{% endif %}</td>
             </tr>
           {% endfor %}

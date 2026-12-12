@@ -2,12 +2,13 @@
 title: "Songs"
 permalink: /wkrp/music/index.html
 ---
-<section class="ds-surface-alt" style="padding:2rem 0;">
+<section class="wkrp-page">
   <div class="container">
-    <div class="ds-card">
+    <div class="ds-card wkrp-hero-card">
+      <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
         <div>
-          <span class="ds-badge">1490 / 550 AM · CHRONOLOGICAL SONG LOG</span>
+          <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>1490 / 550 AM · CHRONOLOGICAL SONG LOG</span>
           <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Songs &amp; Broadcast Cues</h1>
           <p class="ds-muted" style="margin:0;">
             Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged cues · Playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.counts.playlistReadySongs }} ready, {{ wkrp.counts.reviewSongs }} review, {{ wkrp.counts.dvdNoteSongs }} DVD/syndication flags).
@@ -74,7 +75,7 @@ permalink: /wkrp/music/index.html
           <label><input type="checkbox" id="song-only-ready"> Playlist Ready Only ({{ wkrp.counts.playlistReadySongs }})</label>
           <label><input type="checkbox" id="song-only-non-ready"> Non-Ready / Review / Unidentified</label>
           <button type="button" class="ds-btn-secondary" id="song-clear-filters">Clear Filters</button>
-          <span class="ds-badge" id="song-visible-count">{{ wkrp.counts.totalSongRecords }} shown</span>
+          <span class="ds-badge ds-badge-accent" id="song-visible-count">{{ wkrp.counts.totalSongRecords }} shown</span>
         </div>
       </div>
     </div>
@@ -124,10 +125,10 @@ permalink: /wkrp/music/index.html
                 {% endif %}
               </td>
               <td>
-                <span class="ds-badge">{{ song.entry_type }}</span>
+                <span class="ds-badge{% if song.playlist_import_ready == 'Yes' %} wkrp-badge-ready{% endif %}">{{ song.entry_type }}</span>
                 <div><small class="ds-muted">Playlist: {{ song.playlist_import_ready }}</small></div>
                 {% if song.dvd_note_flag %}
-                  <div><span class="ds-badge">DVD: {{ song.dvd_note_flag }}</span></div>
+                  <div style="margin-top:0.25rem;"><span class="ds-badge wkrp-badge-dvd">DVD: {{ song.dvd_note_flag }}</span></div>
                 {% endif %}
               </td>
               <td>
@@ -159,15 +160,16 @@ permalink: /wkrp/music/index.html
 <div id="song-drawer-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:990;" aria-hidden="true"></div>
 <aside
   id="song-detail-inspector"
-  class="ds-card"
+  class="ds-card wkrp-cue-drawer"
   role="dialog"
   aria-modal="true"
   aria-labelledby="song-insp-title"
-  style="display:none;position:fixed;top:0;right:0;height:100vh;width:min(440px,94vw);max-width:100%;overflow-y:auto;z-index:1000;border-radius:0;box-shadow:-8px 0 28px rgba(0,0,0,0.28);"
+  style="display:none;position:fixed;top:0;right:0;height:100vh;width:min(440px,94vw);max-width:100%;overflow-y:auto;z-index:1000;border-radius:0;"
 >
+  <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;">
     <div>
-      <span class="ds-badge" id="song-insp-id"></span>
+      <span class="ds-badge ds-badge-accent" id="song-insp-id"></span>
       <h2 id="song-insp-title" class="ds-display" style="margin:0.4rem 0 0;font-size:1.25rem;"></h2>
     </div>
     <button type="button" class="ds-btn-secondary" id="song-insp-close">Close</button>

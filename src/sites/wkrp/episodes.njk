@@ -2,10 +2,11 @@
 title: "Episodes"
 permalink: /wkrp/episodes/index.html
 ---
-<section class="ds-surface-alt" style="padding:2rem 0;">
+<section class="wkrp-page">
   <div class="container">
-    <div class="ds-card">
-      <span class="ds-badge">1490 / 550 AM · EPISODE GUIDE</span>
+    <div class="ds-card wkrp-hero-card">
+      <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>1490 / 550 AM · EPISODE GUIDE</span>
       <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Broadcast Episode Guide</h1>
       <p class="ds-muted">Seasons 1–4 · Defaults to {{ wkrp.counts.originalEpisodes }} original broadcasts; toggle all showings to include rerun blocks.</p>
 
@@ -37,7 +38,7 @@ permalink: /wkrp/episodes/index.html
           <option value="desc">Reverse Order</option>
         </select>
         <button type="button" class="ds-btn-secondary" id="ep-clear-filters">Clear Filters</button>
-        <span class="ds-badge" id="ep-visible-count">{{ wkrp.counts.originalEpisodes }} shown</span>
+        <span class="ds-badge ds-badge-accent" id="ep-visible-count">{{ wkrp.counts.originalEpisodes }} shown</span>
       </div>
     </div>
 
@@ -68,7 +69,7 @@ permalink: /wkrp/episodes/index.html
         >
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
             <div>
-              <span class="ds-badge">{{ ep.season_episode }}</span>
+              <span class="ds-badge ds-badge-accent">{{ ep.season_episode }}</span>
               {% if not isOriginal %}<span class="ds-badge">Rerun Block</span>{% endif %}
               {% if ep.production_code %}<span class="ds-badge">Prod #{{ ep.production_code }}</span>{% endif %}
             </div>
