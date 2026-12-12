@@ -1013,6 +1013,45 @@ a { color: inherit; }
   background: var(--ds-accent);
   box-shadow: 0 0 0 3px rgba(237, 228, 211, 0.22);
 }
+[data-site="ochenas"]:not([data-subdomain]) .hub-arc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-arc-step {
+  background: #1B1816;
+  border: 1px solid var(--ds-border);
+  border-top: 2px solid #EDE4D3;
+  border-radius: var(--ds-radius);
+  padding: 0.7rem 0.85rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-arc-step--now {
+  border-top-color: #FF7A1A;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-cv-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.6rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-cv-kpi {
+  background: #1A1715;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  padding: 0.75rem 0.9rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-cv-role {
+  background: #1A1715;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  padding: 1rem 1.1rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-cv-role ul {
+  margin: 0.45rem 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
 [data-site="ochenas"]:not([data-subdomain]) .site-footer {
   border-top: 1px solid var(--ds-border);
 }
@@ -1023,11 +1062,20 @@ a { color: inherit; }
     display: none !important;
   }
   [data-site="ochenas"]:not([data-subdomain]) body,
-  [data-site="ochenas"]:not([data-subdomain]) .ds-card {
+  [data-site="ochenas"]:not([data-subdomain]) .ds-card,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-arc-step,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-cv-kpi,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-cv-role {
     background: #FFFFFF !important;
+    background-image: none !important;
     color: #111111 !important;
     border-color: #CCCCCC !important;
     box-shadow: none !important;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .ds-badge {
+    background: #F3F3F3 !important;
+    color: #222222 !important;
+    border-color: #CCCCCC !important;
   }
   [data-site="ochenas"]:not([data-subdomain]) .ds-muted {
     color: #444444 !important;
