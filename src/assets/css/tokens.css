@@ -91,9 +91,18 @@
 }
 
 [data-site="ochenas"][data-subdomain="concerts"] {
-  --ds-accent: #8B5CF6;
+  --ds-accent: #A855F7;
   --ds-accent-contrast: #FFFFFF;
-  --ds-secondary: #312E81;
+  --ds-secondary: #EC4899;
+  --ds-surface: #0F0D15;
+  --ds-card: #181422;
+  --ds-surface-alt: #221C30;
+  --ds-ink: #F6F3FA;
+  --ds-ink-muted: #A89EC0;
+  --ds-border: #372E4D;
+  --ds-font-display: 'Space Grotesk', system-ui, sans-serif;
+  --ds-radius: 6px;
+  --ds-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
 }
 
 [data-site="ochenas"][data-subdomain="werkstatt"] {
@@ -479,5 +488,275 @@ a { color: inherit; }
   box-shadow: -12px 0 36px rgba(0, 0, 0, 0.52);
 }
 [data-site="ochenas"][data-subdomain="wkrp"] .site-footer {
+  border-top: 1px solid var(--ds-border);
+}
+
+/* Concerts ("Club Stage & Ticket Stub") — Scoped to concerts subdomain */
+[data-site="ochenas"][data-subdomain="concerts"] body {
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(168, 85, 247, 0.12), transparent 45%),
+    radial-gradient(ellipse at 88% 8%, rgba(236, 72, 153, 0.08), transparent 42%);
+  background-attachment: fixed;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .site-header.ochenas-header {
+  border-bottom: 2px solid #A855F7 !important;
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.18);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .ochenas-pill.is-active {
+  background: rgba(168, 85, 247, 0.24) !important;
+  color: #E9D5FF !important;
+  border: 1px solid rgba(168, 85, 247, 0.5) !important;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-hero-card {
+  background-image: radial-gradient(ellipse at 85% -10%, rgba(168, 85, 247, 0.22), rgba(236, 72, 153, 0.08) 42%, transparent 72%);
+  overflow: hidden;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-stage-bar {
+  display: block;
+  height: 4px;
+  margin: -1.5rem -1.5rem 0.25rem -1.5rem;
+  background: linear-gradient(90deg, #A855F7 0%, #EC4899 58%, #38BDF8 100%);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-hero-card--lg .concerts-stage-bar {
+  margin: -1.75rem -1.75rem 0.25rem -1.75rem;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-stage-dot {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #EC4899;
+  box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.28), 0 0 9px rgba(236, 72, 153, 0.9);
+  flex-shrink: 0;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .ds-badge-accent {
+  background-color: rgba(168, 85, 247, 0.16);
+  border-color: rgba(168, 85, 247, 0.48);
+  color: #D8B4FE;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-badge-fest {
+  background-color: rgba(236, 72, 153, 0.18);
+  border-color: rgba(236, 72, 153, 0.5);
+  color: #F9A8D4;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-badge-songs {
+  background-color: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #7DD3FC;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-bar {
+  background: linear-gradient(180deg, #120E1A 0%, #171222 100%);
+  border: 1px solid #3B3054;
+  border-radius: 6px;
+  padding: 0.75rem 0.95rem;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-bar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.72rem;
+  margin-bottom: 0.55rem;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-bar__title {
+  color: #C084FC;
+  letter-spacing: 0.08em;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.5rem;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-item {
+  display: block;
+  text-decoration: none;
+  background: rgba(168, 85, 247, 0.06);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  border-radius: 5px;
+  padding: 0.45rem 0.6rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-item:hover {
+  border-color: #A855F7;
+  background: rgba(168, 85, 247, 0.18);
+  transform: translateY(-1px);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--ds-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-item__count {
+  color: #D8B4FE;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-meter {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #A855F7, #EC4899);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.65);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.65rem;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-kpi-tile {
+  border: 1px solid #3A3052;
+  border-top: 2px solid var(--ds-accent);
+  border-radius: var(--ds-radius);
+  padding: 0.75rem 0.9rem;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.13) 0%, #14101D 65%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-kpi-tile--magenta {
+  border-top-color: #EC4899;
+  background: linear-gradient(180deg, rgba(236, 72, 153, 0.14) 0%, #14101D 65%);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-kpi-num {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #E9D5FF;
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-kpi-tile--magenta .concerts-kpi-num {
+  color: #FBCFE8;
+  text-shadow: 0 0 12px rgba(236, 72, 153, 0.4);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  text-decoration: none;
+  background: linear-gradient(160deg, #211B2E 0%, #171321 100%);
+  border: 1px solid #3E3359;
+  border-left: 3px solid var(--ds-accent);
+  border-radius: var(--ds-radius);
+  position: relative;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket--festival {
+  border-left-color: #EC4899;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket:hover {
+  transform: translateY(-2px);
+  border-color: #A855F7;
+  box-shadow: 0 10px 24px rgba(168, 85, 247, 0.16);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket__tear {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed #4E4070;
+  font-size: 0.75rem;
+  position: relative;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket__tear::before,
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket__tear::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background-color: var(--ds-card);
+  border: 1px solid #3E3359;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket__tear::before { left: -22px; }
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket__tear::after { right: -22px; }
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-rollup-card {
+  border-left: 3px solid var(--ds-accent);
+  transition: border-color 0.18s ease, transform 0.15s ease;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-rollup-card:hover {
+  border-color: #A855F7;
+  transform: translateY(-1px);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .ds-table tbody tr:hover {
+  background-color: rgba(168, 85, 247, 0.09);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 4, 12, 0.68);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-drawer {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(470px, 94vw);
+  z-index: 100;
+  overflow-y: auto;
+  padding: 1.5rem;
+  border-radius: 0;
+  border-left: 2px solid var(--ds-accent);
+  background-color: var(--ds-card);
+  box-shadow: -14px 0 40px rgba(0, 0, 0, 0.58);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-drawer .concerts-stage-bar {
+  margin: -1.5rem -1.5rem 1.1rem -1.5rem;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-setlist-sheet {
+  border: 1px solid var(--ds-border);
+  border-top: 3px solid var(--ds-accent);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.09) 0%, #120E1B 40%);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-setlist-sheet--opener {
+  border-top-color: #EC4899;
+  background: linear-gradient(180deg, rgba(236, 72, 153, 0.09) 0%, #120E1B 40%);
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-setlist-ol {
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: track;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-setlist-ol li {
+  counter-increment: track;
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px dashed rgba(168, 158, 192, 0.16);
+  font-size: 0.85rem;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-setlist-ol li:last-child {
+  border-bottom: none;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .concerts-setlist-ol li::before {
+  content: counter(track, decimal-leading-zero);
+  font-family: var(--ds-font-mono);
+  font-size: 0.74rem;
+  color: #C084FC;
+  min-width: 1.4rem;
+}
+[data-site="ochenas"][data-subdomain="concerts"] .site-footer {
   border-top: 1px solid var(--ds-border);
 }

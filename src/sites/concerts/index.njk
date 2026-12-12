@@ -3,31 +3,96 @@ permalink: /concerts/index.html
 title: Ochenas Concert Archive — Overview
 description: Personal live gigography spanning 1986–2026 across 92 shows, 61 venues, and 31 cities.
 ---
+{%- set d80 = 0 -%}{%- set d90 = 0 -%}{%- set d00 = 0 -%}{%- set d10 = 0 -%}{%- set d20 = 0 -%}
+{%- for s in concerts.shows -%}
+  {%- set yr = s.year | int -%}
+  {%- if yr >= 1980 and yr < 1990 -%}{%- set d80 = d80 + 1 -%}
+  {%- elif yr >= 1990 and yr < 2000 -%}{%- set d90 = d90 + 1 -%}
+  {%- elif yr >= 2000 and yr < 2010 -%}{%- set d00 = d00 + 1 -%}
+  {%- elif yr >= 2010 and yr < 2020 -%}{%- set d10 = d10 + 1 -%}
+  {%- elif yr >= 2020 -%}{%- set d20 = d20 + 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set maxDec = d80 -%}
+{%- if d90 > maxDec -%}{%- set maxDec = d90 -%}{%- endif -%}
+{%- if d00 > maxDec -%}{%- set maxDec = d00 -%}{%- endif -%}
+{%- if d10 > maxDec -%}{%- set maxDec = d10 -%}{%- endif -%}
+{%- if d20 > maxDec -%}{%- set maxDec = d20 -%}{%- endif -%}
+{%- if maxDec < 1 -%}{%- set maxDec = 1 -%}{%- endif -%}
+{%- set decades = [
+  { label: "1980s", count: d80 },
+  { label: "1990s", count: d90 },
+  { label: "2000s", count: d00 },
+  { label: "2010s", count: d10 },
+  { label: "2020s", count: d20 }
+] -%}
 <section class="page-section" style="padding-top:2rem;">
   <div class="container">
-    <div class="ds-card" style="padding:1.75rem;">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
-        <span class="ds-badge ds-badge-accent">CONCERTS.OCHENAS.COM · {{ concerts.counts.firstYear }}–{{ concerts.counts.lastYear }}</span>
+    <div class="ds-card concerts-hero-card concerts-hero-card--lg" style="padding:1.75rem;">
+      <div class="concerts-stage-bar" aria-hidden="true"></div>
+
+      <div class="concerts-decade-bar">
+        <div class="concerts-decade-bar__meta">
+          <span class="concerts-decade-bar__title">40-YEAR GIGOGRAPHY · {{ concerts.counts.firstYear }} → {{ concerts.counts.lastYear }}</span>
+          <span class="ds-muted">Click any decade to filter shows</span>
+        </div>
+        <div class="concerts-decade-grid">
+          {% for dec in decades %}
+            {% set pct = ((dec.count / maxDec) * 100) | round %}
+            <a class="concerts-decade-item" href="/shows/?decade={{ dec.label }}" title="View {{ dec.count }} shows from the {{ dec.label }}">
+              <div class="concerts-decade-item__top">
+                <span>{{ dec.label }}</span>
+                <span class="concerts-decade-item__count">{{ dec.count }}</span>
+              </div>
+              <div class="concerts-decade-meter"><span style="width:{{ pct }}%;"></span></div>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <span class="ds-badge ds-badge-accent"><span class="concerts-stage-dot" aria-hidden="true"></span>CONCERTS.OCHENAS.COM · {{ concerts.counts.firstYear }}–{{ concerts.counts.lastYear }}</span>
         <span class="ds-mono ds-muted" style="font-size:0.75rem;">{{ concerts.counts.totalShows }} SHOWS · {{ concerts.counts.totalLoggedSongs }} LOGGED SONGS</span>
       </div>
-      <h1 class="ds-display" style="font-size:clamp(1.75rem,3.4vw,2.6rem); margin:0 0 0.6rem;">Personal Concert &amp; Live Show Archive</h1>
-      <p class="ds-muted" style="margin:0 0 1.25rem; max-width:68ch;">{{ concerts.tagline }} — browse chronologically, inspect show metadata, or roll up by venue and artist.</p>
-      <nav aria-label="Archive sections" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.35rem;">
-        <a href="/concerts/" class="ds-btn-secondary">Overview</a>
-        <a href="/concerts/shows/" class="ds-btn-secondary">All Shows ({{ concerts.counts.totalShows }})</a>
-        <a href="/concerts/venues/" class="ds-btn-secondary">Venues ({{ concerts.counts.uniqueVenues }})</a>
-        <a href="/concerts/artists/" class="ds-btn-secondary">Artists ({{ concerts.counts.uniqueHeadliners }})</a>
-        <a href="#recent-shows" class="ds-btn-secondary">Recent Shows</a>
-        <a href="#festivals-tours" class="ds-btn-secondary">Festivals &amp; Tours</a>
-      </nav>
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <span class="ds-badge">{{ concerts.counts.uniqueHeadliners }} Headliners</span>
-        <span class="ds-badge">{{ concerts.counts.uniqueVenues }} Venues</span>
-        <span class="ds-badge">{{ concerts.counts.uniqueCities }} Cities/States</span>
-        <span class="ds-badge">{{ concerts.counts.festivalShows }} Festivals</span>
-        <span class="ds-badge ds-badge-accent">{{ concerts.counts.withSetlistfm }} Setlist.fm Links</span>
-        <span class="ds-badge">{{ concerts.counts.withArchiveOrg }} Archive.org Links</span>
+      <div>
+        <h1 class="ds-display" style="font-size:clamp(1.75rem,3.4vw,2.6rem); margin:0 0 0.5rem;">Personal Concert &amp; Live Show Archive</h1>
+        <p class="ds-muted" style="margin:0; max-width:68ch;">{{ concerts.tagline }} — browse chronologically, inspect ticket-stub metadata and setlists, or roll up by venue and artist.</p>
       </div>
+
+      <div class="concerts-kpi-grid">
+        <div class="concerts-kpi-tile">
+          <div class="concerts-kpi-num">{{ concerts.counts.totalShows }}</div>
+          <small class="ds-muted">Shows</small>
+        </div>
+        <div class="concerts-kpi-tile">
+          <div class="concerts-kpi-num">{{ concerts.counts.uniqueHeadliners }}</div>
+          <small class="ds-muted">Headliners</small>
+        </div>
+        <div class="concerts-kpi-tile">
+          <div class="concerts-kpi-num">{{ concerts.counts.uniqueVenues }}</div>
+          <small class="ds-muted">Venues</small>
+        </div>
+        <div class="concerts-kpi-tile">
+          <div class="concerts-kpi-num">{{ concerts.counts.uniqueCities }}</div>
+          <small class="ds-muted">Cities / States</small>
+        </div>
+        <div class="concerts-kpi-tile">
+          <div class="concerts-kpi-num">{{ concerts.counts.totalLoggedSongs }}</div>
+          <small class="ds-muted">Logged Songs</small>
+        </div>
+        <div class="concerts-kpi-tile concerts-kpi-tile--magenta">
+          <div class="concerts-kpi-num">{{ concerts.counts.festivalShows }}</div>
+          <small class="ds-muted">Festivals</small>
+        </div>
+      </div>
+
+      <nav aria-label="Archive sections" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <a href="/shows/" class="ds-btn-primary">Browse All {{ concerts.counts.totalShows }} Shows →</a>
+        <a href="/venues/" class="ds-btn-secondary">Venues ({{ concerts.counts.uniqueVenues }})</a>
+        <a href="/artists/" class="ds-btn-secondary">Artists ({{ concerts.counts.uniqueHeadliners }})</a>
+        <a href="#recent-shows" class="ds-btn-secondary">Recent Stubs</a>
+        <a href="#festivals-tours" class="ds-btn-secondary">Festivals &amp; Bills</a>
+      </nav>
     </div>
   </div>
 </section>
@@ -35,31 +100,33 @@ description: Personal live gigography spanning 1986–2026 across 92 shows, 61 v
 <section id="recent-shows" class="page-section" style="scroll-margin-top:1rem;">
   <div class="container">
     <div class="ds-card" style="padding:1.5rem;">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
         <div>
-          <div class="section-kicker" style="margin:0 0 0.25rem;">Latest Logged Shows</div>
+          <div class="section-kicker" style="margin:0 0 0.25rem;">Latest Logged Ticket Stubs</div>
           <h2 class="ds-display" style="font-size:1.35rem; margin:0;">Most Recent Entries</h2>
         </div>
-        <a href="/concerts/shows/" class="ds-btn-secondary">View Full Show Log →</a>
+        <a href="/shows/" class="ds-btn-secondary">View Full Show Log →</a>
       </div>
       <div class="grid-3">
         {% set recent = concerts.shows | reverse %}
         {% for show in recent.slice(0, 6) %}
-          <article class="ds-card ds-surface-alt" style="padding:1rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
+          <a href="/shows/?show={{ show.id }}" class="concerts-ticket{% if show.festival %} concerts-ticket--festival{% endif %}">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
-                <span class="ds-mono" style="font-size:0.75rem;">{{ show.date }}</span>
-                {% if show.festival %}<span class="ds-badge ds-badge-accent">{{ show.festival }}</span>{% else %}<span class="ds-badge">{{ show.cityState }}</span>{% endif %}
+                <span class="ds-mono" style="font-size:0.75rem; font-weight:600;">{{ show.date }}</span>
+                {% if show.festival %}<span class="ds-badge concerts-badge-fest">{{ show.festival }}</span>{% else %}<span class="ds-badge">{{ show.cityState }}</span>{% endif %}
               </div>
-              <h3 class="ds-display" style="font-size:1.1rem; margin:0 0 0.35rem;">{{ show.headliner }}</h3>
-              <p class="ds-muted" style="font-size:0.85rem; margin:0;">{{ show.venue }}{% if show.cityState %} · {{ show.cityState }}{% endif %}</p>
-              {% if show.tour %}<p class="ds-mono ds-muted" style="font-size:0.75rem; margin:0.4rem 0 0;">Tour: {{ show.tour }}</p>{% endif %}
+              <h3 class="ds-display" style="font-size:1.15rem; margin:0 0 0.3rem;">{{ show.headliner }}</h3>
+              <p class="ds-muted" style="font-size:0.84rem; margin:0;">{{ show.venue }}{% if show.cityState %} · {{ show.cityState }}{% endif %}</p>
+              {% if show.tour %}<p class="ds-mono ds-muted" style="font-size:0.74rem; margin:0.4rem 0 0;">Tour: {{ show.tour }}</p>{% endif %}
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.4rem; padding-top:0.65rem; border-top:1px solid var(--ds-border); font-size:0.75rem;">
-              {% if show.songCount > 0 %}<span class="ds-badge">{{ show.songCount }} songs</span>{% endif %}
-              {% if show.companions %}<span class="ds-muted ds-mono">with {{ show.companions }}</span>{% endif %}
+            <div class="concerts-ticket__tear">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                {% if show.songCount > 0 %}<span class="ds-badge concerts-badge-songs">{{ show.songCount }} songs</span>{% elif show.archiveCode %}<span class="ds-mono ds-muted">Stub {{ show.archiveCode }}</span>{% endif %}
+              </div>
+              <span class="ds-mono" style="color:#C084FC; font-weight:600;">Setlist →</span>
             </div>
-          </article>
+          </a>
         {% endfor %}
       </div>
     </div>
@@ -69,10 +136,12 @@ description: Personal live gigography spanning 1986–2026 across 92 shows, 61 v
 <section id="festivals-tours" class="page-section" style="scroll-margin-top:1rem; border-bottom:none;">
   <div class="container">
     <div class="ds-card" style="padding:1.5rem;">
-      <div class="section-kicker" style="margin:0 0 0.25rem;">Festival Bills &amp; Multi-Band Lineups</div>
-      <h2 class="ds-display" style="font-size:1.35rem; margin:0 0 1rem;">Festivals &amp; Notable Lineups</h2>
-      <div class="ds-callout" style="margin-bottom:1rem;">
-        <strong>Browse by Dimension:</strong> Open <a href="/concerts/shows/">All Shows</a> for instant search, year/city filtering, and slide-over details; <a href="/concerts/venues/">Venues</a> for room rollups; or <a href="/concerts/artists/">Artists</a> for headliner histories.
+      <div>
+        <div class="section-kicker" style="margin:0 0 0.25rem;">Festival Bills &amp; Multi-Band Lineups</div>
+        <h2 class="ds-display" style="font-size:1.35rem; margin:0;">Festivals &amp; Notable Lineups</h2>
+      </div>
+      <div class="ds-callout">
+        <strong>Browse by Dimension:</strong> Open <a href="/shows/">All Shows</a> for instant search, decade/year/city filtering, and full slide-over setlists; <a href="/venues/">Venues</a> for room rollups; or <a href="/artists/">Artists</a> for headliner histories.
       </div>
       <div class="table-wrap">
         <table class="ds-table">
@@ -83,9 +152,9 @@ description: Personal live gigography spanning 1986–2026 across 92 shows, 61 v
             {% for show in concerts.shows %}
               {% if show.festival or show.openers.length > 0 %}
                 <tr>
-                  <td class="ds-mono"><strong>{{ show.date }}</strong></td>
-                  <td>{% if show.festival %}<span class="ds-badge ds-badge-accent">{{ show.festival }}</span>{% else %}<span class="ds-muted">—</span>{% endif %}</td>
-                  <td><strong>{{ show.headliner }}</strong></td>
+                  <td class="ds-mono" style="white-space:nowrap;"><strong>{{ show.date }}</strong></td>
+                  <td>{% if show.festival %}<span class="ds-badge concerts-badge-fest">{{ show.festival }}</span>{% else %}<span class="ds-muted">—</span>{% endif %}</td>
+                  <td><a href="/shows/?show={{ show.id }}" style="text-decoration:none;"><strong>{{ show.headliner }}</strong></a></td>
                   <td class="ds-muted">{% if show.openers.length > 0 %}{{ show.openers | join(", ") }}{% else %}—{% endif %}</td>
                   <td>{{ show.venue }}{% if show.cityState %} · {{ show.cityState }}{% endif %}</td>
                 </tr>
