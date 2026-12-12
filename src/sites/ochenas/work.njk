@@ -1,0 +1,182 @@
+---
+title: Work
+description: Selected career case studies spanning Live Oak Bank, Lowe's, Crown Equipment, and Sprint — from physical industrial design to SVP-level CX leadership.
+permalink: /ochenas/work/index.html
+---
+{% set workCases = collections.ochenasWork | sort(false, false, "data.order") %}
+<section class="hub-page">
+  <div class="container" style="display:flex; flex-direction:column; gap:1.6rem;">
+    <!-- Portfolio Hero -->
+    <div class="ds-card hub-hero-card">
+      <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <span class="ds-badge ds-badge-accent">OCHENAS.COM / WORK · CAREER PORTFOLIO</span>
+        <span class="hub-stamp" id="work-count-stamp">{{ workCases.length }} CASE STUDIES · 2006 – 2025</span>
+      </div>
+
+      <div>
+        <h1 class="ds-display" style="font-size:clamp(1.85rem,3.6vw,2.65rem); margin:0.25rem 0 0.5rem;">Selected Career Work</h1>
+        <p style="font-size:1.03rem; color:#EDE4D3; max-width:68ch; margin:0 0 0.55rem;">
+          Twenty-five years creating delightful unions of the physical &amp; digital — progressing naturally from hands-on Industrial &amp; Interaction Designer to Manager, Sprint Facilitator, and SVP-level Head of CX.
+        </p>
+        <p class="ds-muted" style="font-size:0.9rem; max-width:68ch; margin:0;">
+          These are my career case studies across financial services, big-box retail, industrial vehicles, and telecom. Overview cards are public; full deep-dive case studies &amp; internal artifacts unlock once per session with a shared passphrase. Looking for what I'm building independently today? <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">Explore active Yoyodyne builds &amp; ventures →</a>
+        </p>
+      </div>
+
+      <!-- Dual Filters: Pillar + Company -->
+      <div style="display:flex; flex-direction:column; gap:0.65rem; padding-top:0.4rem;">
+        <div id="work-pillar-filters" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+          <span class="hub-stamp" style="margin-right:0.25rem;">LENS:</span>
+          <button type="button" data-wpillar="All" class="ds-btn-secondary is-active">All ({{ workCases.length }})</button>
+          <button type="button" data-wpillar="Physical" class="ds-btn-secondary">Physical</button>
+          <button type="button" data-wpillar="Digital" class="ds-btn-secondary">Digital</button>
+          <button type="button" data-wpillar="Human" class="ds-btn-secondary">Human</button>
+        </div>
+        <div id="work-company-filters" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+          <span class="hub-stamp" style="margin-right:0.25rem;">ERA:</span>
+          <button type="button" data-wcompany="All" class="ds-btn-secondary is-active">All Eras</button>
+          <button type="button" data-wcompany="liveoak" class="ds-btn-secondary">Live Oak Bank</button>
+          <button type="button" data-wcompany="lowes" class="ds-btn-secondary">Lowe's</button>
+          <button type="button" data-wcompany="crown" class="ds-btn-secondary">Crown Equipment</button>
+          <button type="button" data-wcompany="sprint" class="ds-btn-secondary">Sprint</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 Visual Case Study Cards -->
+    <div id="work-grid" class="grid-2" style="gap:1.25rem;">
+      {% for item in workCases %}
+        {% set d = item.data %}
+        <a
+          href="/work/{{ item.fileSlug }}/"
+          class="hub-work-card{% if d.featured %} hub-work-card--featured{% endif %} work-item"
+          data-pillars="{{ (d.pillars or []) | join(' ') }}"
+          data-company="{{ d.companyKey }}"
+        >
+          <div class="hub-work-thumb{% if d.thumbLight %} hub-work-thumb--light{% endif %}">
+            <img src="{{ d.thumb }}" alt="{{ d.title }} — {{ d.company }}" loading="lazy" />
+            <span class="hub-work-thumb__tag">{{ d.company }} · {{ d.era }}</span>
+            {% if d.metricBadge %}
+              <span class="hub-work-thumb__metric">{{ d.metricBadge }}</span>
+            {% endif %}
+          </div>
+          <div class="hub-work-body">
+            <div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;">
+                <span class="ds-mono ds-muted" style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em;">{{ d.roleLevel }}</span>
+                {% if d.featured %}<span class="ds-mono" style="font-size:0.68rem; color:#FFA057; font-weight:700;">★ FLAGSHIP</span>{% endif %}
+              </div>
+              <h2 class="ds-display" style="font-size:1.3rem; margin:0 0 0.45rem;">{{ d.title }}</h2>
+              <p class="ds-muted" style="font-size:0.89rem; margin:0;">{{ d.summary }}</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.8rem; border-top:1px solid var(--ds-border);">
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+                {% for p in d.pillars %}
+                  <span class="ds-badge hub-cat-{{ p | lower }}">{{ p }}</span>
+                {% endfor %}
+              </div>
+              <span class="ds-mono" style="font-size:0.76rem; color:#EDE4D3; font-weight:700;">🔒 Unlock Case Study →</span>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <!-- Earlier Craft & Origins (2000 – 2006) -->
+    <div class="ds-card" style="padding:1.5rem; display:flex; flex-direction:column; gap:1.15rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.5rem;">
+        <div>
+          <span class="hub-stamp">EARLIER CRAFT &amp; ORIGINS · 2000 – 2006</span>
+          <h2 class="ds-display" style="font-size:1.35rem; margin:0.2rem 0 0;">From Physical Industrial Design to Early Digital Media</h2>
+        </div>
+        <a href="/about/" class="ds-mono ds-muted" style="font-size:0.76rem; text-underline-offset:3px;">Full 25-year chronology &amp; CV →</a>
+      </div>
+
+      <div class="grid-2" style="gap:1rem; align-items:stretch;">
+        <div class="hub-origin-card" style="padding:0; overflow:hidden;">
+          <div class="hub-work-thumb" style="aspect-ratio:16/10; border-bottom:1px solid var(--ds-border);">
+            <img src="/assets/images/ochenas/work/yme-desktop.jpg" alt="Yahoo! Music Engine 1.0 Beta desktop player UI" loading="lazy" />
+            <span class="hub-work-thumb__tag">Yahoo! Music · 2004 – 2006</span>
+          </div>
+          <div style="padding:1rem 1.1rem; display:flex; flex-direction:column; gap:0.4rem;">
+            <strong class="ds-display" style="font-size:1.08rem;">Yahoo! Music Engine 1.0 Beta</strong>
+            <p class="ds-muted" style="font-size:0.86rem; margin:0;">Design lead for Yahoo!'s flagship desktop music player and streaming client (Yahoo! Music Unlimited), plus early mobile and 10' living-room UI concepts following the Musicmatch acquisition.</p>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.75rem; justify-content:space-between;">
+          <div class="hub-origin-card">
+            <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:baseline;">
+              <strong class="ds-display" style="font-size:1.02rem;">Musicmatch — Interaction Designer</strong>
+              <span class="ds-mono ds-muted" style="font-size:0.72rem;">9/2003 – 12/2004</span>
+            </div>
+            <p class="ds-muted" style="font-size:0.84rem; margin:0;">Recruited from Sprint consulting into Musicmatch's core product design group—crafting desktop jukebox workflows, library management, and early digital music store interactions prior to Yahoo!'s acquisition.</p>
+          </div>
+
+          <div class="hub-origin-card">
+            <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:baseline;">
+              <strong class="ds-display" style="font-size:1.02rem;">B9 Mixed Media — Principal</strong>
+              <span class="ds-mono ds-muted" style="font-size:0.72rem;">7/2002 – 8/2003</span>
+            </div>
+            <p class="ds-muted" style="font-size:0.84rem; margin:0;">Formed my own studio and landed a consulting engagement with Sprint PCS—the deliberate entrepreneurial bridge that turned my Industrial Design training into a full-time career in Interaction Design.</p>
+          </div>
+
+          <div class="hub-origin-card">
+            <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:baseline;">
+              <strong class="ds-display" style="font-size:1.02rem;">Kemnitzer Design Inc. — Industrial Designer</strong>
+              <span class="ds-mono ds-muted" style="font-size:0.72rem;">10/2000 – 7/2002</span>
+            </div>
+            <p class="ds-muted" style="font-size:0.84rem; margin:0;">Hands-on physical product design straight out of ASU (B.S. Industrial Design, Summa Cum Laude)—grounding every future digital system I built in ergonomics, manufacturing tolerances, and real human hands.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var pillarBtns = Array.prototype.slice.call(document.querySelectorAll('#work-pillar-filters button'));
+  var companyBtns = Array.prototype.slice.call(document.querySelectorAll('#work-company-filters button'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#work-grid .work-item'));
+  var stamp = document.getElementById('work-count-stamp');
+  var activePillar = 'All';
+  var activeCompany = 'All';
+
+  function applyFilters() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var pillars = (card.getAttribute('data-pillars') || '').split(' ');
+      var company = card.getAttribute('data-company') || '';
+      var okP = activePillar === 'All' || pillars.indexOf(activePillar) !== -1;
+      var okC = activeCompany === 'All' || company === activeCompany;
+      var show = okP && okC;
+      card.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    pillarBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-wpillar') === activePillar); });
+    companyBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-wcompany') === activeCompany); });
+    if (stamp) {
+      var parts = [shown + (shown === 1 ? ' CASE STUDY' : ' CASE STUDIES')];
+      if (activePillar !== 'All') parts.push(activePillar.toUpperCase());
+      if (activeCompany !== 'All') parts.push(activeCompany.toUpperCase());
+      if (activePillar === 'All' && activeCompany === 'All') parts.push('2006 – 2025');
+      stamp.textContent = parts.join(' · ');
+    }
+  }
+
+  pillarBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      activePillar = b.getAttribute('data-wpillar') || 'All';
+      applyFilters();
+    });
+  });
+  companyBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      activeCompany = b.getAttribute('data-wcompany') || 'All';
+      applyFilters();
+    });
+  });
+})();
+</script>

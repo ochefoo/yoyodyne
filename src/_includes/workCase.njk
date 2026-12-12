@@ -1,0 +1,291 @@
+---
+layout: base.njk
+---
+<section class="hub-page">
+  <div class="container" style="display:flex; flex-direction:column; gap:1.5rem;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+      <a href="/work/" class="ds-btn-secondary">← All Career Case Studies</a>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
+        <span class="hub-stamp">{{ company }} · {{ era }} · {{ roleLevel }}</span>
+        <button type="button" id="hub-vault-relock" class="ds-btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.74rem;" hidden>Lock Session</button>
+      </div>
+    </div>
+
+    <article class="ds-card hub-hero-card">
+      <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+          <span class="ds-badge ds-badge-accent">{{ company }}</span>
+          {% if pillars %}
+            {% for p in pillars %}
+              <span class="ds-badge hub-cat-{{ p | lower }}">{{ p }}</span>
+            {% endfor %}
+          {% endif %}
+        </div>
+        <span class="ds-mono ds-muted" style="font-size:0.76rem;">{{ roleTitle }} · {{ era }}</span>
+      </div>
+
+      <div>
+        <h1 class="ds-display" style="font-size:clamp(1.8rem,3.6vw,2.65rem); margin:0.25rem 0 0.55rem;">{{ title }}</h1>
+        {% if summary %}
+          <p style="font-size:1.05rem; color:#EDE4D3; max-width:68ch; margin:0;">{{ summary }}</p>
+        {% endif %}
+      </div>
+
+      {% if kpis and kpis.length %}
+        <div class="hub-case-hero-grid">
+          {% for k in kpis %}
+            <div class="hub-case-kpi">
+              <div class="ds-mono" style="font-size:1.2rem; font-weight:700; color:#F4F0E8;">{{ k.value }}</div>
+              <div class="ds-muted" style="font-size:0.76rem; margin-top:0.15rem;">{{ k.label }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Passphrase Gate (Replaced seamlessly once decrypted) -->
+      <div id="hub-vault-gate" class="hub-vault-gate" aria-live="polite">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <span class="ds-mono" style="font-size:0.74rem; color:#FFA057; font-weight:700; letter-spacing:0.06em;">🔒 PRIVATE CASE STUDY · PASSPHRASE REQUIRED</span>
+          <span class="ds-mono ds-muted" style="font-size:0.72rem;">AES-256-GCM · SESSION UNLOCK</span>
+        </div>
+        <div>
+          <h2 class="ds-display" style="font-size:1.3rem; margin:0 0 0.35rem;">Enter Passphrase to View Full Case Study</h2>
+          <p class="ds-muted" style="font-size:0.9rem; max-width:62ch; margin:0;">
+            Full project narratives, product screens, and internal design artifacts are shared by request. Enter the passphrase once to unlock all 8 case studies for the rest of this browser session.
+          </p>
+        </div>
+        <form id="hub-vault-form" class="hub-vault-form" autocomplete="off">
+          <div class="hub-vault-input-wrap">
+            <input
+              id="hub-vault-input"
+              type="password"
+              class="hub-vault-input"
+              placeholder="Enter passphrase..."
+              aria-label="Case study passphrase"
+              required
+            />
+            <button type="button" id="hub-vault-toggle" class="hub-vault-toggle" aria-label="Show passphrase">Show</button>
+          </div>
+          <button type="submit" id="hub-vault-submit" class="ds-btn-primary">Unlock Case Study →</button>
+        </form>
+        <div id="hub-vault-error" class="hub-vault-error" hidden></div>
+        <div class="ds-mono ds-muted" style="font-size:0.76rem;">
+          Need access? <a href="mailto:ochenas@gmail.com?subject=Passphrase%20request%20%E2%80%94%20ochenas.com%20case%20studies" style="color:#EDE4D3; text-underline-offset:3px;">Request the passphrase via ochenas@gmail.com →</a>
+        </div>
+      </div>
+
+      <!-- Decrypted Case Study Body -->
+      <div id="hub-vault-content" class="hub-prose hub-case-prose" style="padding-top:1.35rem; border-top:1px solid var(--ds-border);" hidden></div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:1.25rem; border-top:1px solid var(--ds-border); font-size:0.8rem;" class="ds-mono">
+        <a href="/work/" style="color:#EDE4D3; text-decoration:none;">← Back to Career Portfolio</a>
+        <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+          <a href="/about/" style="color:#EDE4D3; text-underline-offset:3px;">Career Arc &amp; CV</a>
+          <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">Active Yoyodyne Builds →</a>
+        </div>
+      </div>
+    </article>
+
+    {% set allCases = collections.ochenasWork | sort(false, false, "data.order") %}
+    {% set prevCase = null %}
+    {% set nextCase = null %}
+    {% for item in allCases %}
+      {% if item.url == page.url %}
+        {% if loop.index0 > 0 %}{% set prevCase = allCases[loop.index0 - 1] %}{% endif %}
+        {% if loop.index < allCases.length %}{% set nextCase = allCases[loop.index0 + 1] %}{% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if prevCase or nextCase %}
+      <nav class="grid-2" aria-label="Adjacent case studies">
+        {% if prevCase %}
+          <a href="/work/{{ prevCase.fileSlug }}/" class="ds-card hub-journal-card" style="padding:1rem 1.15rem;">
+            <span class="hub-stamp">← PREVIOUS CASE STUDY</span>
+            <strong class="ds-display" style="font-size:1.05rem;">{{ prevCase.data.title }}</strong>
+            <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ prevCase.data.company }} · {{ prevCase.data.era }}</span>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+        {% if nextCase %}
+          <a href="/work/{{ nextCase.fileSlug }}/" class="ds-card hub-journal-card" style="padding:1rem 1.15rem; text-align:right; align-items:flex-end;">
+            <span class="hub-stamp">NEXT CASE STUDY →</span>
+            <strong class="ds-display" style="font-size:1.05rem;">{{ nextCase.data.title }}</strong>
+            <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ nextCase.data.company }} · {{ nextCase.data.era }}</span>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</section>
+
+<script id="hub-locked-payload" type="application/json">{{ content | encryptHtml | safe }}</script>
+
+<div id="hub-lightbox" class="hub-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed portfolio artifact">
+  <img id="hub-lightbox-img" src="" alt="" />
+  <div class="hub-lightbox__bar">
+    <span id="hub-lightbox-cap"></span>
+    <button type="button" id="hub-lightbox-close" class="ds-btn-secondary">Close (Esc)</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'ochenas_work_passphrase_v1';
+  var payloadEl = document.getElementById('hub-locked-payload');
+  var gateEl = document.getElementById('hub-vault-gate');
+  var contentEl = document.getElementById('hub-vault-content');
+  var formEl = document.getElementById('hub-vault-form');
+  var inputEl = document.getElementById('hub-vault-input');
+  var toggleEl = document.getElementById('hub-vault-toggle');
+  var submitEl = document.getElementById('hub-vault-submit');
+  var errorEl = document.getElementById('hub-vault-error');
+  var relockEl = document.getElementById('hub-vault-relock');
+
+  var lb = document.getElementById('hub-lightbox');
+  var lbImg = document.getElementById('hub-lightbox-img');
+  var lbCap = document.getElementById('hub-lightbox-cap');
+  var lbClose = document.getElementById('hub-lightbox-close');
+
+  function closeLb() {
+    if (!lb || !lbImg) return;
+    lb.classList.remove('is-open');
+    lbImg.src = '';
+  }
+
+  if (contentEl && lb && lbImg) {
+    contentEl.addEventListener('click', function (e) {
+      var img = e.target.closest('.hub-figure img');
+      if (!img) return;
+      lbImg.src = img.getAttribute('src') || '';
+      lbImg.alt = img.getAttribute('alt') || '';
+      var fig = img.closest('figure');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      if (lbCap) lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+      lb.classList.add('is-open');
+    });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    if (lbClose) lbClose.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb();
+    });
+  }
+
+  if (!payloadEl || !gateEl || !contentEl) return;
+  var payload;
+  try { payload = JSON.parse(payloadEl.textContent || '{}'); } catch (e) { return; }
+
+  function b64ToBytes(b64) {
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function showError(msg) {
+    if (!errorEl) return;
+    errorEl.textContent = msg;
+    errorEl.hidden = !msg;
+  }
+
+  async function decryptHtml(rawPass) {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error('SECURE_CONTEXT');
+    }
+    var pass = String(rawPass || '').trim().toLowerCase();
+    var enc = new TextEncoder();
+    var baseKey = await window.crypto.subtle.importKey(
+      'raw',
+      enc.encode(pass),
+      'PBKDF2',
+      false,
+      ['deriveKey']
+    );
+    var aesKey = await window.crypto.subtle.deriveKey(
+      {
+        name: 'PBKDF2',
+        salt: b64ToBytes(payload.salt),
+        iterations: payload.iter || 100000,
+        hash: 'SHA-256'
+      },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    var plainBuf = await window.crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64ToBytes(payload.iv) },
+      aesKey,
+      b64ToBytes(payload.ct)
+    );
+    return new TextDecoder().decode(plainBuf);
+  }
+
+  function applyAssetPrefix(html) {
+    var prefix = window.__OCHENAS_ASSET_PREFIX || '';
+    if (!prefix) return html;
+    return html.replace(/(src=")\/assets\//g, '$1' + prefix);
+  }
+
+  async function tryUnlock(pass, silent) {
+    if (!pass) return false;
+    if (submitEl) submitEl.disabled = true;
+    showError('');
+    try {
+      var html = await decryptHtml(pass);
+      contentEl.innerHTML = applyAssetPrefix(html);
+      contentEl.hidden = false;
+      gateEl.hidden = true;
+      if (relockEl) relockEl.hidden = false;
+      try { sessionStorage.setItem(STORAGE_KEY, String(pass).trim().toLowerCase()); } catch (e) {}
+      return true;
+    } catch (err) {
+      if (!silent) {
+        if (err && err.message === 'SECURE_CONTEXT') {
+          showError('Browser Web Crypto requires HTTPS or localhost. Run local dev server or open on ochenas.com to unlock.');
+        } else {
+          showError("That passphrase didn't match. Please double-check and try again.");
+        }
+      } else {
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      }
+      return false;
+    } finally {
+      if (submitEl) submitEl.disabled = false;
+    }
+  }
+
+  if (toggleEl && inputEl) {
+    toggleEl.addEventListener('click', function () {
+      var isPwd = inputEl.type === 'password';
+      inputEl.type = isPwd ? 'text' : 'password';
+      toggleEl.textContent = isPwd ? 'Hide' : 'Show';
+    });
+  }
+
+  if (formEl && inputEl) {
+    formEl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      tryUnlock(inputEl.value, false);
+    });
+  }
+
+  if (relockEl) {
+    relockEl.addEventListener('click', function () {
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      contentEl.innerHTML = '';
+      contentEl.hidden = true;
+      gateEl.hidden = false;
+      relockEl.hidden = true;
+      if (inputEl) { inputEl.value = ''; inputEl.focus(); }
+    });
+  }
+
+  try {
+    var saved = sessionStorage.getItem(STORAGE_KEY);
+    if (saved) tryUnlock(saved, true);
+  } catch (e) {}
+})();
+</script>

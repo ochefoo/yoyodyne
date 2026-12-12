@@ -27,7 +27,7 @@ permalink: /ochenas/index.html
             id="hub-omni-input"
             type="search"
             class="hub-omni-input"
-            placeholder="Search across {{ wkrp.counts.totalSongRecords }} WKRP songs, {{ concerts.counts.totalShows }} concerts, Werkstatt BOM, and Journal..."
+            placeholder="Search across {{ collections.ochenasWork.length }} case studies, {{ wkrp.counts.totalSongRecords }} WKRP songs, {{ concerts.counts.totalShows }} concerts, Werkstatt BOM, and Journal..."
             aria-label="Search across all ochenas.com archives"
             autocomplete="off"
           />
@@ -36,19 +36,20 @@ permalink: /ochenas/index.html
         <div id="hub-omni-results" class="hub-omni-results" hidden></div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem; margin-top:0.5rem; font-size:0.78rem;" class="ds-muted">
           <span class="ds-mono">Try:</span>
+          <button type="button" class="hub-omni-chip" data-omni-q="Crown">Crown</button>
           <button type="button" class="hub-omni-chip" data-omni-q="Hendrix">Hendrix</button>
           <button type="button" class="hub-omni-chip" data-omni-q="Orange Peel">Orange Peel</button>
           <button type="button" class="hub-omni-chip" data-omni-q="Slab">Slab</button>
-          <button type="button" class="hub-omni-chip" data-omni-q="Metallica">Metallica</button>
-          <button type="button" class="hub-omni-chip" data-omni-q="Yoyodyne">Yoyodyne</button>
+          <button type="button" class="hub-omni-chip" data-omni-q="Acorn">Acorn</button>
         </div>
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
-        <a href="/projects/" class="ds-btn-primary">Explore All Projects →</a>
+        <a href="/work/" class="ds-btn-primary">Explore Career Work →</a>
+        <a href="/projects/" class="ds-btn-secondary">Active Projects</a>
         <a href="/journal/" class="ds-btn-secondary">Read the Journal</a>
-        <a href="/now/" class="ds-btn-secondary">What I'm Doing Now</a>
-        <a href="/about/" class="ds-btn-secondary">Background &amp; Career</a>
+        <a href="/now/" class="ds-btn-secondary">Now</a>
+        <a href="/about/" class="ds-btn-secondary">About &amp; CV</a>
       </div>
     </div>
 
@@ -106,6 +107,40 @@ permalink: /ochenas/index.html
       </div>
     </div>
 
+    <!-- Selected Career Work Highlights -->
+    <div class="ds-card" style="padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <div>
+          <div class="hub-stamp">CAREER PORTFOLIO · PHYSICAL + DIGITAL + ENTERPRISE CX</div>
+          <h2 class="ds-display" style="font-size:1.35rem; margin:0.2rem 0 0;">Featured Case Studies</h2>
+        </div>
+        <a href="/work/" class="ds-btn-secondary">All {{ collections.ochenasWork.length }} Case Studies →</a>
+      </div>
+      <div class="grid-3">
+        {% set orderedWork = collections.ochenasWork | sort(false, false, "data.order") %}
+        {% for slug in ["dynamic-loan-app", "crown-lift-truck-ui", "lowes-xcelerators"] %}
+          {% for w in orderedWork %}
+            {% if w.fileSlug == slug %}
+              <a href="/work/{{ w.fileSlug }}/" class="hub-work-card" style="box-shadow:none;">
+                <div class="hub-work-thumb{% if w.data.thumbLight %} hub-work-thumb--light{% endif %}">
+                  <img src="{{ w.data.thumb }}" alt="{{ w.data.title }}" loading="lazy" />
+                  <span class="hub-work-thumb__tag">{{ w.data.company }}</span>
+                  {% if w.data.metricBadge %}<span class="hub-work-thumb__metric">{{ w.data.metricBadge }}</span>{% endif %}
+                </div>
+                <div class="hub-work-body" style="padding:0.95rem 1rem;">
+                  <div>
+                    <h3 class="ds-display" style="font-size:1.05rem; margin:0 0 0.35rem;">{{ w.data.title }}</h3>
+                    <p class="ds-muted" style="font-size:0.83rem; margin:0;">{{ w.data.summary }}</p>
+                  </div>
+                  <span class="ds-mono" style="font-size:0.74rem; color:#EDE4D3; font-weight:600;">🔒 Unlock case study →</span>
+                </div>
+              </a>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+
     <!-- Latest Journal Entries -->
     <div class="ds-card" style="padding:1.5rem;">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
@@ -140,6 +175,7 @@ permalink: /ochenas/index.html
 <script id="hub-search-concerts" type="application/json">[{% for s in concerts.shows %}{"id":{{ s.id | dump | safe }},"d":{{ s.date | dump | safe }},"h":{{ s.headliner | dump | safe }},"o":{{ (s.openersRaw or "") | dump | safe }},"v":{{ (s.venue or "") | dump | safe }},"c":{{ (s.cityState or "") | dump | safe }},"f":{{ (s.festival or "") | dump | safe }},"tr":{{ (s.tour or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 <script id="hub-search-werkstatt" type="application/json">{{ werkstattBom | dump | safe }}</script>
 <script id="hub-search-journal" type="application/json">[{% for p in collections.ochenasJournal %}{"slug":{{ p.fileSlug | dump | safe }},"t":{{ (p.data.title or "") | dump | safe }},"cat":{{ (p.data.category or "Journal") | dump | safe }},"d":{{ (p.data.dateString or "") | dump | safe }},"s":{{ (p.data.summary or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
+<script id="hub-search-work" type="application/json">[{% for w in collections.ochenasWork %}{"slug":{{ w.fileSlug | dump | safe }},"t":{{ (w.data.title or "") | dump | safe }},"co":{{ (w.data.company or "") | dump | safe }},"era":{{ (w.data.era or "") | dump | safe }},"m":{{ (w.data.metricBadge or "") | dump | safe }},"s":{{ (w.data.summary or "") | dump | safe }},"p":{{ ((w.data.pillars or []) | join(' ')) | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 
 <script>
 (function () {
@@ -201,7 +237,19 @@ permalink: /ochenas/index.html
     };
   });
 
-  var allItems = journal.concat(concerts, wkrp, werkstatt);
+  var work = loadJson('hub-search-work').map(function (w) {
+    return {
+      ch: 'hub-ch-hub',
+      source: 'Work · ' + w.co,
+      title: w.t,
+      sub: [w.era, w.m, w.s].filter(Boolean).join(' · '),
+      url: '/work/' + w.slug + '/',
+      external: false,
+      hay: (w.t + ' ' + w.co + ' ' + w.era + ' ' + w.m + ' ' + w.s + ' ' + w.p + ' work portfolio case study').toLowerCase()
+    };
+  });
+
+  var allItems = work.concat(journal, concerts, wkrp, werkstatt);
 
   function esc(str) {
     return String(str || '')

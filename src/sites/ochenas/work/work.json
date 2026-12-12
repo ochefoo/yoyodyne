@@ -1,0 +1,6 @@
+{
+  "layout": "workCase.njk",
+  "tags": ["ochenasWork"],
+  "noindex": true,
+  "permalink": "/ochenas/work/{{ page.fileSlug }}/index.html"
+}

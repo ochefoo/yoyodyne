@@ -14,7 +14,7 @@
   </div>
   <div class="header-inner ochenas-header__bar">
     <button type="button" class="banzai-badge ds-mono ds-muted" data-banzai-badge title="Banzai Institute Network Status">{%- for s in ochenasSubdomains -%}{%- if s.domain == domain -%}{{ s.flavor }}{%- endif -%}{%- endfor -%}</button>
-    {%- if nav and nav.length -%}<nav class="ochenas-subnav" aria-label="Section Navigation">{%- for item in nav -%}{%- set normPageUrl = page.url | replace('/ochenas/', '/') | replace('/wkrp/', '/') | replace('/concerts/', '/') -%}<a href="{{ item.href }}"{% if normPageUrl == item.href or page.url == item.href %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a>{%- endfor -%}</nav>{%- endif -%}
+    {%- if nav and nav.length -%}<nav class="ochenas-subnav" aria-label="Section Navigation">{%- for item in nav -%}{%- set normPageUrl = page.url | replace('/ochenas/', '/') | replace('/wkrp/', '/') | replace('/concerts/', '/') -%}<a href="{{ item.href }}"{% if normPageUrl == item.href or page.url == item.href or (item.href != '/' and normPageUrl.startsWith(item.href)) %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a>{%- endfor -%}</nav>{%- endif -%}
   </div>
 </header>
 <div class="banzai-toast ds-mono" data-banzai-toast aria-live="polite" hidden></div>
