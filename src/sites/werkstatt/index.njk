@@ -62,8 +62,22 @@
       <button id="toggle-bom-btn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-medium transition">Show</button>
     </div>
     <div id="bom-body" class="hidden mt-2.5 space-y-2.5 max-h-[calc(100vh-var(--hud-top,76px)-6rem)] overflow-y-auto pr-1">
+      <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+        <label for="bom-sync-visible" class="flex items-center gap-1.5 cursor-pointer">
+          <input id="bom-sync-visible" type="checkbox" class="accent-blue-500 w-3.5 h-3.5 rounded cursor-pointer" checked />
+          <span>Sync to visible layers</span>
+        </label>
+        <span id="bom-project-total" class="font-mono shrink-0">Project: $0</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <label for="bom-adjust-percent" class="text-[10px] text-slate-400 shrink-0">% adjust selected</label>
+        <input id="bom-adjust-percent" type="number" step="any" value="0" aria-label="Percentage adjustment for selected layers" class="w-16 px-1.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-100 text-[11px] font-mono" />
+        <span class="text-[10px] text-slate-500">%</span>
+        <button id="bom-adjust-apply" class="ml-auto px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[10px] shrink-0">Apply</button>
+      </div>
+      <div id="bom-adjust-status" class="hidden text-[10px] text-amber-300" role="status"></div>
       <div class="flex gap-1.5">
-        <input id="bom-search" type="search" placeholder="Filter items..." class="w-full px-2 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-100 text-[11px] focus:outline-none focus:border-sky-500" />
+        <input id="bom-search" type="search" placeholder="Filter items..." class="w-full px-2 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-100 text-[11px] focus:outline-none focus:border-blue-500" />
         <button id="bom-export" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] shrink-0" title="Export CSV">CSV</button>
       </div>
       <div id="bom-list" class="space-y-2"></div>
@@ -79,7 +93,7 @@
   <div data-layer-hud="1" style="top:calc(var(--hud-top,92px) + 12px);left:var(--hud-left,max(24px,calc((100vw - 1400px)/2)));" class="fixed z-20 w-80 max-w-[calc(100vw-1.5rem)] glass-panel rounded-2xl p-3.5 text-xs select-none">
     <div class="flex items-center justify-between gap-2 mb-1">
       <div>
-        <div class="text-[10px] font-semibold uppercase tracking-wider text-sky-400">Ochenas Project &bull; 504 Brooks Creek</div>
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">Ochenas Project &bull; 504 Brooks Creek</div>
         <h1 class="text-sm font-bold text-slate-100 leading-tight">40'&times;50' Steel + ADU + XPS &amp; Plumbing</h1>
       </div>
       <button id="toggle-hud-btn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-medium transition">
@@ -92,7 +106,7 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2 flex items-center justify-between gap-1.5">
         <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 pl-1">Projection</span>
         <div class="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
-          <button id="btn-persp" class="proj-btn px-2.5 py-1 rounded-md bg-sky-600 text-white font-semibold text-[11px] transition">
+          <button id="btn-persp" class="proj-btn px-2.5 py-1 rounded-md bg-blue-600 text-white font-semibold text-[11px] transition">
             3D Persp
           </button>
           <button id="btn-ortho" class="proj-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition">
@@ -111,28 +125,28 @@
       <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Camera Views</span>
-          <span id="proj-badge" class="text-[10px] text-sky-400 font-medium">Perspective</span>
+          <span id="proj-badge" class="text-[10px] text-blue-400 font-medium">Perspective</span>
         </div>
         <div class="grid grid-cols-2 gap-1.5">
-          <button data-cam="iso" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+          <button data-cam="iso" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
             SE Isometric
           </button>
           <button data-cam="plumbing" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/30 hover:border-emerald-500/50 border border-slate-700 text-emerald-300 font-medium transition text-left">
             ADU &amp; XPS Detail
           </button>
-          <button data-cam="plan" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+          <button data-cam="plan" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
             Plan (Top)
           </button>
-          <button data-cam="south" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+          <button data-cam="south" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
             South (Entry)
           </button>
-          <button data-cam="north" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+          <button data-cam="north" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
             North (Back)
           </button>
-          <button data-cam="west" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
+          <button data-cam="west" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
             West (Gable)
           </button>
-          <button data-cam="east" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/30 hover:border-sky-500/50 border border-slate-700 text-slate-200 font-medium transition text-left col-span-2">
+          <button data-cam="east" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left col-span-2">
             East (Gable Elevation)
           </button>
         </div>
@@ -141,7 +155,7 @@
       <!-- Coordinate Legend -->
       <div class="bg-slate-900/70 border border-slate-800/80 rounded-xl p-2.5 text-[11px] text-slate-300 space-y-1">
         <div class="font-semibold text-slate-200">Verified Envelope &amp; Plumbing (JCMT REV1 + NCRC):</div>
-        <div>&bull; <span class="text-sky-400">12ga Steel &amp; Footers:</span> 2-1/4" tubes, 2'-0" main / 1'-0" lean-to footers</div>
+        <div>&bull; <span class="text-blue-400">12ga Steel &amp; Footers:</span> 2-1/4" tubes, 2'-0" main / 1'-0" lean-to footers</div>
         <div>&bull; <span class="text-amber-400">Code ADU Frame:</span> 12'-0" 2x6 walls, 9-1/2" TJI + LVL, 60" Fire-Rated Door</div>
         <div>&bull; <span class="text-pink-400">2" XPS + Drywall:</span> 12'-0" &rarr; 9'-3" N rake, 1/2" Int + 5/8" Type X Shop</div>
         <div>&bull; <span class="text-rose-400">ADU Floor (+3-3/8"):</span> 1.5" XPS + 3/4" T&amp;G + 1/2" PEX + DITRA + Tile</div>
@@ -151,7 +165,7 @@
 
   <!-- Bottom-Center Hover / Click Inspection Pill -->
   <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-1.5rem)] glass-panel rounded-full px-4 py-2 text-xs flex items-center gap-2.5 pointer-events-none">
-    <span id="inspect-dot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+    <span id="inspect-dot" class="w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0"></span>
     <span id="inspect-label" class="font-medium text-slate-100 truncate">Hover or tap any member, pipe, XPS panel, or footer to inspect</span>
   </div>
 
@@ -1464,9 +1478,9 @@
 
       document.getElementById('btn-persp').className = isOrtho
         ? 'proj-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition'
-        : 'proj-btn px-2.5 py-1 rounded-md bg-sky-600 text-white font-semibold text-[11px] transition';
+        : 'proj-btn px-2.5 py-1 rounded-md bg-blue-600 text-white font-semibold text-[11px] transition';
       document.getElementById('btn-ortho').className = isOrtho
-        ? 'proj-btn px-2.5 py-1 rounded-md bg-sky-600 text-white font-semibold text-[11px] transition'
+        ? 'proj-btn px-2.5 py-1 rounded-md bg-blue-600 text-white font-semibold text-[11px] transition'
         : 'proj-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition';
 
       updateBadgeText();
@@ -1489,7 +1503,7 @@
           '<span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:' + layer.color + '"></span>' +
           '<span class="text-slate-200 font-medium">' + layer.name + '</span>' +
         '</span>' +
-        '<input type="checkbox" ' + (layer.group.visible ? 'checked' : '') + ' class="accent-sky-500 w-3.5 h-3.5 rounded cursor-pointer" />';
+        '<input type="checkbox" ' + (layer.group.visible ? 'checked' : '') + ' class="accent-blue-500 w-3.5 h-3.5 rounded cursor-pointer" />';
       var cb = row.querySelector('input');
       cb.addEventListener('change', function () {
         layer.group.visible = cb.checked;
@@ -1542,7 +1556,7 @@
         inspectDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
       } else {
         inspectLabel.textContent = 'Hover or tap any member, pipe, XPS panel, or footer to inspect';
-        inspectDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0';
+        inspectDot.className = 'w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0';
       }
     }
 
@@ -1572,8 +1586,6 @@
       animate();
     };
   </script>
-
-<script>(function(){var hdr=document.querySelector(".ochenas-header");function syncTop(){if(hdr)document.documentElement.style.setProperty("--hud-top",hdr.getBoundingClientRect().height+"px");var bm=document.querySelector(".ochenas-header .brand-mark"),d8=document.querySelector(".ochenas-header .d8-btn");if(bm)document.documentElement.style.setProperty("--hud-left",Math.round(bm.getBoundingClientRect().left)+"px");if(d8)document.documentElement.style.setProperty("--hud-right",Math.round(window.innerWidth-d8.getBoundingClientRect().right)+"px");}window.addEventListener("resize",syncTop);syncTop();if(hdr&&window.ResizeObserver)new ResizeObserver(syncTop).observe(hdr);var KEY="werkstatt_bom_v1",base=window.WERKSTATT_BOM||[],items;try{items=JSON.parse(localStorage.getItem(KEY))||base;}catch(e){items=base;}var btn=document.getElementById("toggle-bom-btn"),body=document.getElementById("bom-body"),list=document.getElementById("bom-list"),badge=document.getElementById("bom-total-badge"),search=document.getElementById("bom-search"),exp=document.getElementById("bom-export"),rst=document.getElementById("bom-reset");if(!btn||!body)return;btn.addEventListener("click",function(){var hid=body.classList.toggle("hidden");btn.textContent=hid?"Show":"Hide";});function fmt(n){return "$"+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:0});}function save(){try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){}}function render(){var q=(search.value||"").toLowerCase(),tot=0,cats={};items.forEach(function(it,idx){tot+=(+it.qty||0)*(+it.unitCost||0);if(q&&!(it.item+" "+it.cat).toLowerCase().includes(q))return;(cats[it.cat]=cats[it.cat]||[]).push({it:it,idx:idx});});badge.textContent=fmt(tot);list.innerHTML=Object.keys(cats).map(function(c){return "<div class=\"space-y-1\"><div class=\"text-[10px] uppercase tracking-wider text-slate-400 font-semibold\">"+c+"</div>"+cats[c].map(function(r){var it=r.it,sub=(+it.qty||0)*(+it.unitCost||0);return "<div class=\"p-2 rounded-lg bg-slate-900/60 border border-slate-700/60 space-y-1\"><div class=\"flex justify-between gap-2\"><span class=\"text-slate-200 font-medium\">"+it.item+"</span><span class=\"font-mono text-emerald-300 shrink-0\">"+fmt(sub)+"</span></div><div class=\"flex items-center gap-1.5 text-[10px] text-slate-400\"><input data-i=\""+r.idx+"\" data-f=\"qty\" type=\"number\" step=\"any\" value=\""+it.qty+"\" class=\"w-14 px-1 py-0.5 rounded bg-slate-950 border border-slate-700 text-slate-200 font-mono\"/><span>"+it.unit+" × $</span><input data-i=\""+r.idx+"\" data-f=\"unitCost\" type=\"number\" step=\"any\" value=\""+it.unitCost+"\" class=\"w-20 px-1 py-0.5 rounded bg-slate-950 border border-slate-700 text-slate-200 font-mono\"/></div></div>";}).join("")+"</div>";}).join("");list.querySelectorAll("input").forEach(function(inp){inp.addEventListener("change",function(){items[+inp.dataset.i][inp.dataset.f]=parseFloat(inp.value)||0;save();render();});});}search.addEventListener("input",render);rst.addEventListener("click",function(){localStorage.removeItem(KEY);items=JSON.parse(JSON.stringify(base));render();});exp.addEventListener("click",function(){var rows=["Category,Item,Qty,Unit,UnitCost,Total"].concat(items.map(function(it){return [it.cat,it.item,it.qty,it.unit,it.unitCost,(+it.qty||0)*(+it.unitCost||0)].map(function(v){return "\""+String(v).replace(/"/g,"\"\"")+"\"";}).join(",");}));var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download="werkstatt-bom.csv";a.click();});render();})();</script>
 
 <!-- WERKSTATT_DRAWERS_START -->
 <style>
@@ -1645,190 +1657,9 @@
   </button>
 </div>
 
-<script>
-(function () {
-  var layerHud = document.querySelector('[data-layer-hud="1"]');
-  var bomPanel = document.getElementById('bom-panel');
-  var togglesEl = document.getElementById('layer-toggles');
-  var telemetryEl = document.getElementById('werkstatt-telemetry');
-  var layers = window.WERKSTATT_LAYERS || [];
-  if (!layerHud || !bomPanel || !togglesEl) return;
-
-  function addEdgeTab(panel, label, startClosed) {
-    var tab = document.createElement('button');
-    tab.type = 'button';
-    tab.className = 'drawer-edge-tab';
-    tab.textContent = label;
-    panel.appendChild(tab);
-    if (startClosed) panel.classList.add('drawer-closed');
-    tab.addEventListener('click', function () {
-      var opening = panel.classList.contains('drawer-closed');
-      if (opening && window.innerWidth < 960) {
-        (panel === layerHud ? bomPanel : layerHud).classList.add('drawer-closed');
-      }
-      panel.classList.toggle('drawer-closed');
-    });
-  }
-  addEdgeTab(layerHud, 'LAYERS', false);
-  addEdgeTab(bomPanel, 'BOM', true);
-
-  var oldBomBtn = document.getElementById('toggle-bom-btn');
-  if (oldBomBtn) oldBomBtn.style.display = 'none';
-
-  var tray = document.getElementById('werkstatt-footer-tray');
-  var netBtn = document.getElementById('toggle-network-footer');
-  netBtn.addEventListener('click', function () {
-    var open = tray.classList.toggle('open');
-    tray.setAttribute('aria-hidden', String(!open));
-    netBtn.textContent = open ? 'Yoyodyne Network ▼' : 'Yoyodyne Network ▲';
-  });
-
-  function findLayer(substr) {
-    return layers.find(function (l) { return l.name.indexOf(substr) !== -1; }) || null;
-  }
-  var SYSTEMS = [
-    { id: 'site', label: 'Site & Foundation', subs: [{ id: 'site.slab', label: 'Monolithic Slab, Aprons & Footers', ref: findLayer('Monolithic Slab') }] },
-    { id: 'metal', label: 'Metal Building', subs: [
-      { id: 'metal.frame', label: 'Main 12ga Laced Steel Frames', ref: findLayer('Main 12ga') },
-      { id: 'metal.endwalls', label: 'End-Wall Framing & Girts', ref: findLayer('End-Wall') },
-      { id: 'metal.leanto', label: "Wrapping 8' Lean-Tos", ref: findLayer('Lean-Tos') },
-      { id: 'metal.shell', label: 'Cladding & 6:12 Roof', ref: findLayer('Translucent Cladding') }
-    ]},
-    { id: 'adu', label: 'ADU & Interior', subs: [
-      { id: 'adu.sill', label: 'Double Sill & ROs', ref: findLayer('Double Sill') },
-      { id: 'adu.frame', label: 'Framing (2x6 + TJI)', ref: findLayer('ADU Framing') },
-      { id: 'adu.xps', label: '2" XPS Thermal Break', ref: findLayer('XPS Thermal') },
-      { id: 'adu.drywall', label: 'ADU Drywall', ref: findLayer('ADU Drywall') },
-      { id: 'adu.cabinets', label: 'Cabinets & Counters (Planned)', ref: null },
-      { id: 'adu.appliances', label: 'Appliances (Planned)', ref: null },
-      { id: 'adu.furniture', label: 'Furniture (Planned)', ref: null }
-    ]},
-    { id: 'sewer', label: 'Sewer & Drain', subs: [{ id: 'sewer.undergrade', label: 'Under-Grade Plumbing & Stubs', ref: findLayer('Under-Grade Plumbing') }] },
-    { id: 'water', label: 'Water & Hydronic', subs: [{ id: 'water.hydronic', label: 'ADU Hydronic + Tile', ref: findLayer('Hydronic') }] },
-    { id: 'hv', label: 'High Voltage', subs: [
-      { id: 'hv.phase1', label: 'Phase 1: Service & Main Panels (Planned)', ref: null },
-      { id: 'hv.phase2', label: 'Phase 2: Shop & RV Outlets (Planned)', ref: null },
-      { id: 'hv.phase3', label: 'Phase 3: ADU Circuits & Lighting (Planned)', ref: null }
-    ]},
-    { id: 'lv', label: 'Low Voltage', subs: [
-      { id: 'lv.network', label: 'Network & Media Chase (Planned)', ref: null },
-      { id: 'lv.poe', label: 'PoE Cameras (Planned)', ref: null },
-      { id: 'lv.audio', label: '70V Audio & Speakers (Planned)', ref: null }
-    ]}
-  ];
-
-  function updateTelemetry() {
-    var live = layers.length;
-    var vis = layers.filter(function (l) { return l.group && l.group.visible; }).length;
-    var badge = document.getElementById('bom-total-badge');
-    var bomTxt = badge ? badge.textContent : '$0';
-    if (telemetryEl) telemetryEl.textContent = 'Visible: ' + vis + '/' + live + ' layers | Active BOM: ' + bomTxt;
-  }
-
-  function soloTarget(targetRefs) {
-    layers.forEach(function (l) { if (l.group) l.group.visible = targetRefs.indexOf(l) !== -1; });
-    renderTree();
-  }
-
-  function renderTree() {
-    togglesEl.innerHTML = '';
-    SYSTEMS.forEach(function (sys) {
-      var liveSubs = sys.subs.filter(function (s) { return s.ref && s.ref.group; });
-      var onCount = liveSubs.filter(function (s) { return s.ref.group.visible; }).length;
-      var wrap = document.createElement('div');
-      wrap.className = 'sys-group' + (liveSubs.length === 0 ? ' collapsed' : '');
-
-      var hdr = document.createElement('div');
-      hdr.className = 'sys-header';
-
-      var chev = document.createElement('button');
-      chev.type = 'button';
-      chev.className = 'sys-chevron';
-      chev.textContent = wrap.classList.contains('collapsed') ? '▸' : '▾';
-      chev.addEventListener('click', function () {
-        var c = wrap.classList.toggle('collapsed');
-        chev.textContent = c ? '▸' : '▾';
-      });
-
-      var mCb = document.createElement('input');
-      mCb.type = 'checkbox';
-      mCb.className = 'accent-sky-500 w-3.5 h-3.5 rounded cursor-pointer';
-      if (liveSubs.length === 0) mCb.disabled = true;
-      else if (onCount === liveSubs.length) mCb.checked = true;
-      else if (onCount > 0) mCb.indeterminate = true;
-      mCb.addEventListener('change', function () {
-        var turnOn = onCount < liveSubs.length;
-        liveSubs.forEach(function (s) { s.ref.group.visible = turnOn; });
-        renderTree();
-      });
-
-      var lbl = document.createElement('span');
-      lbl.textContent = sys.label;
-
-      var cnt = document.createElement('span');
-      cnt.className = 'sys-count';
-      cnt.textContent = liveSubs.length ? (onCount + '/' + liveSubs.length) : '0/0';
-
-      hdr.appendChild(chev);
-      hdr.appendChild(mCb);
-      hdr.appendChild(lbl);
-      if (liveSubs.length) {
-        var soloBtn = document.createElement('button');
-        soloBtn.type = 'button';
-        soloBtn.className = 'sys-solo';
-        soloBtn.textContent = 'Solo';
-        soloBtn.addEventListener('click', function () { soloTarget(liveSubs.map(function (s) { return s.ref; })); });
-        hdr.appendChild(soloBtn);
-      }
-      hdr.appendChild(cnt);
-      wrap.appendChild(hdr);
-
-      var children = document.createElement('div');
-      children.className = 'sys-children';
-      sys.subs.forEach(function (sub) {
-        var row = document.createElement('label');
-        row.className = 'sub-row' + (sub.ref ? '' : ' planned');
-        var cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.className = 'accent-sky-500 w-3 h-3 rounded cursor-pointer';
-        if (sub.ref && sub.ref.group) {
-          cb.checked = sub.ref.group.visible;
-          cb.addEventListener('change', function () { sub.ref.group.visible = cb.checked; renderTree(); });
-        } else cb.disabled = true;
-        var dot = document.createElement('span');
-        dot.className = 'w-2 h-2 rounded-sm shrink-0';
-        dot.style.background = sub.ref ? sub.ref.color : '#475569';
-        var txt = document.createElement('span');
-        txt.textContent = sub.label;
-        txt.style.flex = '1';
-        row.appendChild(cb);
-        row.appendChild(dot);
-        row.appendChild(txt);
-        if (sub.ref) {
-          var sSolo = document.createElement('button');
-          sSolo.type = 'button';
-          sSolo.className = 'sys-solo';
-          sSolo.textContent = 'Solo';
-          sSolo.addEventListener('click', function (e) { e.preventDefault(); soloTarget([sub.ref]); });
-          row.appendChild(sSolo);
-        }
-        children.appendChild(row);
-      });
-
-      wrap.appendChild(children);
-      togglesEl.appendChild(wrap);
-    });
-    updateTelemetry();
-  }
-
-  renderTree();
-  var bomBadge = document.getElementById('bom-total-badge');
-  if (bomBadge && window.MutationObserver) {
-    new MutationObserver(updateTelemetry).observe(bomBadge, { childList: true, characterData: true, subtree: true });
-  }
-})();
-</script>
 <!-- WERKSTATT_DRAWERS_END -->
+
+<script src="/assets/js/werkstatt-ui.js" defer></script>
 
 </body>
 </html>

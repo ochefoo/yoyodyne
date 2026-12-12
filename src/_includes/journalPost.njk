@@ -23,11 +23,11 @@ layout: base.njk
       </div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:1rem; border-top:1px solid var(--ds-border); font-size:0.8rem;" class="ds-mono">
         {% if relatedUrl %}
-          <span>Related: <a href="{{ relatedUrl }}" style="color:#FFA057; text-underline-offset:3px;">{{ relatedLabel or relatedUrl }}</a></span>
+          <span>Related: <a href="{{ relatedUrl }}" style="color:#EDE4D3; text-underline-offset:3px;">{{ relatedLabel or relatedUrl }}</a></span>
         {% else %}
           <span class="ds-muted">Filed under {{ category or "Journal" }}</span>
         {% endif %}
-        <a href="/journal/" style="color:#FFA057; text-decoration:none;">All Journal Entries →</a>
+        <a href="/journal/" style="color:#EDE4D3; text-decoration:none;">All Journal Entries →</a>
       </div>
     </article>
   </div>
