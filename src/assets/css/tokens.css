@@ -20,40 +20,42 @@
   --ds-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
-/* Site 01: Coachwright RV (coachwrightrv.com) */
+/* Site 01: Coachwright RV (coachwrightrv.com) — Deep Hickory Bark on Warm Foothills Linen */
 [data-site="coachwright"] {
-  --ds-accent: #C86D2D;
+  --ds-accent: #422C1F;
   --ds-accent-contrast: #FFFFFF;
-  --ds-secondary: #1E242B;
-  --ds-surface: #F7F4EE;
+  --ds-secondary: #245946;
+  --ds-surface: #F6F3EC;
   --ds-card: #FFFFFF;
-  --ds-surface-alt: #EFEAE0;
-  --ds-ink: #1A1D20;
-  --ds-ink-muted: #575E66;
-  --ds-border: #D5CEC2;
+  --ds-surface-alt: #ECE7DC;
+  --ds-ink: #1B211E;
+  --ds-ink-muted: #4F5954;
+  --ds-border: #D5CFC3;
   --ds-font-display: 'Bitter', Georgia, serif;
   --ds-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
   --ds-font-mono: 'JetBrains Mono', monospace;
-  --ds-radius: 6px;
+  --ds-radius: 8px;
   --ds-border-width: 1px;
+  --fh-scrim-rgb: 22, 16, 12;
 }
 
-/* Site 02: Camp Silvia (campsilvia.com) */
+/* Site 02: Camp Silvia (campsilvia.com) — Appalachian Pine on Warm Foothills Linen */
 [data-site="campsilvia"] {
-  --ds-accent: #265C4B;
+  --ds-accent: #245946;
   --ds-accent-contrast: #FFFFFF;
-  --ds-secondary: #8C5E35;
-  --ds-surface: #F4F6F3;
+  --ds-secondary: #422C1F;
+  --ds-surface: #F6F3EC;
   --ds-card: #FFFFFF;
-  --ds-surface-alt: #E7ECE6;
-  --ds-ink: #1A2420;
-  --ds-ink-muted: #4E5D56;
-  --ds-border: #C8D3CA;
+  --ds-surface-alt: #ECE7DC;
+  --ds-ink: #1B211E;
+  --ds-ink-muted: #4F5954;
+  --ds-border: #D5CFC3;
   --ds-font-display: 'Fraunces', Georgia, serif;
-  --ds-font-body: 'Inter', system-ui, sans-serif;
-  --ds-font-mono: 'IBM Plex Mono', monospace;
-  --ds-radius: 10px;
+  --ds-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-radius: 8px;
   --ds-border-width: 1px;
+  --fh-scrim-rgb: 14, 28, 22;
 }
 
 /* Site 03: Ochenas Hub & Subdomain Network (*.ochenas.com) — Warm Chalk Neutral Chassis */
@@ -1030,4 +1032,278 @@ a { color: inherit; }
   [data-site="ochenas"]:not([data-subdomain]) .ds-muted {
     color: #444444 !important;
   }
+}
+
+/* Foothills Sister Pair (Coachwright RV & Camp Silvia) — Unified Header & Hero Carousel */
+.site-header.fh-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: color-mix(in srgb, var(--ds-card) 93%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--ds-accent);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--ds-accent) 12%, transparent);
+  color: var(--ds-ink);
+  padding: 14px 24px 10px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.fh-header .header-inner {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  min-height: 38px;
+}
+.fh-header__bar {
+  margin-top: 10px !important;
+  padding-top: 9px !important;
+  border-top: 1px solid var(--ds-border);
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+  min-height: 28px !important;
+}
+.fh-identity, .fh-right, .fh-switcher, .fh-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.fh-identity { gap: 10px; }
+.fh-header .brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ds-ink);
+  text-decoration: none;
+}
+.fh-header .brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--ds-accent);
+  color: var(--ds-accent-contrast);
+  font-family: var(--ds-font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.fh-brand-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ds-ink);
+  line-height: 1.2;
+}
+.fh-crumb { font-size: 13px; color: var(--ds-ink-muted); gap: 7px; }
+.fh-sep { opacity: 0.45; }
+.fh-switcher { gap: 6px; }
+.fh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ds-ink);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.fh-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.fh-pill[data-pair="coachwright"] .fh-pill__dot { background: #422C1F; }
+.fh-pill[data-pair="campsilvia"] .fh-pill__dot { background: #245946; }
+.fh-pill:hover {
+  background: color-mix(in srgb, var(--ds-accent) 10%, transparent);
+  color: var(--ds-accent);
+  text-decoration: none;
+}
+.fh-pill.is-active {
+  background: color-mix(in srgb, var(--ds-accent) 13%, var(--ds-card));
+  color: var(--ds-accent);
+  border-color: color-mix(in srgb, var(--ds-accent) 40%, transparent);
+  font-weight: 700;
+}
+.fh-flavor { font-size: 12px; color: var(--ds-ink-muted); }
+.fh-subnav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; }
+.fh-subnav a { color: var(--ds-ink); text-decoration: none; padding: 2px 0; font-weight: 500; }
+.fh-subnav a:hover { color: var(--ds-accent); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Full-Bleed Hero Carousel with Balanced Directional Gradient Scrim */
+.fh-hero {
+  position: relative;
+  min-height: clamp(430px, 56vh, 560px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ds-border);
+  background: #141414;
+}
+.fh-hero__slides {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.fh-hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 750ms ease;
+}
+.fh-hero__slide.is-active { opacity: 1; }
+.fh-hero__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fh-hero__slide { transition: none; }
+}
+.fh-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(96deg, rgba(var(--fh-scrim-rgb, 20, 20, 20), 0.88) 0%, rgba(var(--fh-scrim-rgb, 20, 20, 20), 0.72) 44%, rgba(var(--fh-scrim-rgb, 20, 20, 20), 0.22) 78%, rgba(var(--fh-scrim-rgb, 20, 20, 20), 0.14) 100%),
+    linear-gradient(180deg, rgba(var(--fh-scrim-rgb, 20, 20, 20), 0.18) 0%, transparent 28%, rgba(var(--fh-scrim-rgb, 20, 20, 20), 0.54) 100%);
+}
+.fh-hero__content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3.75rem 1.25rem 4.75rem;
+  color: #FAF8F4;
+}
+.fh-hero__grid { max-width: 42rem; }
+.fh-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.28rem 0.7rem;
+  border-radius: calc(var(--ds-radius) * 0.75);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+.fh-hero__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin: 0.95rem 0 0.75rem;
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38);
+}
+.fh-hero__lead {
+  font-size: 1.05rem;
+  color: rgba(250, 248, 244, 0.92);
+  margin: 0 0 1.6rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.34);
+}
+.fh-hero__btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--ds-radius);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  cursor: pointer;
+}
+.fh-hero__btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.fh-hero__controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--ds-font-mono);
+  font-size: 0.75rem;
+}
+.fh-hero__meta, .fh-hero__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.fh-hero__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 0.35rem;
+}
+.fh-hero__dot {
+  width: 22px;
+  height: 5px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: background 0.2s, width 0.2s;
+}
+.fh-hero__dot.is-active {
+  width: 36px;
+  background: #FFFFFF;
+}
+.fh-hero__arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+.fh-hero__arrow:hover {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
 }

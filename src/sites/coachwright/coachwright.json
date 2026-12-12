@@ -4,8 +4,7 @@
   "siteTitle": "Coachwright RV",
   "brandMonogram": "CW",
   "domain": "coachwrightrv.com",
-  "ctaLabel": "Request Service",
-  "ctaHref": "#intake",
+  "flavor": "Western NC Mobile RV · NRVTA Certified · Ellenboro, NC",
   "nav": [
     { "label": "Diagnostics", "href": "#services" },
     { "label": "Lithium & Solar", "href": "#services" },

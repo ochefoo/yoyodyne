@@ -3,19 +3,32 @@ permalink: /campsilvia/index.html
 title: Quiet Wooded Travel-Trailer Sites & Homestead Retreat (Ellenboro, NC)
 description: Three private, tree-canopied 50A/30A full-hookup travel-trailer pads in the Blue Ridge foothills between Lake Lure and the Piedmont.
 ---
-<section class="hero-section">
-  <div class="container">
-    <div class="hero-grid">
-      <span class="ds-badge ds-badge-accent">● ELLENBORO, NC · BLUE RIDGE FOOTHILLS · 35.33°N 81.76°W</span>
-      <h1 class="ds-display hero-title">A Quiet Wooded Basecamp Between Hickory Nut Gorge &amp; the Piedmont.</h1>
-      <p class="hero-lead">Spacious, tree-canopied gravel pads with full 30A/50A hookups, spring-fed creek trails, and dark-sky evenings—designed for unhurried travel-trailer stays.</p>
-      <div class="hero-actions">
-        <a href="#sites" class="ds-btn-primary">Explore the 3 Wooded Sites →</a>
-        <a href="#specs" class="ds-btn-secondary">View Hookups &amp; Rates</a>
-      </div>
-    </div>
-  </div>
-</section>
+{%- set heroCarouselLabel = "Camp Silvia Wooded Retreat & Permaculture Gallery" -%}
+{%- set heroBadge = "● ELLENBORO, NC · BLUE RIDGE FOOTHILLS · 35.33°N 81.76°W" -%}
+{%- set heroTitle = "A Quiet Wooded Basecamp Between Hickory Nut Gorge & the Piedmont." -%}
+{%- set heroLead = "Spacious, tree-canopied gravel pads with full 30A/50A hookups, spring-fed creek trails, permaculture gardens, and dark-sky evenings—designed for unhurried travel-trailer stays." -%}
+{%- set heroPrimaryLabel = "Explore the 3 Wooded Sites →" -%}
+{%- set heroPrimaryHref = "#sites" -%}
+{%- set heroSecondaryLabel = "View Hookups & Rates" -%}
+{%- set heroSecondaryHref = "#specs" -%}
+{%- set heroSlides = [
+  {
+    src: "/assets/images/campsilvia/hero-1.jpg",
+    alt: "Sunlit private wooded campsite pad beneath mature white oaks and hemlocks in the Blue Ridge foothills",
+    caption: "Private Tree-Canopied Foothills Pads"
+  },
+  {
+    src: "/assets/images/campsilvia/hero-2.jpg",
+    alt: "Appalachian foothills permaculture food forest with weathered cedar herb beds, native wildflowers, and woodchip paths",
+    caption: "Permaculture Food Forest & Native Pollinators"
+  },
+  {
+    src: "/assets/images/campsilvia/hero-3.jpg",
+    alt: "Tranquil spring-fed mountain creek winding through a mossy hemlock hollow in Western North Carolina",
+    caption: "Spring-Fed Creek Trails & Hemlock Hollow"
+  }
+] -%}
+{% include "heroCarousel.njk" %}
 
 <section id="sites" class="page-section">
   <div class="container">

@@ -1,0 +1,34 @@
+<header class="site-header fh-header">
+  <div class="header-inner fh-header__top">
+    <div class="fh-identity">
+      <a href="/" class="brand-lockup">
+        <span class="brand-mark">{{ brandMonogram }}</span>
+        <span class="ds-display fh-brand-title">{{ siteTitle }}</span>
+      </a>
+      <nav class="fh-crumb ds-mono" aria-label="Current domain">
+        <span class="fh-sep">/</span>
+        <span class="fh-crumb__domain">{{ domain }}</span>
+      </nav>
+    </div>
+    <div class="fh-right">
+      <nav class="nav-links fh-switcher" aria-label="Sister Properties">
+        <a href="https://coachwrightrv.com/" data-pair="coachwright" class="fh-pill{% if siteKey == 'coachwright' %} is-active{% endif %}"{% if siteKey == 'coachwright' %} aria-current="page"{% endif %}>
+          <span class="fh-pill__dot" aria-hidden="true"></span>Coachwright RV{% if siteKey != 'coachwright' %} <span aria-hidden="true">↗</span>{% endif %}
+        </a>
+        <a href="https://campsilvia.com/" data-pair="campsilvia" class="fh-pill{% if siteKey == 'campsilvia' %} is-active{% endif %}"{% if siteKey == 'campsilvia' %} aria-current="page"{% endif %}>
+          <span class="fh-pill__dot" aria-hidden="true"></span>Camp Silvia{% if siteKey != 'campsilvia' %} <span aria-hidden="true">↗</span>{% endif %}
+        </a>
+      </nav>
+    </div>
+  </div>
+  <div class="header-inner fh-header__bar">
+    <span class="fh-flavor ds-mono">{{ flavor or domain }}</span>
+    {%- if nav and nav.length -%}
+      <nav class="fh-subnav" aria-label="Section Navigation">
+        {%- for item in nav -%}
+          <a href="{{ item.href }}">{{ item.label }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</header>

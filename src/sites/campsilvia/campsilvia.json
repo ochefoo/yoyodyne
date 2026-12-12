@@ -4,8 +4,7 @@
   "siteTitle": "Camp Silvia",
   "brandMonogram": "CS",
   "domain": "campsilvia.com",
-  "ctaLabel": "Inquire Stay",
-  "ctaHref": "#specs",
+  "flavor": "Blue Ridge Foothills · 35.33°N 81.76°W · Permaculture Homestead",
   "nav": [
     { "label": "Wooded Sites", "href": "#sites" },
     { "label": "Amenities", "href": "#amenities" },

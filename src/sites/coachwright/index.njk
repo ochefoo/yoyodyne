@@ -3,19 +3,32 @@ permalink: /coachwright/index.html
 title: Mobile RV Repair, Diagnostics & Off-Grid Upfitting (Western NC)
 description: Honest on-site RV electrical, HVAC, roof diagnostics, and Victron LiFePO4 solar builds across Rutherford, Polk & Henderson counties.
 ---
-<section class="hero-section">
-  <div class="container">
-    <div class="hero-grid">
-      <span class="ds-badge ds-badge-accent">● WESTERN NC MOBILE SERVICE · RUTHERFORD, POLK &amp; HENDERSON</span>
-      <h1 class="ds-display hero-title">Honest Diagnostics &amp; Off-Grid RV Craftsmanship, On-Site.</h1>
-      <p class="hero-lead">From 12V/48V LiFePO4 battery banks and Victron solar builds to roof resealing and absorption-to-compressor fridge conversions—repaired right at your campsite or driveway.</p>
-      <div class="hero-actions">
-        <a href="#intake" class="ds-btn-primary">Schedule Mobile Visit →</a>
-        <a href="#zones" class="ds-btn-secondary">View Service Zones &amp; Rates</a>
-      </div>
-    </div>
-  </div>
-</section>
+{%- set heroCarouselLabel = "Coachwright RV Modern Trailer & Systems Gallery" -%}
+{%- set heroBadge = "● WESTERN NC MOBILE SERVICE · RUTHERFORD, POLK & HENDERSON" -%}
+{%- set heroTitle = "Honest Diagnostics & Off-Grid RV Craftsmanship, On-Site." -%}
+{%- set heroLead = "From 12V/48V LiFePO4 battery banks and Victron solar builds to roof resealing and absorption-to-compressor fridge conversions—repaired right at your campsite or driveway." -%}
+{%- set heroPrimaryLabel = "Schedule Mobile Visit →" -%}
+{%- set heroPrimaryHref = "#intake" -%}
+{%- set heroSecondaryLabel = "View Service Zones & Rates" -%}
+{%- set heroSecondaryHref = "#zones" -%}
+{%- set heroSlides = [
+  {
+    src: "/assets/images/coachwright/hero-1.jpg",
+    alt: "Modern aerodynamic composite camping trailer with flush rooftop solar panels in the Blue Ridge foothills at golden hour",
+    caption: "Modern Solar & Composite Travel Trailer Systems"
+  },
+  {
+    src: "/assets/images/coachwright/hero-2.jpg",
+    alt: "High-tech off-grid overland camping trailer with rooftop solar array overlooking misty Appalachian mountain ridges",
+    caption: "Off-Grid Overland Power & Field Diagnostics"
+  },
+  {
+    src: "/assets/images/coachwright/hero-3.jpg",
+    alt: "Precision Victron inverter, copper busbars, and lithium battery compartment inside a modern camping trailer",
+    caption: "Victron LiFePO4 & Precision Electrical Upfitting"
+  }
+] -%}
+{% include "heroCarousel.njk" %}
 
 <section id="services" class="page-section">
   <div class="container">

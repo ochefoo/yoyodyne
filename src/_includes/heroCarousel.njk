@@ -1,0 +1,109 @@
+<section class="fh-hero" data-fh-carousel aria-roledescription="carousel" aria-label="{{ heroCarouselLabel or 'Featured Gallery' }}">
+  <div class="fh-hero__slides">
+    {%- for slide in heroSlides -%}
+      <div class="fh-hero__slide{% if loop.first %} is-active{% endif %}" data-fh-slide data-caption="{{ slide.caption | escape }}">
+        <img
+          src="{{ slide.src }}"
+          alt="{{ slide.alt | escape }}"
+          {% if not loop.first %}loading="lazy"{% else %}fetchpriority="high"{% endif %}
+          decoding="async"
+        />
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="fh-hero__scrim" aria-hidden="true"></div>
+
+  <div class="fh-hero__content">
+    <div class="fh-hero__grid">
+      <span class="fh-hero__badge">{{ heroBadge }}</span>
+      <h1 class="ds-display fh-hero__title">{{ heroTitle }}</h1>
+      <p class="fh-hero__lead">{{ heroLead }}</p>
+      <div class="hero-actions">
+        <a href="{{ heroPrimaryHref }}" class="ds-btn-primary">{{ heroPrimaryLabel }}</a>
+        <a href="{{ heroSecondaryHref }}" class="fh-hero__btn-ghost">{{ heroSecondaryLabel }}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="fh-hero__controls">
+    <div class="fh-hero__meta">
+      <span data-fh-counter style="font-weight:700;">01 / 0{{ heroSlides.length }}</span>
+      <span aria-hidden="true" style="opacity:0.45;">·</span>
+      <span data-fh-caption>{{ heroSlides[0].caption }}</span>
+    </div>
+    <div class="fh-hero__nav">
+      <div class="fh-hero__dots" role="tablist" aria-label="Choose hero slide">
+        {%- for slide in heroSlides -%}
+          <button
+            type="button"
+            class="fh-hero__dot{% if loop.first %} is-active{% endif %}"
+            data-fh-dot="{{ loop.index0 }}"
+            aria-label="Slide {{ loop.index }}: {{ slide.caption | escape }}"
+            aria-selected="{{ 'true' if loop.first else 'false' }}"
+          ></button>
+        {%- endfor -%}
+      </div>
+      <button type="button" class="fh-hero__arrow" data-fh-prev aria-label="Previous hero image">&#8249;</button>
+      <button type="button" class="fh-hero__arrow" data-fh-next aria-label="Next hero image">&#8250;</button>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.querySelector('[data-fh-carousel]');
+  if (!root) return;
+  var slides = Array.prototype.slice.call(root.querySelectorAll('[data-fh-slide]'));
+  var dots = Array.prototype.slice.call(root.querySelectorAll('[data-fh-dot]'));
+  var counter = root.querySelector('[data-fh-counter]');
+  var caption = root.querySelector('[data-fh-caption]');
+  var prevBtn = root.querySelector('[data-fh-prev]');
+  var nextBtn = root.querySelector('[data-fh-next]');
+  if (slides.length < 2) return;
+
+  var index = 0;
+  var timer = null;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === index); });
+    dots.forEach(function (d, idx) {
+      var active = idx === index;
+      d.classList.toggle('is-active', active);
+      d.setAttribute('aria-selected', String(active));
+    });
+    if (counter) counter.textContent = '0' + (index + 1) + ' / 0' + slides.length;
+    if (caption) caption.textContent = slides[index].getAttribute('data-caption') || '';
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function start() {
+    if (reduced) return;
+    stop();
+    timer = setInterval(function () { show(index + 1); }, 6000);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { show(index - 1); start(); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { show(index + 1); start(); });
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      show(Number(dot.getAttribute('data-fh-dot')) || 0);
+      start();
+    });
+  });
+
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', start);
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { show(index - 1); start(); }
+    if (e.key === 'ArrowRight') { show(index + 1); start(); }
+  });
+
+  start();
+})();
+</script>
