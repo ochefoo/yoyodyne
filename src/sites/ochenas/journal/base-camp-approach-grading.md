@@ -5,7 +5,7 @@ dateString: "2026-09-03"
 pillars:
   - Property
   - Physical
-pinned: true
+pinned: false
 projects:
   - camp-silvia
 thumb: /assets/images/ochenas/journal/base-camp-approach-grading/11-sep03-white-limestone.jpg

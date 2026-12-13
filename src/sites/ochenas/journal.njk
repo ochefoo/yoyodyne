@@ -90,7 +90,7 @@ permalink: /ochenas/journal/index.html
     {% if pinnedPost %}
       <div id="journal-workbench" style="display:flex; flex-direction:column; gap:0.85rem;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
-          <span class="hub-stamp">ON THE WORKBENCH · PINNED + RECENT</span>
+          <span class="hub-stamp">ON THE WORKBENCH · {% if pinnedPost.data.pinned %}PINNED + RECENT{% else %}LATEST + RECENT{% endif %}</span>
           <a href="/projects/" class="ds-mono ds-muted" style="font-size:0.75rem; text-underline-offset:3px;">Explore distilled Project pages →</a>
         </div>
 
@@ -111,7 +111,7 @@ permalink: /ochenas/journal/index.html
                     {% for pp in pinPillars %}
                       <span class="ds-badge hub-cat-{{ pp | lower }}">{{ pp }}</span>
                     {% endfor %}
-                    <span class="ds-badge">Featured Focus</span>
+                    <span class="ds-badge">{% if pinnedPost.data.pinned %}Pinned Focus{% else %}Latest Entry{% endif %}</span>
                   </div>
                   <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ pinnedPost.data.dateString }}</span>
                 </div>
