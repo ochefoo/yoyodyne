@@ -6,37 +6,38 @@ layout: base.njk
 {%- set maxWidth = "64rem" if layoutMode == "visual-essay" else "58rem" -%}
 <section class="hub-page">
   <div class="container" style="display:flex; flex-direction:column; gap:1.5rem; max-width:{{ maxWidth }};">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-      <a href="/projects/" class="ds-btn-secondary">← All Projects</a>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
-        <span class="hub-stamp">{{ domainLabel or "YOYODYNE PROJECT" }}{% if status %} · {{ status | upper }}{% endif %}</span>
-        {% if liveUrl %}
-          <a href="{{ liveUrl }}" target="_blank" rel="noopener noreferrer" class="ds-btn-primary" style="padding:0.38rem 0.85rem; font-size:0.78rem;">{{ liveLabel or "Visit Live Site" }} ↗</a>
-        {% endif %}
-      </div>
-    </div>
-
     <article class="ds-card hub-hero-card">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
+      <!-- Unified Top Metadata Bar (Consistent across editorial, build-log, and visual-essay) -->
+      <div class="hub-card-top-row">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+          {% if pillars %}
+            {% for p in pillars %}
+              <span class="ds-badge hub-cat-{{ p | lower }}">{{ p }}</span>
+            {% endfor %}
+          {% endif %}
+          {% if status %}<span class="ds-badge">{{ status }}</span>{% endif %}
+        </div>
+        <div class="hub-card-meta-right ds-mono">
+          <div style="color:#EDE4D3; font-size:0.76rem; font-weight:600;">{{ domainLabel or "Yoyodyne Project" }}</div>
+          <div class="ds-muted" style="font-size:0.71rem; text-transform:uppercase;">{{ layoutMode | replace("-", " ") }}{% if updated %} · Updated {{ updated }}{% endif %}</div>
+        </div>
+      </div>
+
       {% if layoutMode == "build-log" %}
-        <!-- Build-Log Layout: Split Top Header (Specs Left + Hero Visual Right) -->
+        <!-- Build-Log Layout: Split Top Header (Title/Summary/CTA/Specs Left + Hero Visual Right) -->
         <div class="hub-buildlog-hero">
           <div style="display:flex; flex-direction:column; gap:0.9rem;">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
-              {% if pillars %}
-                {% for p in pillars %}
-                  <span class="ds-badge hub-cat-{{ p | lower }}">{{ p }}</span>
-                {% endfor %}
-              {% endif %}
-              {% if status %}<span class="ds-badge">{{ status }}</span>{% endif %}
-              <span class="ds-mono ds-muted" style="font-size:0.72rem; margin-left:auto;">BUILD LOG</span>
-            </div>
-
             <div>
               <h1 class="ds-display" style="font-size:clamp(1.75rem,3.4vw,2.45rem); margin:0 0 0.5rem;">{{ title }}</h1>
               {% if summary %}
                 <p style="font-size:0.98rem; color:#EDE4D3; margin:0;">{{ summary }}</p>
+              {% endif %}
+              {% if liveUrl %}
+                <div style="margin-top:0.85rem;">
+                  <a href="{{ liveUrl }}" target="_blank" rel="noopener noreferrer" class="ds-btn-primary">{{ liveLabel or "Visit Live Site" }} ↗</a>
+                </div>
               {% endif %}
             </div>
 
@@ -62,22 +63,15 @@ layout: base.njk
 
       {% else %}
         <!-- Editorial & Visual-Essay Layouts: Full-Width Header + Hero Banner -->
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
-            {% if pillars %}
-              {% for p in pillars %}
-                <span class="ds-badge hub-cat-{{ p | lower }}">{{ p }}</span>
-              {% endfor %}
-            {% endif %}
-            {% if status %}<span class="ds-badge">{{ status }}</span>{% endif %}
-          </div>
-          <span class="ds-mono ds-muted" style="font-size:0.74rem; text-transform:uppercase;">{{ layoutMode | replace("-", " ") }}{% if updated %} · Updated {{ updated }}{% endif %}</span>
-        </div>
-
         <div>
-          <h1 class="ds-display" style="font-size:clamp(1.85rem,3.6vw,2.65rem); margin:0.2rem 0 0.5rem;">{{ title }}</h1>
+          <h1 class="ds-display" style="font-size:clamp(1.85rem,3.6vw,2.65rem); margin:0.1rem 0 0.5rem;">{{ title }}</h1>
           {% if summary %}
             <p style="font-size:1.04rem; color:#EDE4D3; max-width:68ch; margin:0;">{{ summary }}</p>
+          {% endif %}
+          {% if liveUrl %}
+            <div style="margin-top:0.9rem;">
+              <a href="{{ liveUrl }}" target="_blank" rel="noopener noreferrer" class="ds-btn-primary">{{ liveLabel or "Visit Live Site" }} ↗</a>
+            </div>
           {% endif %}
         </div>
 

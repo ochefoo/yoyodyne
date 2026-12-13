@@ -3,18 +3,10 @@ layout: base.njk
 ---
 <section class="hub-page">
   <div class="container" style="display:flex; flex-direction:column; gap:1.5rem;">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-      <a href="/work/" class="ds-btn-secondary">← All Career Case Studies</a>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
-        <span class="hub-stamp">{{ company }} · {{ era }} · {{ roleLevel }}</span>
-        <button type="button" id="hub-vault-relock" class="ds-btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.74rem;" hidden>Lock Session</button>
-      </div>
-    </div>
-
     <article class="ds-card hub-hero-card">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
+      <div class="hub-card-top-row">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
           <span class="ds-badge ds-badge-accent">{{ company }}</span>
           {% if pillars %}
@@ -23,7 +15,13 @@ layout: base.njk
             {% endfor %}
           {% endif %}
         </div>
-        <span class="ds-mono ds-muted" style="font-size:0.76rem;">{{ roleTitle }} · {{ era }}</span>
+        <div class="hub-card-meta-right ds-mono">
+          <div style="color:#EDE4D3; font-size:0.76rem; font-weight:600;">{{ roleTitle }} · {{ era }}</div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:0.55rem; font-size:0.71rem;" class="ds-muted">
+            {% if roleLevel %}<span>{{ roleLevel }}</span>{% endif %}
+            <button type="button" id="hub-vault-relock" class="ds-btn-secondary" style="padding:0.2rem 0.55rem; font-size:0.69rem;" hidden>Lock Session</button>
+          </div>
+        </div>
       </div>
 
       <div>

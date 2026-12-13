@@ -36,21 +36,17 @@ permalink: /ochenas/projects/index.html
           {% if d.thumb %}
             <a href="/projects/{{ proj.fileSlug }}/" class="hub-project-card__thumb">
               <img src="{{ d.thumb }}" alt="{{ d.title }} thumbnail" loading="lazy" />
-              <span class="hub-work-thumb__tag">{{ d.domainLabel or "Yoyodyne" }}</span>
-              {% if d.status %}
-                <span class="hub-work-thumb__tag" style="left:auto; right:0.65rem; color:#EDE4D3;">{{ d.status }}</span>
-              {% endif %}
             </a>
           {% endif %}
+          <div class="hub-project-card__meta ds-mono">
+            <span style="color:var(--ch-text); font-weight:700;">{{ d.domainLabel or "Yoyodyne" }}</span>
+            <span class="ds-muted">
+              {% if d.status %}{{ d.status | upper }}{% endif %}{% if linkedNotes and linkedNotes.length %}{% if d.status %} · {% endif %}{{ linkedNotes.length }} {{ "NOTE" if linkedNotes.length == 1 else "NOTES" }}{% endif %}
+            </span>
+          </div>
           <div class="hub-project-card__body">
             <div>
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem;">
-                <span class="hub-portal-tag">{{ d.domainLabel or "Project" }}</span>
-                {% if linkedNotes and linkedNotes.length %}
-                  <span class="ds-mono ds-muted" style="font-size:0.71rem;">{{ linkedNotes.length }} journal {{ "note" if linkedNotes.length == 1 else "notes" }}</span>
-                {% endif %}
-              </div>
-              <h2 class="ds-display" style="font-size:1.3rem; margin:0 0 0.4rem;{% if d.channel == 'werkstatt' %} color:#F8FAFC;{% endif %}">
+              <h2 class="ds-display" style="font-size:1.3rem; margin:0 0 0.45rem;{% if d.channel == 'werkstatt' %} color:#F8FAFC;{% endif %}">
                 <a href="/projects/{{ proj.fileSlug }}/" style="text-decoration:none;">{{ d.title }}</a>
               </h2>
               <p class="ds-muted" style="font-size:0.9rem; margin:0;">{{ d.summary }}</p>

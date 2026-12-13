@@ -1715,12 +1715,49 @@ a { color: inherit; }
   transform: scale(1.03);
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-project-card__body {
-  padding: 1.15rem 1.25rem 1.2rem;
+  padding: 1.1rem 1.25rem 1.2rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.9rem;
   flex: 1;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-project-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding: 0.55rem 1.25rem;
+  font-size: 0.71rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #191614;
+  border-bottom: 1px solid var(--ds-border);
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-portal.hub-ch-werkstatt .hub-project-card__meta {
+  background: #0A1121;
+  border-bottom-color: rgba(148, 163, 184, 0.22);
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-card-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-card-meta-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  text-align: right;
+}
+@media (max-width: 640px) {
+  [data-site="ochenas"]:not([data-subdomain]) .hub-card-meta-right {
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-project-hero {
   border-radius: var(--ds-radius);
