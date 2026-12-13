@@ -1188,15 +1188,22 @@ a { color: inherit; }
 [data-site="ochenas"]:not([data-subdomain]) .hub-prose {
   max-width: 68ch;
   font-size: 1rem;
-  line-height: 1.72;
+  line-height: 1.75;
 }
-[data-site="ochenas"]:not([data-subdomain]) .hub-prose h2,
+[data-site="ochenas"]:not([data-subdomain]) .hub-prose h2 {
+  font-family: var(--ds-font-display);
+  margin: 2.65rem 0 0.85rem;
+}
 [data-site="ochenas"]:not([data-subdomain]) .hub-prose h3 {
   font-family: var(--ds-font-display);
-  margin: 1.75rem 0 0.6rem;
+  margin: 2.1rem 0 0.65rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-prose > h2:first-child,
+[data-site="ochenas"]:not([data-subdomain]) .hub-prose > h3:first-child {
+  margin-top: 0.35rem;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-prose p {
-  margin: 0 0 1.05rem;
+  margin: 0 0 1.25rem;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-prose a {
   color: #EDE4D3;
@@ -1503,18 +1510,26 @@ a { color: inherit; }
 [data-site="ochenas"]:not([data-subdomain]) .hub-figure-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
-  margin: 1.4rem 0 1.65rem;
+  gap: 1.15rem;
+  margin: 1.85rem 0 2.5rem;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-figure-grid--3 {
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-figure {
-  margin: 1.4rem 0 1.65rem;
+  margin: 1.85rem 0 2.5rem;
   background: #141211;
   border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius);
   overflow: hidden;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-figure + h2,
+[data-site="ochenas"]:not([data-subdomain]) .hub-figure-grid + h2 {
+  margin-top: 2.85rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-figure + p,
+[data-site="ochenas"]:not([data-subdomain]) .hub-figure-grid + p {
+  margin-top: 0.25rem;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-figure-grid .hub-figure {
   margin: 0;
@@ -1551,17 +1566,17 @@ a { color: inherit; }
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-figure figcaption {
-  padding: 0.65rem 0.9rem;
+  padding: 0.8rem 1rem;
   font-family: var(--ds-font-mono);
-  font-size: 0.74rem;
-  line-height: 1.45;
+  font-size: 0.75rem;
+  line-height: 1.55;
   color: var(--ds-ink-muted);
   border-top: 1px solid var(--ds-border);
   background: #191614;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-callout {
-  margin: 1.35rem 0;
-  padding: 1rem 1.2rem;
+  margin: 2rem 0;
+  padding: 1.1rem 1.25rem;
   border-radius: var(--ds-radius);
   border: 1px solid rgba(237, 228, 211, 0.25);
   background: linear-gradient(135deg, rgba(237, 228, 211, 0.07), rgba(255, 122, 26, 0.04));

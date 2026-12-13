@@ -6,7 +6,7 @@ pillars:
   - Property
   - Physical
   - Digital
-pinned: true
+pinned: false
 projects:
   - werkstatt-3d
   - camp-silvia
