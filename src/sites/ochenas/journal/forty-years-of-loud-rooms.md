@@ -3,6 +3,8 @@ title: "Forty Years of Loud Rooms: From Pontiac Silverdome to The Orange Peel"
 date: 2026-11-22
 dateString: "2026-11-22"
 category: Human
+project: concert-archive
+thumb: /assets/images/ochenas/projects/concerts-thumb.svg
 summary: "Reconstructing 92 live shows across 61 venues — and how pairing old ticket stubs with full setlists brings nights back into focus."
 relatedLabel: "concerts.ochenas.com"
 relatedUrl: "https://concerts.ochenas.com/"

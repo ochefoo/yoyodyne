@@ -1,0 +1,5 @@
+{
+  "layout": "projectPage.njk",
+  "tags": ["ochenasProjects"],
+  "permalink": "/ochenas/projects/{{ page.fileSlug }}/index.html"
+}

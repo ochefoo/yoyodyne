@@ -1,0 +1,39 @@
+<!-- Warm Chalk Popup Authentication Modal (Shared by /work/ and /work/<slug>/) -->
+<div id="hub-vault-modal" class="hub-vault-modal" role="dialog" aria-modal="true" aria-labelledby="hub-vault-modal-title" hidden>
+  <div class="hub-vault-dialog">
+    <div class="hub-vault-dialog__top">
+      <span class="ds-mono hub-vault-kicker">🔒 PRIVATE CASE STUDY · PASSPHRASE REQUIRED</span>
+      <button type="button" id="hub-vault-close" class="hub-vault-close" aria-label="Close passphrase dialog">&times;</button>
+    </div>
+
+    <div>
+      <h2 id="hub-vault-modal-title" class="ds-display" style="font-size:1.35rem; margin:0 0 0.35rem;">Unlock Case Study</h2>
+      <p id="hub-vault-target" class="ds-mono" style="font-size:0.78rem; color:#EDE4D3; margin:0 0 0.55rem;" hidden></p>
+      <p class="ds-muted" style="font-size:0.9rem; margin:0;">
+        Full project narratives, product screens, and internal design artifacts are shared by request. Enter the passphrase once to unlock all 8 case studies for this browser session.
+      </p>
+    </div>
+
+    <form id="hub-vault-form" class="hub-vault-form" autocomplete="off">
+      <div class="hub-vault-input-wrap">
+        <input
+          id="hub-vault-input"
+          type="password"
+          class="hub-vault-input"
+          placeholder="Enter passphrase..."
+          aria-label="Case study passphrase"
+          required
+        />
+        <button type="button" id="hub-vault-toggle" class="hub-vault-toggle" aria-label="Show passphrase">Show</button>
+      </div>
+      <button type="submit" id="hub-vault-submit" class="ds-btn-primary">Unlock →</button>
+    </form>
+
+    <div id="hub-vault-error" class="hub-vault-error" hidden></div>
+
+    <div class="hub-vault-dialog__foot ds-mono ds-muted">
+      <span>UNLOCKS ALL 8 STUDIES FOR THIS SESSION</span>
+      <a href="mailto:ochenas@gmail.com?subject=Passphrase%20request%20%E2%80%94%20ochenas.com%20case%20studies" style="color:#EDE4D3; text-underline-offset:3px;">Request via ochenas@gmail.com →</a>
+    </div>
+  </div>
+</div>

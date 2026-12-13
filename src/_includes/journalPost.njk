@@ -2,32 +2,91 @@
 layout: base.njk
 ---
 {%- set catLower = (category or "Digital") | lower -%}
+{%- set parentProject = null -%}
+{%- if project and collections.ochenasProjects -%}
+  {%- for proj in collections.ochenasProjects -%}
+    {%- if proj.fileSlug == project -%}{%- set parentProject = proj -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
 <section class="hub-page">
-  <div class="container">
-    <div style="margin-bottom:1rem;">
+  <div class="container" style="display:flex; flex-direction:column; gap:1.25rem;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
       <a href="/journal/" class="ds-btn-secondary">← Back to Journal</a>
+      {% if parentProject %}
+        <a href="/projects/{{ parentProject.fileSlug }}/" class="ds-btn-secondary">Parent Project: {{ parentProject.data.title }} →</a>
+      {% endif %}
     </div>
-    <article class="ds-card hub-hero-card" style="max-width:52rem;">
+
+    <article class="ds-card hub-hero-card" style="max-width:56rem;">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
-        <span class="ds-badge hub-cat-{{ catLower }}">{{ category or "Journal" }}</span>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.55rem;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+          <span class="ds-badge hub-cat-{{ catLower }}">{{ category or "Journal" }}</span>
+          {% if pinned %}<span class="ds-badge">Pinned Focus</span>{% endif %}
+        </div>
         {% if dateString %}<span class="ds-mono ds-muted" style="font-size:0.78rem;">{{ dateString }}</span>{% endif %}
       </div>
-      <h1 class="ds-display" style="font-size:clamp(1.7rem,3.4vw,2.4rem); margin:0.25rem 0 0;">{{ title }}</h1>
+
+      <h1 class="ds-display" style="font-size:clamp(1.7rem,3.4vw,2.45rem); margin:0.2rem 0 0;">{{ title }}</h1>
       {% if summary %}
-        <p class="ds-muted" style="font-size:1.02rem; margin:0;">{{ summary }}</p>
+        <p class="ds-muted" style="font-size:1.02rem; margin:0; max-width:66ch;">{{ summary }}</p>
       {% endif %}
-      <div class="hub-prose" style="padding-top:1rem; border-top:1px solid var(--ds-border);">
+
+      {% if hero %}
+        <figure class="hub-project-hero">
+          <img src="{{ hero }}" alt="{{ heroCaption or title }}" loading="lazy" />
+          {% if heroCaption %}<figcaption>{{ heroCaption }}</figcaption>{% endif %}
+        </figure>
+      {% endif %}
+
+      <div id="hub-journal-body" class="hub-prose hub-case-prose" style="padding-top:1.15rem; border-top:1px solid var(--ds-border);">
         {{ content | safe }}
       </div>
+
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:1rem; border-top:1px solid var(--ds-border); font-size:0.8rem;" class="ds-mono">
-        {% if relatedUrl %}
-          <span>Related: <a href="{{ relatedUrl }}" style="color:#EDE4D3; text-underline-offset:3px;">{{ relatedLabel or relatedUrl }}</a></span>
-        {% else %}
-          <span class="ds-muted">Filed under {{ category or "Journal" }}</span>
-        {% endif %}
+        <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+          {% if parentProject %}
+            <span>Distilled into: <a href="/projects/{{ parentProject.fileSlug }}/" style="color:#EDE4D3; text-underline-offset:3px;">{{ parentProject.data.title }} →</a></span>
+          {% elif relatedUrl %}
+            <span>Related: <a href="{{ relatedUrl }}" style="color:#EDE4D3; text-underline-offset:3px;">{{ relatedLabel or relatedUrl }}</a></span>
+          {% else %}
+            <span class="ds-muted">Filed under {{ category or "Journal" }}</span>
+          {% endif %}
+        </div>
         <a href="/journal/" style="color:#EDE4D3; text-decoration:none;">All Journal Entries →</a>
       </div>
     </article>
   </div>
 </section>
+
+<div id="hub-lightbox" class="hub-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed journal image">
+  <img id="hub-lightbox-img" src="" alt="" />
+  <div class="hub-lightbox__bar">
+    <span id="hub-lightbox-cap"></span>
+    <button type="button" id="hub-lightbox-close" class="ds-btn-secondary">Close (Esc)</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('hub-lightbox');
+  var lbImg = document.getElementById('hub-lightbox-img');
+  var lbCap = document.getElementById('hub-lightbox-cap');
+  var lbClose = document.getElementById('hub-lightbox-close');
+  if (!lb || !lbImg) return;
+  function closeLb() { lb.classList.remove('is-open'); lbImg.src = ''; }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest('.hub-figure img, .hub-project-hero img, #hub-journal-body img');
+    if (!img) return;
+    lbImg.src = img.getAttribute('src') || '';
+    lbImg.alt = img.getAttribute('alt') || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    if (lbCap) lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('is-open');
+  });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  if (lbClose) lbClose.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb(); });
+})();
+</script>

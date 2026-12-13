@@ -11,6 +11,7 @@ permalink: /ochenas/work/index.html
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
         <span class="hub-stamp" id="work-count-stamp">{{ workCases.length }} CASE STUDIES · 2006 – 2025</span>
+        <button type="button" id="work-vault-relock" class="ds-btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.74rem;" hidden>Lock Session</button>
       </div>
 
       <div>
@@ -52,6 +53,8 @@ permalink: /ochenas/work/index.html
           class="hub-work-card{% if d.featured %} hub-work-card--featured{% endif %} work-item"
           data-pillars="{{ (d.pillars or []) | join(' ') }}"
           data-company="{{ d.companyKey }}"
+          data-work-title="{{ d.title }}"
+          data-work-company="{{ d.company }}"
         >
           <div class="hub-work-thumb{% if d.thumbLight %} hub-work-thumb--light{% endif %}">
             <img src="{{ d.thumb }}" alt="{{ d.title }} — {{ d.company }}" loading="lazy" />
@@ -66,7 +69,7 @@ permalink: /ochenas/work/index.html
               <p class="ds-muted" style="font-size:0.89rem; margin:0;">{{ d.summary }}</p>
             </div>
             <div style="display:flex; align-items:center; justify-content:flex-end; padding-top:0.75rem; border-top:1px solid var(--ds-border);">
-              <span class="ds-mono" style="font-size:0.76rem; color:#EDE4D3; font-weight:700;">🔒 Unlock Case Study →</span>
+              <span class="ds-mono work-unlock-label" style="font-size:0.76rem; color:#EDE4D3; font-weight:700;">🔒 Unlock Case Study →</span>
             </div>
           </div>
         </a>
@@ -168,5 +171,177 @@ permalink: /ochenas/work/index.html
       applyFilters();
     });
   });
+})();
+</script>
+
+{% include "workVaultModal.njk" %}
+<script id="hub-vault-verifier" type="application/json">{{ "OCHENAS_VAULT_OK" | encryptHtml | safe }}</script>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'ochenas_work_passphrase_v1';
+  var verifierEl = document.getElementById('hub-vault-verifier');
+  var modalEl = document.getElementById('hub-vault-modal');
+  var targetEl = document.getElementById('hub-vault-target');
+  var formEl = document.getElementById('hub-vault-form');
+  var inputEl = document.getElementById('hub-vault-input');
+  var toggleEl = document.getElementById('hub-vault-toggle');
+  var submitEl = document.getElementById('hub-vault-submit');
+  var closeEl = document.getElementById('hub-vault-close');
+  var errorEl = document.getElementById('hub-vault-error');
+  var relockEl = document.getElementById('work-vault-relock');
+  var workLinks = Array.prototype.slice.call(document.querySelectorAll('#work-grid .work-item'));
+
+  if (!verifierEl || !modalEl) return;
+  var payload;
+  try { payload = JSON.parse(verifierEl.textContent || '{}'); } catch (e) { return; }
+
+  var isUnlocked = false;
+  var pendingHref = '';
+
+  function b64ToBytes(b64) {
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function showError(msg) {
+    if (!errorEl) return;
+    errorEl.textContent = msg;
+    errorEl.hidden = !msg;
+  }
+
+  async function verifyPassphrase(rawPass) {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error('SECURE_CONTEXT');
+    }
+    var pass = String(rawPass || '').trim().toLowerCase();
+    var enc = new TextEncoder();
+    var baseKey = await window.crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+    var aesKey = await window.crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64ToBytes(payload.salt), iterations: payload.iter || 100000, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    var plainBuf = await window.crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64ToBytes(payload.iv) },
+      aesKey,
+      b64ToBytes(payload.ct)
+    );
+    return new TextDecoder().decode(plainBuf) === 'OCHENAS_VAULT_OK';
+  }
+
+  function syncCardLabels() {
+    workLinks.forEach(function (card) {
+      var lbl = card.querySelector('.work-unlock-label');
+      if (lbl) lbl.textContent = isUnlocked ? 'Read Case Study →' : '🔒 Unlock Case Study →';
+    });
+    if (relockEl) relockEl.hidden = !isUnlocked;
+  }
+
+  function openModal(href, title, company) {
+    pendingHref = href || '';
+    if (targetEl) {
+      if (title) {
+        targetEl.textContent = (company ? company + ' · ' : '') + title;
+        targetEl.hidden = false;
+      } else {
+        targetEl.hidden = true;
+      }
+    }
+    showError('');
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (inputEl) {
+      inputEl.value = '';
+      setTimeout(function () { inputEl.focus(); }, 30);
+    }
+  }
+
+  function closeModal() {
+    modalEl.hidden = true;
+    document.body.style.overflow = '';
+    pendingHref = '';
+  }
+
+  workLinks.forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (isUnlocked) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openModal(
+        card.getAttribute('href'),
+        card.getAttribute('data-work-title') || '',
+        card.getAttribute('data-work-company') || ''
+      );
+    });
+  });
+
+  if (toggleEl && inputEl) {
+    toggleEl.addEventListener('click', function () {
+      var isPwd = inputEl.type === 'password';
+      inputEl.type = isPwd ? 'text' : 'password';
+      toggleEl.textContent = isPwd ? 'Hide' : 'Show';
+    });
+  }
+
+  if (closeEl) closeEl.addEventListener('click', closeModal);
+  modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modalEl.hidden) closeModal();
+  });
+
+  if (formEl && inputEl) {
+    formEl.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var pass = inputEl.value;
+      if (!pass) return;
+      if (submitEl) submitEl.disabled = true;
+      showError('');
+      try {
+        var ok = await verifyPassphrase(pass);
+        if (!ok) throw new Error('BAD_PASS');
+        try { sessionStorage.setItem(STORAGE_KEY, String(pass).trim().toLowerCase()); } catch (err) {}
+        isUnlocked = true;
+        syncCardLabels();
+        var dest = pendingHref;
+        closeModal();
+        if (dest) window.location.href = dest;
+      } catch (err) {
+        if (err && err.message === 'SECURE_CONTEXT') {
+          showError('Browser Web Crypto requires HTTPS or localhost. Run local dev server or open on ochenas.com to unlock.');
+        } else {
+          showError("That passphrase didn't match. Please double-check and try again.");
+        }
+      } finally {
+        if (submitEl) submitEl.disabled = false;
+      }
+    });
+  }
+
+  if (relockEl) {
+    relockEl.addEventListener('click', function () {
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      isUnlocked = false;
+      syncCardLabels();
+    });
+  }
+
+  try {
+    var saved = sessionStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      verifyPassphrase(saved).then(function (ok) {
+        if (ok) {
+          isUnlocked = true;
+          syncCardLabels();
+        } else {
+          try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+      }).catch(function () {});
+    }
+  } catch (e) {}
 })();
 </script>

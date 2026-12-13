@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Yoyodyne Multisite placeholder artwork">
+  <rect width="960" height="600" fill="#171514"/>
+  <rect x="0" y="0" width="960" height="6" fill="#EDE4D3"/>
+  <!-- Architectural Hub & Spoke Network -->
+  <g stroke="#3F3A35" stroke-width="2">
+    <line x1="480" y1="278" x2="210" y2="152"/>
+    <line x1="480" y1="278" x2="750" y2="152"/>
+    <line x1="480" y1="278" x2="176" y2="332"/>
+    <line x1="480" y1="278" x2="784" y2="332"/>
+    <line x1="480" y1="278" x2="340" y2="448"/>
+    <line x1="480" y1="278" x2="620" y2="448"/>
+  </g>
+  <!-- Center Node -->
+  <rect x="372" y="226" width="216" height="104" rx="10" fill="#211E1C" stroke="#EDE4D3" stroke-width="2.5"/>
+  <text x="480" y="270" text-anchor="middle" fill="#EDE4D3" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2">YOYODYNE</text>
+  <text x="480" y="300" text-anchor="middle" fill="#A9A195" font-family="monospace" font-size="13">ELEVENTY v3 → WORKERS</text>
+  <!-- 6 Spoke Nodes -->
+  <g font-family="monospace" font-size="14" font-weight="700">
+    <rect x="112" y="122" width="196" height="58" rx="8" fill="#211E1C" stroke="#FF7A1A" stroke-width="2"/>
+    <text x="210" y="156" text-anchor="middle" fill="#FFA057">wkrp.ochenas.com</text>
+
+    <rect x="652" y="122" width="196" height="58" rx="8" fill="#211E1C" stroke="#A855F7" stroke-width="2"/>
+    <text x="750" y="156" text-anchor="middle" fill="#D8B4FE">concerts.ochenas</text>
+
+    <rect x="78" y="302" width="196" height="58" rx="8" fill="#0D1528" stroke="#3B82F6" stroke-width="2"/>
+    <text x="176" y="336" text-anchor="middle" fill="#93C5FD">werkstatt.ochenas</text>
+
+    <rect x="686" y="302" width="196" height="58" rx="8" fill="#211E1C" stroke="#EDE4D3" stroke-width="2"/>
+    <text x="784" y="336" text-anchor="middle" fill="#EDE4D3">ochenas.com</text>
+
+    <rect x="242" y="420" width="196" height="58" rx="8" fill="#211E1C" stroke="#8A6149" stroke-width="2"/>
+    <text x="340" y="454" text-anchor="middle" fill="#E6D2C3">coachwrightrv.com</text>
+
+    <rect x="522" y="420" width="196" height="58" rx="8" fill="#211E1C" stroke="#4FA889" stroke-width="2"/>
+    <text x="620" y="454" text-anchor="middle" fill="#86DFC0">campsilvia.com</text>
+  </g>
+  <text x="64" y="550" fill="#A9A195" font-family="monospace" font-size="15" letter-spacing="2">PLACEHOLDER ARTWORK · 1 BUILD · 6 CUSTOM DOMAINS</text>
+</svg>

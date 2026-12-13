@@ -3,6 +3,11 @@ title: "Modeling the 40×50 Monolithic Slab & Hydronic Layers Before Pouring a Y
 date: 2026-12-10
 dateString: "2026-12-10"
 category: Property
+pinned: true
+project: werkstatt-3d
+thumb: /assets/images/ochenas/projects/werkstatt-thumb.svg
+hero: /assets/images/ochenas/projects/werkstatt-detail-slab.svg
+heroCaption: "Monolithic slab + 2-inch XPS thermal break + PEX-A hydronic layer stack modeled prior to excavation."
 summary: "Why building an interactive Three.js layer viewer caught under-grade plumbing and framing conflicts before a single trench got dug."
 relatedLabel: "werkstatt.ochenas.com"
 relatedUrl: "https://werkstatt.ochenas.com/"

@@ -1,0 +1,211 @@
+---
+layout: base.njk
+---
+{%- set layoutMode = pageLayout or "editorial" -%}
+{%- set relatedNotes = collections.ochenasJournal | byProject(page.fileSlug) | reverse -%}
+{%- set maxWidth = "64rem" if layoutMode == "visual-essay" else "58rem" -%}
+<section class="hub-page">
+  <div class="container" style="display:flex; flex-direction:column; gap:1.5rem; max-width:{{ maxWidth }};">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+      <a href="/projects/" class="ds-btn-secondary">← All Projects</a>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+        <span class="hub-stamp">{{ domainLabel or "YOYODYNE PROJECT" }}{% if status %} · {{ status | upper }}{% endif %}</span>
+        {% if liveUrl %}
+          <a href="{{ liveUrl }}" target="_blank" rel="noopener noreferrer" class="ds-btn-primary" style="padding:0.38rem 0.85rem; font-size:0.78rem;">{{ liveLabel or "Visit Live Site" }} ↗</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <article class="ds-card hub-hero-card">
+      <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+      {% if layoutMode == "build-log" %}
+        <!-- Build-Log Layout: Split Top Header (Specs Left + Hero Visual Right) -->
+        <div class="hub-buildlog-hero">
+          <div style="display:flex; flex-direction:column; gap:0.9rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+              {% if pillars %}
+                {% for p in pillars %}
+                  <span class="ds-badge hub-cat-{{ p | lower }}">{{ p }}</span>
+                {% endfor %}
+              {% endif %}
+              {% if status %}<span class="ds-badge">{{ status }}</span>{% endif %}
+              <span class="ds-mono ds-muted" style="font-size:0.72rem; margin-left:auto;">BUILD LOG</span>
+            </div>
+
+            <div>
+              <h1 class="ds-display" style="font-size:clamp(1.75rem,3.4vw,2.45rem); margin:0 0 0.5rem;">{{ title }}</h1>
+              {% if summary %}
+                <p style="font-size:0.98rem; color:#EDE4D3; margin:0;">{{ summary }}</p>
+              {% endif %}
+            </div>
+
+            {% if specs and specs.length %}
+              <div class="hub-spec-grid">
+                {% for s in specs %}
+                  <div class="hub-spec-cell">
+                    <div class="ds-mono ds-muted" style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em;">{{ s.label }}</div>
+                    <div class="ds-mono" style="font-size:0.86rem; font-weight:700; color:#F4F0E8; margin-top:0.2rem;">{{ s.value }}</div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if hero or thumb %}
+            <figure class="hub-project-hero" style="margin:0;">
+              <img src="{{ hero or thumb }}" alt="{{ heroCaption or title }}" />
+              {% if heroCaption %}<figcaption>{{ heroCaption }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
+        </div>
+
+      {% else %}
+        <!-- Editorial & Visual-Essay Layouts: Full-Width Header + Hero Banner -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+            {% if pillars %}
+              {% for p in pillars %}
+                <span class="ds-badge hub-cat-{{ p | lower }}">{{ p }}</span>
+              {% endfor %}
+            {% endif %}
+            {% if status %}<span class="ds-badge">{{ status }}</span>{% endif %}
+          </div>
+          <span class="ds-mono ds-muted" style="font-size:0.74rem; text-transform:uppercase;">{{ layoutMode | replace("-", " ") }}{% if updated %} · Updated {{ updated }}{% endif %}</span>
+        </div>
+
+        <div>
+          <h1 class="ds-display" style="font-size:clamp(1.85rem,3.6vw,2.65rem); margin:0.2rem 0 0.5rem;">{{ title }}</h1>
+          {% if summary %}
+            <p style="font-size:1.04rem; color:#EDE4D3; max-width:68ch; margin:0;">{{ summary }}</p>
+          {% endif %}
+        </div>
+
+        {% if hero or thumb %}
+          <figure class="hub-project-hero">
+            <img src="{{ hero or thumb }}" alt="{{ heroCaption or title }}" />
+            {% if heroCaption %}<figcaption>{{ heroCaption }}</figcaption>{% endif %}
+          </figure>
+        {% endif %}
+
+        {% if specs and specs.length %}
+          <div class="hub-spec-grid">
+            {% for s in specs %}
+              <div class="hub-spec-cell">
+                <div class="ds-mono ds-muted" style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em;">{{ s.label }}</div>
+                <div class="ds-mono" style="font-size:0.86rem; font-weight:700; color:#F4F0E8; margin-top:0.2rem;">{{ s.value }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endif %}
+
+      <div id="hub-project-body" class="hub-prose hub-case-prose" style="padding-top:1.3rem; border-top:1px solid var(--ds-border);">
+        {{ content | safe }}
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:1.15rem; border-top:1px solid var(--ds-border); font-size:0.8rem;" class="ds-mono">
+        <a href="/projects/" style="color:#EDE4D3; text-decoration:none;">← Back to All Projects</a>
+        <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+          {% if liveUrl %}
+            <a href="{{ liveUrl }}" target="_blank" rel="noopener noreferrer" style="color:#EDE4D3; text-underline-offset:3px;">{{ liveLabel or "Open Live Site" }} ↗</a>
+          {% endif %}
+          <a href="/journal/" style="color:#EDE4D3; text-underline-offset:3px;">Journal &amp; Workbench →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Bi-Directional Decision Log: Automatically pulled from Journal entries tagged with project: <slug> -->
+    {% if relatedNotes and relatedNotes.length %}
+      <section class="ds-card" style="padding:1.4rem; gap:1rem;">
+        <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <span class="hub-stamp">DECISION LOG · RELATED JOURNAL NOTES</span>
+            <h2 class="ds-display" style="font-size:1.25rem; margin:0.2rem 0 0;">Options Explored &amp; Field Notes</h2>
+          </div>
+          <a href="/journal/" class="ds-mono ds-muted" style="font-size:0.75rem; text-underline-offset:3px;">All Journal Entries →</a>
+        </div>
+        <div class="hub-pillar-entry-list">
+          {% for note in relatedNotes %}
+            {% set noteCat = note.data.category or "Digital" %}
+            <a href="/journal/{{ note.fileSlug }}/" class="hub-pillar-entry">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                  <span class="ds-badge hub-cat-{{ noteCat | lower }}">{{ noteCat }}</span>
+                  <strong class="ds-display" style="font-size:1.05rem;">{{ note.data.title }}</strong>
+                </div>
+                <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ note.data.dateString }}</span>
+              </div>
+              {% if note.data.summary %}
+                <span class="ds-muted" style="font-size:0.85rem;">{{ note.data.summary }}</span>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% set allProjects = collections.ochenasProjects | sort(false, false, "data.order") %}
+    {% set prevProj = null %}
+    {% set nextProj = null %}
+    {% for item in allProjects %}
+      {% if item.url == page.url %}
+        {% if loop.index0 > 0 %}{% set prevProj = allProjects[loop.index0 - 1] %}{% endif %}
+        {% if loop.index < allProjects.length %}{% set nextProj = allProjects[loop.index0 + 1] %}{% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if prevProj or nextProj %}
+      <nav class="grid-2" aria-label="Adjacent projects">
+        {% if prevProj %}
+          <a href="/projects/{{ prevProj.fileSlug }}/" class="ds-card hub-journal-card" style="padding:1rem 1.15rem;">
+            <span class="hub-stamp">← PREVIOUS PROJECT</span>
+            <strong class="ds-display" style="font-size:1.05rem;">{{ prevProj.data.title }}</strong>
+            <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ prevProj.data.domainLabel or "Yoyodyne" }}</span>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+        {% if nextProj %}
+          <a href="/projects/{{ nextProj.fileSlug }}/" class="ds-card hub-journal-card" style="padding:1rem 1.15rem; text-align:right; align-items:flex-end;">
+            <span class="hub-stamp">NEXT PROJECT →</span>
+            <strong class="ds-display" style="font-size:1.05rem;">{{ nextProj.data.title }}</strong>
+            <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ nextProj.data.domainLabel or "Yoyodyne" }}</span>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</section>
+
+<div id="hub-lightbox" class="hub-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed project image">
+  <img id="hub-lightbox-img" src="" alt="" />
+  <div class="hub-lightbox__bar">
+    <span id="hub-lightbox-cap"></span>
+    <button type="button" id="hub-lightbox-close" class="ds-btn-secondary">Close (Esc)</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('hub-lightbox');
+  var lbImg = document.getElementById('hub-lightbox-img');
+  var lbCap = document.getElementById('hub-lightbox-cap');
+  var lbClose = document.getElementById('hub-lightbox-close');
+  if (!lb || !lbImg) return;
+  function closeLb() { lb.classList.remove('is-open'); lbImg.src = ''; }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest('.hub-figure img, .hub-project-hero img, #hub-project-body img');
+    if (!img) return;
+    lbImg.src = img.getAttribute('src') || '';
+    lbImg.alt = img.getAttribute('alt') || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    if (lbCap) lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.classList.add('is-open');
+  });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  if (lbClose) lbClose.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb(); });
+})();
+</script>

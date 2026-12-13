@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Coachwright RV mobile field-service hero placeholder">
+  <rect width="1280" height="640" fill="#F6F3EC"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#422C1F"/>
+  <rect x="72" y="64" width="1136" height="500" rx="14" fill="#FFFFFF" stroke="#D5CFC3" stroke-width="2"/>
+  <rect x="72" y="64" width="1136" height="72" rx="14" fill="#422C1F"/>
+  <rect x="72" y="112" width="1136" height="24" fill="#422C1F"/>
+  <text x="112" y="110" fill="#F6F3EC" font-family="monospace" font-size="19" font-weight="700" letter-spacing="2">COACHWRIGHT RV · FIELD DIAGNOSTIC WORKFLOW · WESTERN NC</text>
+  <!-- Step Flow Cards -->
+  <g transform="translate(112, 184)" font-family="monospace">
+    <rect x="0" y="0" width="242" height="320" rx="10" fill="#F6F3EC" stroke="#D5CFC3" stroke-width="1.5"/>
+    <text x="24" y="42" fill="#422C1F" font-size="15" font-weight="700">01 · TRIAGE</text>
+    <line x1="24" y1="60" x2="218" y2="60" stroke="#D5CFC3"/>
+    <text x="24" y="96" fill="#1B211E" font-size="15" font-weight="700">Symptom Isolation</text>
+    <text x="24" y="130" fill="#4F5954" font-family="sans-serif" font-size="15">12V load drop, shore</text>
+    <text x="24" y="154" fill="#4F5954" font-family="sans-serif" font-size="15">power transfer, LP/water</text>
+    <text x="24" y="178" fill="#4F5954" font-family="sans-serif" font-size="15">pressure baseline.</text>
+    <rect x="24" y="246" width="194" height="44" rx="6" fill="#422C1F"/>
+    <text x="121" y="274" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">TRUE-RMS + CLAMP</text>
+
+    <rect x="272" y="0" width="242" height="320" rx="10" fill="#F6F3EC" stroke="#D5CFC3" stroke-width="1.5"/>
+    <text x="296" y="42" fill="#245946" font-size="15" font-weight="700">02 · BENCHMARK</text>
+    <line x1="296" y1="60" x2="490" y2="60" stroke="#D5CFC3"/>
+    <text x="296" y="96" fill="#1B211E" font-size="15" font-weight="700">Circuit &amp; Line Trace</text>
+    <text x="296" y="130" fill="#4F5954" font-family="sans-serif" font-size="15">Verify relays, fuses,</text>
+    <text x="296" y="154" fill="#4F5954" font-family="sans-serif" font-size="15">thermostats &amp; PEX</text>
+    <text x="296" y="178" fill="#4F5954" font-family="sans-serif" font-size="15">manifolds cleanly.</text>
+    <rect x="296" y="246" width="194" height="44" rx="6" fill="#245946"/>
+    <text x="393" y="274" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">SCHEMATIC CHECK</text>
+
+    <rect x="544" y="0" width="242" height="320" rx="10" fill="#F6F3EC" stroke="#D5CFC3" stroke-width="1.5"/>
+    <text x="568" y="42" fill="#422C1F" font-size="15" font-weight="700">03 · REPAIR</text>
+    <line x1="568" y1="60" x2="762" y2="60" stroke="#D5CFC3"/>
+    <text x="568" y="96" fill="#1B211E" font-size="15" font-weight="700">First-Visit Fix</text>
+    <text x="568" y="130" fill="#4F5954" font-family="sans-serif" font-size="15">Marine-grade crimps,</text>
+    <text x="568" y="154" fill="#4F5954" font-family="sans-serif" font-size="15">ferrules, brass fittings</text>
+    <text x="568" y="178" fill="#4F5954" font-family="sans-serif" font-size="15">stocked on the rig.</text>
+    <rect x="568" y="246" width="194" height="44" rx="6" fill="#422C1F"/>
+    <text x="665" y="274" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">STANDARDIZED KIT</text>
+
+    <rect x="816" y="0" width="242" height="320" rx="10" fill="#F6F3EC" stroke="#D5CFC3" stroke-width="1.5"/>
+    <text x="840" y="42" fill="#245946" font-size="15" font-weight="700">04 · VERIFY</text>
+    <line x1="840" y1="60" x2="1034" y2="60" stroke="#D5CFC3"/>
+    <text x="840" y="96" fill="#1B211E" font-size="15" font-weight="700">Load &amp; Leak Test</text>
+    <text x="840" y="130" fill="#4F5954" font-family="sans-serif" font-size="15">Document readings and</text>
+    <text x="840" y="154" fill="#4F5954" font-family="sans-serif" font-size="15">walk owners through</text>
+    <text x="840" y="178" fill="#4F5954" font-family="sans-serif" font-size="15">preventive care.</text>
+    <rect x="840" y="246" width="194" height="44" rx="6" fill="#245946"/>
+    <text x="937" y="274" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">HANDOFF REPORT</text>
+  </g>
+</svg>

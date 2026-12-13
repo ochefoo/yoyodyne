@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Werkstatt 3D architectural cross-section placeholder">
+  <defs>
+    <pattern id="g2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#3B82F6" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="#0B1325"/>
+  <rect width="1280" height="640" fill="url(#g2)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#3B82F6"/>
+  <text x="64" y="64" fill="#93C5FD" font-family="monospace" font-size="16" font-weight="700" letter-spacing="2">SECTION A-A · 40'×50' STEEL WORKSHOP + 12' ADU · ELLENBORO, NC</text>
+  <!-- Steel Frame Elevation -->
+  <g transform="translate(110, 120)" fill="none">
+    <polygon points="0,160 530,10 1060,160" fill="#3B82F6" fill-opacity="0.12" stroke="#93C5FD" stroke-width="3"/>
+    <rect x="0" y="160" width="1060" height="220" fill="#1E3A8A" fill-opacity="0.14" stroke="#60A5FA" stroke-width="2.5"/>
+    <!-- ADU Partition -->
+    <rect x="740" y="185" width="320" height="195" fill="#3B82F6" fill-opacity="0.18" stroke="#BFDBFE" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="900" y="290" text-anchor="middle" fill="#DBEAFE" font-family="monospace" font-size="18" font-weight="700">12' ADU ZONE</text>
+    <!-- Workshop Bays -->
+    <rect x="52" y="215" width="260" height="165" stroke="#60A5FA" stroke-width="2"/>
+    <text x="182" y="302" text-anchor="middle" fill="#93C5FD" font-family="monospace" font-size="16">SHOP BAY 01</text>
+    <rect x="356" y="215" width="260" height="165" stroke="#60A5FA" stroke-width="2"/>
+    <text x="486" y="302" text-anchor="middle" fill="#93C5FD" font-family="monospace" font-size="16">LIFT / FAB BAY 02</text>
+    <!-- Monolithic Slab + 2" XPS + Hydronic PEX -->
+    <rect x="-12" y="380" width="1084" height="36" fill="#3B82F6" fill-opacity="0.32" stroke="#93C5FD" stroke-width="2"/>
+    <line x1="20" y1="398" x2="1040" y2="398" stroke="#38BDF8" stroke-width="3" stroke-dasharray="10 8"/>
+    <rect x="-12" y="416" width="1084" height="16" fill="#F59E0B" fill-opacity="0.32" stroke="#FBBF24" stroke-width="1.5"/>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#93C5FD">
+    <text x="110" y="592">4000 PSI MONOLITHIC SLAB (48 CY) · 2" XPS THERMAL BREAK · PEX-A HYDRONIC LOOPS · UNDER-GRADE DWV</text>
+  </g>
+</svg>

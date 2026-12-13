@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Hydronic slab stack diagram placeholder">
+  <rect width="960" height="560" fill="#0D1528"/>
+  <rect x="0" y="0" width="960" height="5" fill="#3B82F6"/>
+  <text x="56" y="58" fill="#93C5FD" font-family="monospace" font-size="16" font-weight="700" letter-spacing="2">DETAIL 01 · SLAB &amp; HYDRONIC LAYER STACK</text>
+  <g transform="translate(80, 108)" font-family="monospace">
+    <rect x="0" y="0" width="800" height="72" rx="6" fill="#1E3A8A" fill-opacity="0.45" stroke="#93C5FD" stroke-width="2"/>
+    <text x="28" y="43" fill="#F8FAFC" font-size="17" font-weight="700">6" 4000 PSI CONCRETE SLAB + #4 REBAR GRID (16" O.C.)</text>
+    <rect x="0" y="88" width="800" height="56" rx="6" fill="#0EA5E9" fill-opacity="0.22" stroke="#38BDF8" stroke-width="2"/>
+    <text x="28" y="122" fill="#BAE6FD" font-size="16">1/2" OXYGEN-BARRIER PEX-A HYDRONIC LOOPS (ZONES 1–4)</text>
+    <rect x="0" y="160" width="800" height="56" rx="6" fill="#F59E0B" fill-opacity="0.22" stroke="#FBBF24" stroke-width="2"/>
+    <text x="28" y="194" fill="#FDE68A" font-size="16">2" EXTRUDED POLYSTYRENE (XPS) RIGID INSULATION · R-10</text>
+    <rect x="0" y="232" width="800" height="52" rx="6" fill="#334155" fill-opacity="0.4" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="28" y="264" fill="#CBD5E1" font-size="16">15-MIL VAPOR BARRIER + COMPACTED #57 GRAVEL BASE</text>
+    <rect x="0" y="300" width="800" height="56" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="28" y="334" fill="#94A3B8" font-size="16">UNDER-GRADE SCH 40 PVC DWV + FLOOR DRAIN STUB-OUTS</text>
+  </g>
+  <text x="56" y="518" fill="#64748B" font-family="monospace" font-size="14">PLACEHOLDER DETAIL DIAGRAM · REPLACE WITH SITE PHOTO OR CAD EXPORT</text>
+</svg>

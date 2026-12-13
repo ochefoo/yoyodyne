@@ -24,6 +24,57 @@ export default function (eleventyConfig) {
     });
   });
 
+  // Collection helpers for Journal <-> Project bi-directional linking
+  eleventyConfig.addFilter("byProject", function (items, projectSlug) {
+    if (!Array.isArray(items) || !projectSlug) return [];
+    return items.filter((item) => item?.data?.project === projectSlug);
+  });
+
+  eleventyConfig.addFilter("byCategory", function (items, category) {
+    if (!Array.isArray(items) || !category) return [];
+    return items.filter((item) => (item?.data?.category || "Digital") === category);
+  });
+
+  const escAttr = (str) =>
+    String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+  // Markdown/Nunjucks authoring shortcodes for project & journal pages
+  eleventyConfig.addShortcode("figure", function (src, caption = "", variant = "default", alt = "") {
+    const cleanVariant = String(variant || "default").trim().toLowerCase();
+    const variantClass =
+      cleanVariant && cleanVariant !== "default" ? ` hub-figure--${cleanVariant}` : "";
+    const altText = escAttr(alt || caption || "Project illustration");
+    const capHtml = caption ? `<figcaption>${escAttr(caption)}</figcaption>` : "";
+    return `<figure class="hub-figure${variantClass}"><div class="hub-figure__stage"><img src="${escAttr(src)}" alt="${altText}" loading="lazy" /></div>${capHtml}</figure>`;
+  });
+
+  eleventyConfig.addShortcode("figurePair", function (src1, cap1, src2, cap2, src3, cap3) {
+    const items = [
+      { src: src1, cap: cap1 },
+      { src: src2, cap: cap2 },
+      ...(src3 ? [{ src: src3, cap: cap3 }] : [])
+    ];
+    const gridClass = items.length === 3 ? "hub-figure-grid hub-figure-grid--3" : "hub-figure-grid";
+    const figures = items
+      .map(
+        (it) =>
+          `<figure class="hub-figure"><div class="hub-figure__stage"><img src="${escAttr(it.src)}" alt="${escAttr(it.cap || "Project image")}" loading="lazy" /></div>${it.cap ? `<figcaption>${escAttr(it.cap)}</figcaption>` : ""}</figure>`
+      )
+      .join("");
+    return `<div class="${gridClass}">${figures}</div>`;
+  });
+
+  eleventyConfig.addShortcode("callout", function (title, body) {
+    const titleHtml = title
+      ? `<div class="ds-mono" style="font-size:0.74rem; letter-spacing:0.06em; text-transform:uppercase; color:#EDE4D3; margin-bottom:0.35rem; font-weight:700;">${escAttr(title)}</div>`
+      : "";
+    return `<aside class="hub-callout">${titleHtml}<p style="margin:0;">${escAttr(body)}</p></aside>`;
+  });
+
   return {
     dir: {
       input: "src",

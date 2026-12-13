@@ -43,8 +43,7 @@ permalink: /ochenas/index.html
       <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
         <a href="/work/" class="ds-btn-primary">Explore Career Work →</a>
         <a href="/projects/" class="ds-btn-secondary">Active Projects</a>
-        <a href="/journal/" class="ds-btn-secondary">Read the Journal</a>
-        <a href="/now/" class="ds-btn-secondary">Now</a>
+        <a href="/journal/" class="ds-btn-secondary">Journal &amp; Workbench</a>
         <a href="/about/" class="ds-btn-secondary">About &amp; CV</a>
       </div>
     </div>
@@ -167,6 +166,7 @@ permalink: /ochenas/index.html
 <script id="hub-search-concerts" type="application/json">[{% for s in concerts.shows %}{"id":{{ s.id | dump | safe }},"d":{{ s.date | dump | safe }},"h":{{ s.headliner | dump | safe }},"o":{{ (s.openersRaw or "") | dump | safe }},"v":{{ (s.venue or "") | dump | safe }},"c":{{ (s.cityState or "") | dump | safe }},"f":{{ (s.festival or "") | dump | safe }},"tr":{{ (s.tour or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 <script id="hub-search-werkstatt" type="application/json">{{ werkstattBom | dump | safe }}</script>
 <script id="hub-search-journal" type="application/json">[{% for p in collections.ochenasJournal %}{"slug":{{ p.fileSlug | dump | safe }},"t":{{ (p.data.title or "") | dump | safe }},"cat":{{ (p.data.category or "Journal") | dump | safe }},"d":{{ (p.data.dateString or "") | dump | safe }},"s":{{ (p.data.summary or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
+<script id="hub-search-projects" type="application/json">[{% for pr in collections.ochenasProjects %}{"slug":{{ pr.fileSlug | dump | safe }},"t":{{ (pr.data.title or "") | dump | safe }},"dom":{{ (pr.data.domainLabel or "Project") | dump | safe }},"ch":{{ ("hub-ch-" + (pr.data.channel or "hub")) | dump | safe }},"s":{{ (pr.data.summary or "") | dump | safe }},"p":{{ ((pr.data.pillars or []) | join(' ')) | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 <script id="hub-search-work" type="application/json">[{% for w in collections.ochenasWork %}{"slug":{{ w.fileSlug | dump | safe }},"t":{{ (w.data.title or "") | dump | safe }},"co":{{ (w.data.company or "") | dump | safe }},"era":{{ (w.data.era or "") | dump | safe }},"m":{{ (w.data.metricBadge or "") | dump | safe }},"s":{{ (w.data.summary or "") | dump | safe }},"p":{{ ((w.data.pillars or []) | join(' ')) | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 
 <script>
@@ -229,6 +229,18 @@ permalink: /ochenas/index.html
     };
   });
 
+  var projects = loadJson('hub-search-projects').map(function (pr) {
+    return {
+      ch: pr.ch || 'hub-ch-hub',
+      source: 'Project · ' + pr.dom,
+      title: pr.t,
+      sub: pr.s,
+      url: '/projects/' + pr.slug + '/',
+      external: false,
+      hay: (pr.t + ' ' + pr.dom + ' ' + pr.s + ' ' + pr.p + ' project build').toLowerCase()
+    };
+  });
+
   var work = loadJson('hub-search-work').map(function (w) {
     return {
       ch: 'hub-ch-hub',
@@ -241,7 +253,7 @@ permalink: /ochenas/index.html
     };
   });
 
-  var allItems = work.concat(journal, concerts, wkrp, werkstatt);
+  var allItems = work.concat(projects, journal, concerts, wkrp, werkstatt);
 
   function esc(str) {
     return String(str || '')

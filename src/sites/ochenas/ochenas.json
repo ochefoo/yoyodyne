@@ -9,7 +9,6 @@
     { "label": "Work", "href": "/work/" },
     { "label": "Projects", "href": "/projects/" },
     { "label": "Journal", "href": "/journal/" },
-    { "label": "Now", "href": "/now/" },
     { "label": "About", "href": "/about/" }
   ]
 }

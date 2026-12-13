@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Concert Archive 40-year timeline hero placeholder">
+  <defs>
+    <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="#0F0D15"/>
+  <rect x="0" y="0" width="1280" height="6" fill="url(#cg)"/>
+  <text x="76" y="76" fill="#D8B4FE" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">40 YEARS OF LIVE SHOWS · 1986 – 2026 · TICKET STUBS &amp; SETLISTS</text>
+  <!-- Timeline Track -->
+  <line x1="76" y1="330" x2="1204" y2="330" stroke="url(#cg)" stroke-width="4"/>
+  <g font-family="monospace">
+    <circle cx="156" cy="330" r="10" fill="#A855F7"/>
+    <rect x="76" y="138" width="210" height="148" rx="8" fill="#181422" stroke="#3E3359"/>
+    <text x="96" y="176" fill="#D8B4FE" font-size="16" font-weight="700">1986–1989</text>
+    <text x="96" y="210" fill="#F6F3FA" font-family="sans-serif" font-size="15">Silverdome &amp; Pine Knob</text>
+    <text x="96" y="236" fill="#A89EC0" font-family="sans-serif" font-size="14">Arena &amp; stadium era</text>
+
+    <circle cx="432" cy="330" r="10" fill="#C084FC"/>
+    <rect x="342" y="370" width="210" height="148" rx="8" fill="#181422" stroke="#3E3359"/>
+    <text x="362" y="408" fill="#D8B4FE" font-size="16" font-weight="700">1990s</text>
+    <text x="362" y="442" fill="#F6F3FA" font-family="sans-serif" font-size="15">Desert &amp; club tours</text>
+    <text x="362" y="468" fill="#A89EC0" font-family="sans-serif" font-size="14">Tempe, Phoenix &amp; KC</text>
+
+    <circle cx="718" cy="330" r="10" fill="#EC4899"/>
+    <rect x="628" y="138" width="210" height="148" rx="8" fill="#181422" stroke="#3E3359"/>
+    <text x="648" y="176" fill="#F9A8D4" font-size="16" font-weight="700">2000s–2010s</text>
+    <text x="648" y="210" fill="#F6F3FA" font-family="sans-serif" font-size="15">Midwest &amp; Carolinas</text>
+    <text x="648" y="236" fill="#A89EC0" font-family="sans-serif" font-size="14">Theaters &amp; amphitheaters</text>
+
+    <circle cx="1060" cy="330" r="10" fill="#38BDF8"/>
+    <rect x="954" y="370" width="250" height="148" rx="8" fill="#181422" stroke="#3E3359"/>
+    <text x="974" y="408" fill="#7DD3FC" font-size="16" font-weight="700">2020s</text>
+    <text x="974" y="442" fill="#F6F3FA" font-family="sans-serif" font-size="15">The Orange Peel &amp; WNC</text>
+    <text x="974" y="468" fill="#A89EC0" font-family="sans-serif" font-size="14">Full setlists + openers</text>
+  </g>
+  <text x="76" y="592" fill="#A89EC0" font-family="monospace" font-size="14" letter-spacing="1.5">PLACEHOLDER HERO ARTWORK · REPLACE WITH TICKET STUB COLLAGE OR LIVE PHOTO</text>
+</svg>

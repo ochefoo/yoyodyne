@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Camp Silvia foothills topographic map placeholder">
+  <rect width="1280" height="640" fill="#F6F3EC"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#245946"/>
+  <g fill="none" stroke="#245946" stroke-width="2">
+    <path d="M -20 520 Q 320 380, 640 460 T 1300 410" opacity="0.22"/>
+    <path d="M -20 450 Q 340 300, 660 390 T 1300 340" opacity="0.32"/>
+    <path d="M -20 380 Q 360 220, 680 315 T 1300 270" opacity="0.44"/>
+    <path d="M -20 310 Q 380 150, 700 245 T 1300 205" opacity="0.56"/>
+    <path d="M -20 240 Q 400 90, 720 180 T 1300 140" opacity="0.26"/>
+  </g>
+  <rect x="76" y="64" width="440" height="190" rx="12" fill="#FFFFFF" fill-opacity="0.94" stroke="#245946" stroke-width="2"/>
+  <text x="106" y="112" fill="#245946" font-family="monospace" font-size="16" font-weight="700" letter-spacing="2">CAMP SILVIA · ELLENBORO, NC</text>
+  <text x="106" y="154" fill="#1B211E" font-family="Georgia, serif" font-size="30" font-weight="700">Foothills Land Plan</text>
+  <text x="106" y="194" fill="#4F5954" font-family="sans-serif" font-size="16">Site stewardship, drainage, workshop siting,</text>
+  <text x="106" y="218" fill="#4F5954" font-family="sans-serif" font-size="16">and multi-decade homestead infrastructure.</text>
+  <!-- Survey Pins -->
+  <g font-family="monospace" font-size="14" font-weight="700">
+    <circle cx="760" cy="240" r="9" fill="#245946"/><text x="780" y="245" fill="#245946">WOODLAND RIDGE</text>
+    <circle cx="910" cy="360" r="9" fill="#422C1F"/><text x="930" y="365" fill="#422C1F">WORKSHOP PAD</text>
+    <circle cx="620" cy="410" r="9" fill="#245946"/><text x="640" y="415" fill="#245946">CREEK CORRIDOR</text>
+  </g>
+  <text x="76" y="592" fill="#245946" font-family="monospace" font-size="14" letter-spacing="1.5">PLACEHOLDER HERO ARTWORK · REPLACE WITH FOOTHILLS LANDSCAPE PHOTOGRAPHY</text>
+</svg>

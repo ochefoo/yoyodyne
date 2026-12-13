@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Ochenas Concert Archive placeholder artwork">
+  <defs>
+    <linearGradient id="stage" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#EC4899" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0F0D15" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" fill="#0F0D15"/>
+  <rect width="960" height="600" fill="url(#glow)"/>
+  <rect x="0" y="0" width="960" height="6" fill="url(#stage)"/>
+  <!-- Stylized Ticket Stub -->
+  <rect x="86" y="106" width="788" height="254" rx="12" fill="#181422" stroke="#3E3359" stroke-width="2"/>
+  <rect x="86" y="106" width="10" height="254" rx="4" fill="#A855F7"/>
+  <line x1="654" y1="116" x2="654" y2="350" stroke="#4E4070" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="654" cy="106" r="14" fill="#0F0D15"/>
+  <circle cx="654" cy="360" r="14" fill="#0F0D15"/>
+  <text x="128" y="156" fill="#D8B4FE" font-family="monospace" font-size="16" font-weight="700" letter-spacing="3">ADMIT ONE · 40-YEAR GIGOGRAPHY</text>
+  <text x="128" y="218" fill="#F6F3FA" font-family="sans-serif" font-size="42" font-weight="700">1986 — 2026</text>
+  <text x="128" y="262" fill="#A89EC0" font-family="monospace" font-size="18">SILVERDOME TO THE ORANGE PEEL</text>
+  <!-- Soundwave / Decade Bars -->
+  <g transform="translate(128, 290)">
+    <rect x="0" y="18" width="52" height="22" rx="3" fill="#A855F7"/>
+    <rect x="64" y="6" width="52" height="34" rx="3" fill="#C084FC"/>
+    <rect x="128" y="12" width="52" height="28" rx="3" fill="#EC4899"/>
+    <rect x="192" y="20" width="52" height="20" rx="3" fill="#A855F7"/>
+    <rect x="256" y="0" width="52" height="40" rx="3" fill="url(#stage)"/>
+  </g>
+  <!-- Stub Right Side -->
+  <text x="764" y="176" text-anchor="middle" fill="#F9A8D4" font-family="monospace" font-size="15" font-weight="700" letter-spacing="2">SETLIST LOG</text>
+  <rect x="702" y="202" width="124" height="10" rx="2" fill="#372E4D"/>
+  <rect x="702" y="224" width="96" height="10" rx="2" fill="#372E4D"/>
+  <rect x="702" y="246" width="112" height="10" rx="2" fill="#372E4D"/>
+  <rect x="702" y="268" width="82" height="10" rx="2" fill="#A855F7"/>
+  <text x="764" y="324" text-anchor="middle" fill="#A89EC0" font-family="monospace" font-size="14">SEC GA · ROW 01</text>
+
+  <g transform="translate(86, 404)">
+    <rect x="0" y="0" width="246" height="78" rx="8" fill="#181422" stroke="#372E4D"/>
+    <text x="20" y="32" fill="#D8B4FE" font-family="monospace" font-size="14">VENUES &amp; CITIES</text>
+    <text x="20" y="58" fill="#A89EC0" font-family="monospace" font-size="13">STADIUMS · CLUBS · FESTS</text>
+
+    <rect x="271" y="0" width="246" height="78" rx="8" fill="#181422" stroke="#372E4D"/>
+    <text x="291" y="32" fill="#F9A8D4" font-family="monospace" font-size="14">HEADLINERS + OPENERS</text>
+    <text x="291" y="58" fill="#A89EC0" font-family="monospace" font-size="13">FULL SHOW DRAWER</text>
+
+    <rect x="542" y="0" width="246" height="78" rx="8" fill="#181422" stroke="#372E4D"/>
+    <text x="562" y="32" fill="#7DD3FC" font-family="monospace" font-size="14">LOGGED SONGS</text>
+    <text x="562" y="58" fill="#A89EC0" font-family="monospace" font-size="13">SEARCHABLE SETLISTS</text>
+  </g>
+  <text x="86" y="542" fill="#A89EC0" font-family="monospace" font-size="15" letter-spacing="2">PLACEHOLDER ARTWORK · CONCERTS.OCHENAS.COM</text>
+</svg>

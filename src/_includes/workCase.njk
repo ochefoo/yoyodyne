@@ -44,36 +44,13 @@ layout: base.njk
         </div>
       {% endif %}
 
-      <!-- Passphrase Gate (Replaced seamlessly once decrypted) -->
-      <div id="hub-vault-gate" class="hub-vault-gate" aria-live="polite">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
-          <span class="ds-mono" style="font-size:0.74rem; color:#FFA057; font-weight:700; letter-spacing:0.06em;">🔒 PRIVATE CASE STUDY · PASSPHRASE REQUIRED</span>
-          <span class="ds-mono ds-muted" style="font-size:0.72rem;">UNLOCKS ALL 8 STUDIES FOR THIS SESSION</span>
+      <!-- Minimal locked bar (only shown if visitor dismisses the popup modal without unlocking) -->
+      <div id="hub-vault-locked-bar" class="hub-vault-locked-bar" hidden>
+        <div style="display:flex; flex-direction:column; gap:0.25rem;">
+          <span class="ds-mono" style="font-size:0.74rem; color:#EDE4D3; font-weight:700; letter-spacing:0.06em;">🔒 PRIVATE CASE STUDY</span>
+          <span class="ds-muted" style="font-size:0.88rem;">Passphrase required to view the full narrative and internal artifacts.</span>
         </div>
-        <div>
-          <h2 class="ds-display" style="font-size:1.3rem; margin:0 0 0.35rem;">Enter Passphrase to View Full Case Study</h2>
-          <p class="ds-muted" style="font-size:0.9rem; max-width:62ch; margin:0;">
-            Full project narratives, product screens, and internal design artifacts are shared by request. Enter the passphrase once to unlock all 8 case studies for the rest of this browser session.
-          </p>
-        </div>
-        <form id="hub-vault-form" class="hub-vault-form" autocomplete="off">
-          <div class="hub-vault-input-wrap">
-            <input
-              id="hub-vault-input"
-              type="password"
-              class="hub-vault-input"
-              placeholder="Enter passphrase..."
-              aria-label="Case study passphrase"
-              required
-            />
-            <button type="button" id="hub-vault-toggle" class="hub-vault-toggle" aria-label="Show passphrase">Show</button>
-          </div>
-          <button type="submit" id="hub-vault-submit" class="ds-btn-primary">Unlock Case Study →</button>
-        </form>
-        <div id="hub-vault-error" class="hub-vault-error" hidden></div>
-        <div class="ds-mono ds-muted" style="font-size:0.76rem;">
-          Need access? <a href="mailto:ochenas@gmail.com?subject=Passphrase%20request%20%E2%80%94%20ochenas.com%20case%20studies" style="color:#EDE4D3; text-underline-offset:3px;">Request the passphrase via ochenas@gmail.com →</a>
-        </div>
+        <button type="button" id="hub-vault-reopen" class="ds-btn-primary">Unlock Case Study →</button>
       </div>
 
       <!-- Decrypted Case Study Body -->
@@ -121,6 +98,7 @@ layout: base.njk
   </div>
 </section>
 
+{% include "workVaultModal.njk" %}
 <script id="hub-locked-payload" type="application/json">{{ content | encryptHtml | safe }}</script>
 
 <div id="hub-lightbox" class="hub-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed portfolio artifact">
@@ -135,7 +113,11 @@ layout: base.njk
 (function () {
   var STORAGE_KEY = 'ochenas_work_passphrase_v1';
   var payloadEl = document.getElementById('hub-locked-payload');
-  var gateEl = document.getElementById('hub-vault-gate');
+  var modalEl = document.getElementById('hub-vault-modal');
+  var targetEl = document.getElementById('hub-vault-target');
+  var lockedBarEl = document.getElementById('hub-vault-locked-bar');
+  var reopenEl = document.getElementById('hub-vault-reopen');
+  var closeEl = document.getElementById('hub-vault-close');
   var contentEl = document.getElementById('hub-vault-content');
   var formEl = document.getElementById('hub-vault-form');
   var inputEl = document.getElementById('hub-vault-input');
@@ -173,9 +155,31 @@ layout: base.njk
     });
   }
 
-  if (!payloadEl || !gateEl || !contentEl) return;
+  if (!payloadEl || !modalEl || !contentEl) return;
   var payload;
   try { payload = JSON.parse(payloadEl.textContent || '{}'); } catch (e) { return; }
+
+  if (targetEl) {
+    targetEl.textContent = {{ (company + ' · ' + title) | dump | safe }};
+    targetEl.hidden = false;
+  }
+
+  function openModal() {
+    showError('');
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (inputEl) {
+      setTimeout(function () { inputEl.focus(); }, 30);
+    }
+  }
+
+  function closeModal() {
+    modalEl.hidden = true;
+    document.body.style.overflow = '';
+    if (contentEl.hidden && lockedBarEl) {
+      lockedBarEl.hidden = false;
+    }
+  }
 
   function b64ToBytes(b64) {
     var bin = atob(b64);
@@ -237,7 +241,9 @@ layout: base.njk
       var html = await decryptHtml(pass);
       contentEl.innerHTML = applyAssetPrefix(html);
       contentEl.hidden = false;
-      gateEl.hidden = true;
+      modalEl.hidden = true;
+      document.body.style.overflow = '';
+      if (lockedBarEl) lockedBarEl.hidden = true;
       if (relockEl) relockEl.hidden = false;
       try { sessionStorage.setItem(STORAGE_KEY, String(pass).trim().toLowerCase()); } catch (e) {}
       return true;
@@ -272,20 +278,36 @@ layout: base.njk
     });
   }
 
+  if (closeEl) closeEl.addEventListener('click', closeModal);
+  if (reopenEl) reopenEl.addEventListener('click', openModal);
+  modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modalEl.hidden) closeModal();
+  });
+
   if (relockEl) {
     relockEl.addEventListener('click', function () {
       try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
       contentEl.innerHTML = '';
       contentEl.hidden = true;
-      gateEl.hidden = false;
       relockEl.hidden = true;
-      if (inputEl) { inputEl.value = ''; inputEl.focus(); }
+      if (lockedBarEl) lockedBarEl.hidden = false;
+      if (inputEl) inputEl.value = '';
+      openModal();
     });
   }
 
   try {
     var saved = sessionStorage.getItem(STORAGE_KEY);
-    if (saved) tryUnlock(saved, true);
-  } catch (e) {}
+    if (saved) {
+      tryUnlock(saved, true).then(function (ok) {
+        if (!ok) openModal();
+      });
+    } else {
+      openModal();
+    }
+  } catch (e) {
+    openModal();
+  }
 })();
 </script>

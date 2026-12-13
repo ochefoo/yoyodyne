@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="WKRP Music Archive placeholder artwork">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="15%" r="70%">
+      <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#1F1914" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#15110E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" fill="#15110E"/>
+  <rect width="960" height="600" fill="url(#g)"/>
+  <rect x="0" y="0" width="960" height="6" fill="#FF7A1A"/>
+  <!-- Analog FM Dial -->
+  <rect x="86" y="138" width="788" height="206" rx="10" fill="#110D0A" stroke="#4E402E" stroke-width="2"/>
+  <text x="118" y="176" fill="#FF7A1A" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">WKRP · 1530 AM · CINCINNATI</text>
+  <text x="842" y="176" text-anchor="end" fill="#F5EBDC" font-family="monospace" font-size="16" opacity="0.75">STEREO BROADCAST LOG</text>
+  <line x1="118" y1="236" x2="842" y2="236" stroke="#FF7A1A" stroke-opacity="0.45" stroke-width="2"/>
+  <g stroke="#FFA057" stroke-opacity="0.65" stroke-width="2">
+    <line x1="140" y1="236" x2="140" y2="262"/><line x1="180" y1="236" x2="180" y2="252"/><line x1="220" y1="236" x2="220" y2="252"/>
+    <line x1="260" y1="236" x2="260" y2="262"/><line x1="300" y1="236" x2="300" y2="252"/><line x1="340" y1="236" x2="340" y2="252"/>
+    <line x1="380" y1="236" x2="380" y2="262"/><line x1="420" y1="236" x2="420" y2="252"/><line x1="460" y1="236" x2="460" y2="252"/>
+    <line x1="500" y1="236" x2="500" y2="262"/><line x1="540" y1="236" x2="540" y2="252"/><line x1="580" y1="236" x2="580" y2="252"/>
+    <line x1="620" y1="236" x2="620" y2="262"/><line x1="660" y1="236" x2="660" y2="252"/><line x1="700" y1="236" x2="700" y2="252"/>
+    <line x1="740" y1="236" x2="740" y2="262"/><line x1="780" y1="236" x2="780" y2="252"/><line x1="820" y1="236" x2="820" y2="262"/>
+  </g>
+  <g fill="#E8BA88" font-family="monospace" font-size="16">
+    <text x="140" y="294" text-anchor="middle">88</text>
+    <text x="260" y="294" text-anchor="middle">92</text>
+    <text x="380" y="294" text-anchor="middle">96</text>
+    <text x="500" y="294" text-anchor="middle">100</text>
+    <text x="620" y="294" text-anchor="middle">104</text>
+    <text x="740" y="294" text-anchor="middle">108</text>
+  </g>
+  <!-- Illuminated Needle -->
+  <rect x="556" y="198" width="5" height="118" rx="2" fill="#FF5A36"/>
+  <!-- VU Meter Bars -->
+  <g transform="translate(86, 386)">
+    <rect x="0" y="0" width="376" height="96" rx="8" fill="#1F1914" stroke="#443629" stroke-width="1.5"/>
+    <text x="24" y="34" fill="#B5A38C" font-family="monospace" font-size="14" letter-spacing="2">SEASONS 1–4 · CUE SHEET</text>
+    <rect x="24" y="54" width="210" height="14" rx="3" fill="#FF7A1A"/>
+    <rect x="242" y="54" width="62" height="14" rx="3" fill="#C94A2E"/>
+    <rect x="312" y="54" width="40" height="14" rx="3" fill="#3B2E23"/>
+
+    <rect x="412" y="0" width="376" height="96" rx="8" fill="#1F1914" stroke="#443629" stroke-width="1.5"/>
+    <text x="436" y="34" fill="#B5A38C" font-family="monospace" font-size="14" letter-spacing="2">ORIGINAL BROADCAST vs. DVD</text>
+    <rect x="436" y="54" width="160" height="14" rx="3" fill="#F0C475"/>
+    <rect x="604" y="54" width="96" height="14" rx="3" fill="#FF7A1A"/>
+    <rect x="708" y="54" width="56" height="14" rx="3" fill="#3B2E23"/>
+  </g>
+  <text x="86" y="542" fill="#B5A38C" font-family="monospace" font-size="15" letter-spacing="2">PLACEHOLDER ARTWORK · WKRP.OCHENAS.COM</text>
+</svg>

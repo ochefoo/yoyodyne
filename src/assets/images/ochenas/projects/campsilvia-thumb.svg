@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Camp Silvia placeholder artwork">
+  <rect width="960" height="600" fill="#F6F3EC"/>
+  <rect x="0" y="0" width="960" height="8" fill="#245946"/>
+  <!-- Topographic Foothills Contour Lines -->
+  <g fill="none" stroke="#245946" stroke-width="2">
+    <path d="M -20 450 Q 220 340, 480 410 T 980 360" opacity="0.22"/>
+    <path d="M -20 400 Q 240 280, 500 350 T 980 300" opacity="0.3"/>
+    <path d="M -20 350 Q 250 215, 510 290 T 980 245" opacity="0.4"/>
+    <path d="M -20 300 Q 260 160, 520 235 T 980 190" opacity="0.52"/>
+    <path d="M -20 500 Q 230 410, 490 470 T 980 420" opacity="0.16"/>
+  </g>
+  <!-- Ridge & Pine Marker Emblem -->
+  <g transform="translate(480, 265)">
+    <circle cx="0" cy="0" r="118" fill="#FFFFFF" fill-opacity="0.92" stroke="#245946" stroke-width="3"/>
+    <circle cx="0" cy="0" r="104" fill="none" stroke="#245946" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <polygon points="0,-64 38,-6 18,-6 48,38 -48,38 -18,-6 -38,-6" fill="#245946"/>
+    <rect x="-7" y="38" width="14" height="24" fill="#422C1F"/>
+    <text x="0" y="84" text-anchor="middle" fill="#245946" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3">CAMP SILVIA</text>
+  </g>
+  <rect x="64" y="48" width="330" height="40" rx="5" fill="#245946"/>
+  <text x="82" y="73" fill="#F6F3EC" font-family="monospace" font-size="15" font-weight="700" letter-spacing="1.5">FOOTHILLS LAND STEWARDSHIP</text>
+  <text x="64" y="550" fill="#245946" font-family="monospace" font-size="15" letter-spacing="2">PLACEHOLDER ARTWORK · CAMPSILVIA.COM · ELLENBORO, NC</text>
+</svg>

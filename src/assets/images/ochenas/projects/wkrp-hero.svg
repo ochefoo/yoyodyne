@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="WKRP Music Archive hero placeholder">
+  <rect width="1280" height="640" fill="#15110E"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#FF7A1A"/>
+  <rect x="76" y="74" width="1128" height="480" rx="12" fill="#1F1914" stroke="#443629" stroke-width="2"/>
+  <text x="118" y="134" fill="#FF7A1A" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">WKRP IN CINCINNATI · 1978–1982 BROADCAST MUSIC ARCHIVE</text>
+  <!-- 4 Season Tape Reels / Bars -->
+  <g transform="translate(118, 178)" font-family="monospace">
+    <rect x="0" y="0" width="1044" height="62" rx="6" fill="#15110E" stroke="#4E402E"/>
+    <text x="24" y="37" fill="#FFA057" font-size="16" font-weight="700">SEASON 01</text>
+    <rect x="170" y="21" width="660" height="20" rx="4" fill="#FF7A1A"/>
+    <text x="854" y="37" fill="#F5EBDC" font-size="15">PILOT → FISH STORY</text>
+
+    <rect x="0" y="80" width="1044" height="62" rx="6" fill="#15110E" stroke="#4E402E"/>
+    <text x="24" y="117" fill="#FFA057" font-size="16" font-weight="700">SEASON 02</text>
+    <rect x="170" y="101" width="720" height="20" rx="4" fill="#F0C475"/>
+    <text x="912" y="117" fill="#F5EBDC" font-size="15">24 EPISODES</text>
+
+    <rect x="0" y="160" width="1044" height="62" rx="6" fill="#15110E" stroke="#4E402E"/>
+    <text x="24" y="197" fill="#FFA057" font-size="16" font-weight="700">SEASON 03</text>
+    <rect x="170" y="181" width="620" height="20" rx="4" fill="#FF7A1A"/>
+    <text x="814" y="197" fill="#F5EBDC" font-size="15">CUES &amp; LICENSING</text>
+
+    <rect x="0" y="240" width="1044" height="62" rx="6" fill="#15110E" stroke="#4E402E"/>
+    <text x="24" y="277" fill="#FFA057" font-size="16" font-weight="700">SEASON 04</text>
+    <rect x="170" y="261" width="580" height="20" rx="4" fill="#C94A2E"/>
+    <text x="774" y="277" fill="#F5EBDC" font-size="15">DVD RESTORATION LOG</text>
+  </g>
+  <text x="118" y="520" fill="#B5A38C" font-family="monospace" font-size="14" letter-spacing="1.5">PLACEHOLDER HERO ARTWORK · REPLACE WITH SCREENSHOT OF WKRP.OCHENAS.COM</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Workshop and ADU floor plan placeholder">
+  <rect width="960" height="560" fill="#0D1528"/>
+  <rect x="0" y="0" width="960" height="5" fill="#3B82F6"/>
+  <text x="56" y="58" fill="#93C5FD" font-family="monospace" font-size="16" font-weight="700" letter-spacing="2">DETAIL 02 · 40'×50' FOOTPRINT &amp; UTILITY ZONING</text>
+  <g transform="translate(96, 98)" font-family="monospace">
+    <rect x="0" y="0" width="768" height="360" fill="#111C36" stroke="#60A5FA" stroke-width="2.5"/>
+    <!-- Left Work Bays -->
+    <rect x="0" y="0" width="510" height="360" fill="#3B82F6" fill-opacity="0.08" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="255" y="164" text-anchor="middle" fill="#DBEAFE" font-size="22" font-weight="700">MAIN SHOP FLOOR</text>
+    <text x="255" y="196" text-anchor="middle" fill="#93C5FD" font-size="15">33' × 40' · CLEAR-SPAN STEEL</text>
+    <!-- Right ADU Zone -->
+    <rect x="510" y="0" width="258" height="220" fill="#38BDF8" fill-opacity="0.14" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="639" y="102" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="700">ADU LIVING</text>
+    <text x="639" y="128" text-anchor="middle" fill="#BAE6FD" font-size="14">STUDIO + GALLEY</text>
+    <rect x="510" y="220" width="258" height="140" fill="#1D4ED8" fill-opacity="0.24" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="639" y="284" text-anchor="middle" fill="#F8FAFC" font-size="16" font-weight="700">MECHANICAL / BATH</text>
+    <text x="639" y="308" text-anchor="middle" fill="#93C5FD" font-size="13">MANIFOLD · WATER HEATER</text>
+  </g>
+  <text x="56" y="518" fill="#64748B" font-family="monospace" font-size="14">PLACEHOLDER FLOOR PLAN · REPLACE WITH 3D VIEWER CAPTURE</text>
+</svg>

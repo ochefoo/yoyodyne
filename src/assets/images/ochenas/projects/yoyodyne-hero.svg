@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Yoyodyne Multisite architecture diagram placeholder">
+  <rect width="1280" height="640" fill="#171514"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#EDE4D3"/>
+  <text x="72" y="72" fill="#EDE4D3" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2.5">YOYODYNE MULTISITE · SINGLE STATIC BUILD ARCHITECTURE</text>
+  <!-- 3-Stage Pipeline -->
+  <g transform="translate(72, 136)" font-family="monospace">
+    <rect x="0" y="0" width="320" height="360" rx="10" fill="#211E1C" stroke="#3F3A35" stroke-width="2"/>
+    <text x="28" y="46" fill="#EDE4D3" font-size="16" font-weight="700">01 · AUTHORING</text>
+    <line x1="28" y1="64" x2="292" y2="64" stroke="#3F3A35"/>
+    <text x="28" y="106" fill="#F4F0E8" font-size="15">tokens.css (1 system)</text>
+    <text x="28" y="140" fill="#A9A195" font-size="14">• Locked non-overlapping</text>
+    <text x="28" y="162" fill="#A9A195" font-size="14">  site palettes</text>
+    <text x="28" y="206" fill="#F4F0E8" font-size="15">Markdown + Nunjucks</text>
+    <text x="28" y="238" fill="#A9A195" font-size="14">• Work (AES-256-GCM)</text>
+    <text x="28" y="264" fill="#A9A195" font-size="14">• Projects + Journal</text>
+    <text x="28" y="290" fill="#A9A195" font-size="14">• JSON Data Archives</text>
+
+    <path d="M 338 180 L 392 180" stroke="#EDE4D3" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+    <rect x="408" y="0" width="320" height="360" rx="10" fill="#211E1C" stroke="#EDE4D3" stroke-width="2"/>
+    <text x="436" y="46" fill="#EDE4D3" font-size="16" font-weight="700">02 · BUILD &amp; EDGE</text>
+    <line x1="436" y1="64" x2="700" y2="64" stroke="#3F3A35"/>
+    <text x="436" y="114" fill="#F4F0E8" font-size="17" font-weight="700">Eleventy v3 → _site/</text>
+    <text x="436" y="150" fill="#A9A195" font-size="14">Zero client frameworks,</text>
+    <text x="436" y="172" fill="#A9A195" font-size="14">sub-second builds.</text>
+    <rect x="436" y="220" width="264" height="92" rx="8" fill="#171514" stroke="#EDE4D3" stroke-opacity="0.5"/>
+    <text x="456" y="256" fill="#EDE4D3" font-size="15" font-weight="700">Cloudflare Workers</text>
+    <text x="456" y="284" fill="#A9A195" font-size="13">Host-based routing across</text>
+    <text x="456" y="302" fill="#A9A195" font-size="13">6 custom domains</text>
+
+    <path d="M 744 180 L 798 180" stroke="#EDE4D3" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+    <rect x="816" y="0" width="320" height="360" rx="10" fill="#211E1C" stroke="#3F3A35" stroke-width="2"/>
+    <text x="844" y="46" fill="#EDE4D3" font-size="16" font-weight="700">03 · 6 LIVE DOMAINS</text>
+    <line x1="844" y1="64" x2="1108" y2="64" stroke="#3F3A35"/>
+    <text x="844" y="106" fill="#EDE4D3" font-size="15">● ochenas.com</text>
+    <text x="844" y="148" fill="#FFA057" font-size="15">● wkrp.ochenas.com</text>
+    <text x="844" y="190" fill="#D8B4FE" font-size="15">● concerts.ochenas.com</text>
+    <text x="844" y="232" fill="#93C5FD" font-size="15">● werkstatt.ochenas.com</text>
+    <text x="844" y="274" fill="#E6D2C3" font-size="15">● coachwrightrv.com</text>
+    <text x="844" y="316" fill="#86DFC0" font-size="15">● campsilvia.com</text>
+  </g>
+  <text x="72" y="576" fill="#A9A195" font-family="monospace" font-size="14" letter-spacing="1.5">PLACEHOLDER HERO ARTWORK · ONE REPO · ZERO BLOAT</text>
+</svg>

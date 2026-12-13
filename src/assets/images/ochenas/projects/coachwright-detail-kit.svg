@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Coachwright mobile diagnostic kit grid placeholder">
+  <rect width="960" height="560" fill="#F6F3EC"/>
+  <rect x="0" y="0" width="960" height="6" fill="#422C1F"/>
+  <text x="56" y="58" fill="#422C1F" font-family="monospace" font-size="16" font-weight="700" letter-spacing="2">LOADOUT SPEC · STANDARDIZED MOBILE KIT</text>
+  <g transform="translate(56, 92)" font-family="monospace">
+    <rect x="0" y="0" width="412" height="190" rx="8" fill="#FFFFFF" stroke="#D5CFC3" stroke-width="2"/>
+    <text x="24" y="40" fill="#422C1F" font-size="15" font-weight="700">CASE A · ELECTRICAL TEST</text>
+    <text x="24" y="78" fill="#4F5954" font-family="sans-serif" font-size="15">• True-RMS multimeter + DC clamp</text>
+    <text x="24" y="108" fill="#4F5954" font-family="sans-serif" font-size="15">• Silicone leads, back-probes &amp; thermal cam</text>
+    <text x="24" y="138" fill="#4F5954" font-family="sans-serif" font-size="15">• Ratcheting heat-shrink &amp; ferrule crimpers</text>
+
+    <rect x="436" y="0" width="412" height="190" rx="8" fill="#FFFFFF" stroke="#D5CFC3" stroke-width="2"/>
+    <text x="460" y="40" fill="#245946" font-size="15" font-weight="700">CASE B · PLUMBING &amp; LP</text>
+    <text x="460" y="78" fill="#4F5954" font-family="sans-serif" font-size="15">• 1/2" PEX-B crimp rings, elbows &amp; shutoffs</text>
+    <text x="460" y="108" fill="#4F5954" font-family="sans-serif" font-size="15">• Water pump diaphragms &amp; check valves</text>
+    <text x="460" y="138" fill="#4F5954" font-family="sans-serif" font-size="15">• Manometer &amp; leak-detection solution</text>
+
+    <rect x="0" y="214" width="848" height="162" rx="8" fill="#422C1F"/>
+    <text x="28" y="256" fill="#F6F3EC" font-size="15" font-weight="700">SPARES DRAWER · HIGH-FREQUENCY FIELD REPLACEMENTS</text>
+    <text x="28" y="294" fill="#EDE4D3" font-family="sans-serif" font-size="15">ATC/ATO fuses · 12V Bosch-style relays · Wago lever connectors · Self-leveling lap sealant · Anode rods</text>
+    <text x="28" y="330" fill="#D5CFC3" font-size="13">PLACEHOLDER PHOTO SLOT · SWAP WITH TRUCK DRAWER SHOT</text>
+  </g>
+</svg>
