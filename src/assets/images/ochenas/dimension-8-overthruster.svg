@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" role="img" aria-label="Oscillation Overthruster Mk. IV schematic">
+  <defs>
+    <pattern id="d8grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#34D399" stroke-opacity="0.11" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#141211" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="620" fill="#11100F"/>
+  <rect width="1280" height="620" fill="url(#d8grid)"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#34D399"/>
+
+  <!-- Header Title Block -->
+  <text x="56" y="54" fill="#34D399" font-family="monospace" font-size="15" font-weight="700" letter-spacing="2.5">BANZAI INSTITUTE // YOYODYNE PROPULSION SYSTEMS · DWG NO. D8-1984-IV</text>
+  <text x="1224" y="54" text-anchor="end" fill="#A9A195" font-family="monospace" font-size="13" letter-spacing="1.5">CLEARANCE: BLUE BLAZE IRREGULAR</text>
+  <line x1="56" y1="70" x2="1224" y2="70" stroke="#3F3A35" stroke-width="1.5"/>
+
+  <!-- Left: Oscillation Overthruster Core Assembly -->
+  <g transform="translate(360, 320)">
+    <circle cx="0" cy="0" r="195" fill="url(#core)"/>
+    <circle cx="0" cy="0" r="176" fill="none" stroke="#34D399" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <circle cx="0" cy="0" r="134" fill="none" stroke="#EDE4D3" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="88" fill="#171514" stroke="#3B82F6" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="42" fill="#0B1325" stroke="#34D399" stroke-width="3"/>
+    <circle cx="0" cy="0" r="12" fill="#34D399"/>
+    <!-- Phase Coils -->
+    <g stroke="#EDE4D3" stroke-width="2">
+      <line x1="0" y1="-134" x2="0" y2="-88"/>
+      <line x1="0" y1="88" x2="0" y2="134"/>
+      <line x1="-134" y1="0" x2="-88" y2="0"/>
+      <line x1="88" y1="0" x2="134" y2="0"/>
+      <line x1="-95" y1="-95" x2="-62" y2="-62"/>
+      <line x1="62" y1="62" x2="95" y2="95"/>
+      <line x1="-95" y1="95" x2="-62" y2="62"/>
+      <line x1="62" y1="-62" x2="95" y2="-95"/>
+    </g>
+    <!-- Solid Matter Wave -->
+    <path d="M -230 0 Q -180 -64, -130 0 T -30 0 T 70 0 T 170 0 T 240 0" fill="none" stroke="#34D399" stroke-width="2.2" stroke-opacity="0.85"/>
+    <text x="0" y="216" text-anchor="middle" fill="#EDE4D3" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">OSCILLATION OVERTHRUSTER MK. IV</text>
+  </g>
+
+  <!-- Right: Telemetry & Jet Car Bay Specs -->
+  <g transform="translate(664, 114)" font-family="monospace">
+    <rect x="0" y="0" width="560" height="190" rx="8" fill="#1B1816" stroke="#3F3A35" stroke-width="1.5"/>
+    <text x="24" y="34" fill="#34D399" font-size="14" font-weight="700" letter-spacing="1.5">PHASE-SHIFT TELEMETRY</text>
+    <line x1="24" y1="48" x2="536" y2="48" stroke="#3F3A35"/>
+    <text x="24" y="80" fill="#A9A195" font-size="13">TARGET MEDIUM:</text><text x="230" y="80" fill="#F4F0E8" font-size="13" font-weight="700">SOLID GRANITE / MOUNTAIN</text>
+    <text x="24" y="108" fill="#A9A195" font-size="13">TRANSIT VELOCITY:</text><text x="230" y="108" fill="#F4F0E8" font-size="13" font-weight="700">MACH 1.0+ (JET CAR)</text>
+    <text x="24" y="136" fill="#A9A195" font-size="13">WERKSTATT BAY CLEAR:</text><text x="230" y="136" fill="#93C5FD" font-size="13" font-weight="700">12'-0" EAVE · NOMINAL</text>
+    <text x="24" y="164" fill="#A9A195" font-size="13">THERMIONIC LINK:</text><text x="230" y="164" fill="#34D399" font-size="13" font-weight="700">GROVER'S MILL ↔ ELLENBORO</text>
+
+    <rect x="0" y="216" width="560" height="186" rx="8" fill="#1B1816" stroke="#3F3A35" stroke-width="1.5"/>
+    <text x="24" y="250" fill="#EDE4D3" font-size="14" font-weight="700" letter-spacing="1.5">ANOMALY #42 · LAB PRESS LOG</text>
+    <line x1="24" y1="264" x2="536" y2="264" stroke="#3F3A35"/>
+    <text x="24" y="298" fill="#A9A195" font-size="13">SPECIMEN:</text><text x="230" y="298" fill="#F4F0E8" font-size="13" font-weight="700">CITRULLUS LANATUS (WATERMELON)</text>
+    <text x="24" y="326" fill="#A9A195" font-size="13">EXPLANATION:</text><text x="230" y="326" fill="#FFA057" font-size="13" font-weight="700">DEFERRED ("I'LL TELL YOU LATER")</text>
+    <text x="24" y="354" fill="#A9A195" font-size="13">ADVISORY:</text><text x="230" y="354" fill="#34D399" font-size="13" font-weight="700">NO MATTER WHERE YOU GO, THERE YOU ARE</text>
+    <text x="24" y="382" fill="#A9A195" font-size="12">STATUS: DO NOT TOUCH THE OVERTHRUSTER WITHOUT DR. HIKITA</text>
+  </g>
+
+  <text x="56" y="582" fill="#A9A195" font-family="monospace" font-size="13" letter-spacing="1.5">UNLISTED ROUTE · NOINDEX, NOFOLLOW · PLANET 10 OBSERVATION POST</text>
+</svg>

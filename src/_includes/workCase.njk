@@ -250,7 +250,25 @@ layout: base.njk
         if (err && err.message === 'SECURE_CONTEXT') {
           showError('Browser Web Crypto requires HTTPS or localhost. Run local dev server or open on ochenas.com to unlock.');
         } else {
-          showError("That passphrase didn't match. Please double-check and try again.");
+          var guess = String(pass || '').trim().toLowerCase();
+          var quips = {
+            'bigboote': "Access denied. Also, it's pronounced BIG-BOO-TAY! (TAY! TAY!)",
+            'bigbooté': "Access denied. Also, it's pronounced BIG-BOO-TAY! (TAY! TAY!)",
+            'bigbootay': "Correct pronunciation, wrong passphrase.",
+            'watermelon': "Access denied. Why is there a watermelon there? I'll tell you later.",
+            'overthruster': "Oscillation Overthruster is for solid matter, not AES-256-GCM.",
+            'oscillation overthruster': "Oscillation Overthruster is for solid matter, not AES-256-GCM.",
+            'planet 10': "Wrong planet. Still need the real passphrase.",
+            'dimension 8': "Wrong dimension. Still need the real passphrase.",
+            '8th dimension': "Wrong dimension. Still need the real passphrase.",
+            'whorfin': "Nice try, John Whorfin. Laugh-a while you can, monkey-boy.",
+            'john whorfin': "Nice try, John Whorfin. Laugh-a while you can, monkey-boy.",
+            'lectroid': "Red Lectroid credentials are not accepted here.",
+            'buckaroo': "No matter where you go, there you are—still locked, though.",
+            'buckaroo banzai': "No matter where you go, there you are—still locked, though.",
+            'banzai': "Banzai Institute clearance doesn't unlock career case studies."
+          };
+          showError(quips[guess] || "That passphrase didn't match. Please double-check and try again.");
         }
       } else {
         try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}

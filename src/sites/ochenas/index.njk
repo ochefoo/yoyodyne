@@ -306,6 +306,55 @@ permalink: /ochenas/index.html
 
   var allItems = work.concat(projects, journal, concerts, wkrp, werkstatt);
 
+  // Hidden Buckaroo Banzai easter egg search hits (invisible unless deliberately searched)
+  var secretItems = [
+    {
+      triggers: ['overthruster', 'dimension 8', '8th dimension', 'jet car', 'solid matter'],
+      ch: 'hub-ch-werkstatt',
+      source: 'CLASSIFIED // YOYODYNE',
+      title: 'Oscillation Overthruster Mk. IV — Technical Dossier',
+      sub: 'Solid-matter phase-shift telemetry · Jet Car Bay 12\'-0" clearance verified.',
+      url: '/dimension-8/#overthruster',
+      external: false
+    },
+    {
+      triggers: ['bigboote', 'bigbooté', 'bigbootay', 'whorfin', 'lectroid', 'planet 10', 'grover', 'monkey boy', 'monkey-boy'],
+      ch: 'hub-ch-wkrp',
+      source: 'LECTROID WATCHLIST',
+      title: 'Red vs. Black Lectroid Field Identification Guide',
+      sub: 'Grover\'s Mill, NJ ↔ Planet 10 · Note: It\'s pronounced BIG-BOO-TAY! (TAY! TAY!)',
+      url: '/dimension-8/#lectroids',
+      external: false
+    },
+    {
+      triggers: ['watermelon'],
+      ch: 'hub-ch-wkrp',
+      source: 'BANZAI LAB NOTE #42',
+      title: 'Why Is There a Watermelon There?',
+      sub: 'Official Institute disposition: I\'ll tell you later.',
+      url: '/dimension-8/#watermelon',
+      external: false
+    },
+    {
+      triggers: ['hong kong cavaliers', 'buckaroo', 'banzai', 'perfect tommy', 'penny priddy', 'rawhide'],
+      ch: 'hub-ch-concerts',
+      source: 'Concerts · 1984-08-15',
+      title: 'Buckaroo Banzai & The Hong Kong Cavaliers',
+      sub: 'Artie\'s Artery · New Jersey · Unconfirmed bootleg — still waiting for the tour.',
+      url: '/dimension-8/#cavaliers',
+      external: false
+    },
+    {
+      triggers: ['blue blaze', 'irregulars'],
+      ch: 'hub-ch-hub',
+      source: 'BLUE BLAZE IRREGULARS',
+      title: 'Field Station Credential — Ellenboro, NC Outpost',
+      sub: 'No matter where you go, there you are.',
+      url: '/dimension-8/#irregulars',
+      external: false
+    }
+  ];
+
   function esc(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -326,6 +375,12 @@ permalink: /ochenas/index.html
       var okScope = activeScope === 'all' || item.scope === activeScope;
       return okScope && item.hay.indexOf(q) !== -1;
     });
+    if (q.length >= 4) {
+      var secretHits = secretItems.filter(function (s) {
+        return s.triggers.some(function (t) { return q.indexOf(t) !== -1 || t.indexOf(q) !== -1; });
+      });
+      if (secretHits.length) hits = secretHits.concat(hits);
+    }
     box.hidden = false;
     if (!hits.length) {
       box.innerHTML = '<div class="ds-mono ds-muted" style="font-size:0.78rem;">No matches' + (activeScope !== 'all' ? ' in ' + esc(activeScope) : '') + ' for &ldquo;' + esc(raw.trim()) + '&rdquo;.</div>';
