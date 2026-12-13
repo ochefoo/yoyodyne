@@ -15,7 +15,7 @@ Store images for the project under:
 `hub` (Warm Chalk) · `wkrp` (`#FF7A1A`) · `concerts` (`#A855F7`) · `werkstatt` (`#3B82F6`) · `coachwright` (Deep Hickory) · `campsilvia` (Appalachian Pine)
 
 ### Bi-Directional Journal Linking
-Any Journal entry in `src/sites/ochenas/journal/*.md` with `project: <your-slug>` in its frontmatter will automatically appear in the **Decision Log & Related Journal Notes** section at the bottom of this project page—and will link back up to this project page.
+Any Journal entry in `src/sites/ochenas/journal/*.md` with `<your-slug>` listed under `projects: [...]` (or `project: <your-slug>`) in its frontmatter will automatically appear in the **Decision Log & Related Journal Notes** section at the bottom of this project page—and will link back up to this project page.
 
 ---
 

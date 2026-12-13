@@ -148,11 +148,15 @@ permalink: /ochenas/index.html
       <div class="grid-3">
         {% set latestPosts = collections.ochenasJournal | reverse %}
         {% for post in latestPosts.slice(0, 3) %}
-          {% set catName = post.data.category or "Digital" %}
+          {% set postPillars = post | getPillars %}
           <a href="/journal/{{ post.fileSlug }}/" class="ds-card ds-surface-alt hub-journal-card" style="padding:1rem;">
             <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
-                <span class="ds-badge hub-cat-{{ catName | lower }}">{{ catName }}</span>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.45rem; margin-bottom:0.5rem;">
+                <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+                  {% for pp in postPillars %}
+                    <span class="ds-badge hub-cat-{{ pp | lower }}">{{ pp }}</span>
+                  {% endfor %}
+                </div>
                 <span class="ds-mono ds-muted" style="font-size:0.72rem;">{{ post.data.dateString }}</span>
               </div>
               <h3 class="ds-display" style="font-size:1.05rem; margin:0 0 0.35rem;">{{ post.data.title }}</h3>
@@ -169,7 +173,7 @@ permalink: /ochenas/index.html
 <script id="hub-search-wkrp" type="application/json">[{% for s in wkrp.songs %}{"t":{{ (s.title or "(Unidentified Track)") | dump | safe }},"a":{{ (s.artist or "") | dump | safe }},"e":{{ (s.season_episode or "") | dump | safe }},"ep":{{ (s.episode_title or "") | dump | safe }},"sc":{{ (s.scene_context or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 <script id="hub-search-concerts" type="application/json">[{% for s in concerts.shows %}{"id":{{ s.id | dump | safe }},"d":{{ s.date | dump | safe }},"h":{{ s.headliner | dump | safe }},"o":{{ (s.openersRaw or "") | dump | safe }},"v":{{ (s.venue or "") | dump | safe }},"c":{{ (s.cityState or "") | dump | safe }},"f":{{ (s.festival or "") | dump | safe }},"tr":{{ (s.tour or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 <script id="hub-search-werkstatt" type="application/json">{{ werkstattBom | dump | safe }}</script>
-<script id="hub-search-journal" type="application/json">[{% for p in collections.ochenasJournal %}{"slug":{{ p.fileSlug | dump | safe }},"t":{{ (p.data.title or "") | dump | safe }},"cat":{{ (p.data.category or "Journal") | dump | safe }},"d":{{ (p.data.dateString or "") | dump | safe }},"s":{{ (p.data.summary or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
+<script id="hub-search-journal" type="application/json">[{% for p in collections.ochenasJournal %}{"slug":{{ p.fileSlug | dump | safe }},"t":{{ (p.data.title or "") | dump | safe }},"cat":{{ ((p | getPillars) | join(" · ")) | dump | safe }},"d":{{ (p.data.dateString or "") | dump | safe }},"s":{{ (p.data.summary or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 <script id="hub-search-projects" type="application/json">[{% for pr in collections.ochenasProjects %}{"slug":{{ pr.fileSlug | dump | safe }},"t":{{ (pr.data.title or "") | dump | safe }},"dom":{{ (pr.data.domainLabel or "Project") | dump | safe }},"ch":{{ ("hub-ch-" + (pr.data.channel or "hub")) | dump | safe }},"s":{{ (pr.data.summary or "") | dump | safe }},"p":{{ ((pr.data.pillars or []) | join(' ')) | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 <script id="hub-search-work" type="application/json">[{% for w in collections.ochenasWork %}{"slug":{{ w.fileSlug | dump | safe }},"t":{{ (w.data.title or "") | dump | safe }},"co":{{ (w.data.company or "") | dump | safe }},"era":{{ (w.data.era or "") | dump | safe }},"m":{{ (w.data.metricBadge or "") | dump | safe }},"s":{{ (w.data.summary or "") | dump | safe }},"p":{{ ((w.data.pillars or []) | join(' ')) | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
 

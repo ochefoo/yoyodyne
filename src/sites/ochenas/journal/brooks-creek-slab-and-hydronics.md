@@ -2,9 +2,14 @@
 title: "Modeling the 40×50 Monolithic Slab & Hydronic Layers Before Pouring a Yard"
 date: 2026-12-10
 dateString: "2026-12-10"
-category: Property
+pillars:
+  - Property
+  - Physical
+  - Digital
 pinned: true
-project: werkstatt-3d
+projects:
+  - werkstatt-3d
+  - camp-silvia
 thumb: /assets/images/ochenas/projects/werkstatt-thumb.svg
 hero: /assets/images/ochenas/projects/werkstatt-detail-slab.svg
 heroCaption: "Monolithic slab + 2-inch XPS thermal break + PEX-A hydronic layer stack modeled prior to excavation."

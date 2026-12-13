@@ -66,7 +66,7 @@ permalink: /ochenas/journal/index.html
       <div>
         <h1 class="ds-display" style="font-size:clamp(1.75rem,3.4vw,2.5rem); margin:0.15rem 0 0.45rem;">Journal &amp; Workbench</h1>
         <p class="ds-muted" style="margin:0; max-width:68ch;">
-          What I'm actively thinking through, testing, and building right now—captured while ideas and trade-offs are fresh across <strong>Property, Physical, Digital, and Human</strong> work. When a topic matures, the decisions distill into tight, dedicated builds on <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">Projects →</a>
+          What I'm actively thinking through, testing, and building right now—captured while ideas and trade-offs are fresh across any combination of <strong>Property, Physical, Digital, and Human</strong> work. When a topic matures, the decisions distill into tight, dedicated builds on <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">Projects →</a>
         </p>
       </div>
       <!-- Unified Compact Search & Filter Toolbar (Aligned with Overview, Work, and Projects) -->
@@ -96,7 +96,8 @@ permalink: /ochenas/journal/index.html
 
         <div class="hub-workbench-grid">
           <!-- 1 Pinned Editorial Feature -->
-          {% set pinCat = pinnedPost.data.category or "Digital" %}
+          {% set pinPillars = pinnedPost | getPillars %}
+          {% set pinProjects = pinnedPost | getProjects %}
           <a href="/journal/{{ pinnedPost.fileSlug }}/" class="hub-pinned-card">
             {% if pinnedPost.data.thumb %}
               <div class="hub-pinned-thumb">
@@ -106,8 +107,10 @@ permalink: /ochenas/journal/index.html
             <div style="padding:1.25rem 1.35rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.9rem; flex:1;">
               <div>
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem;">
-                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
-                    <span class="ds-badge hub-cat-{{ pinCat | lower }}">{{ pinCat }}</span>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem;">
+                    {% for pp in pinPillars %}
+                      <span class="ds-badge hub-cat-{{ pp | lower }}">{{ pp }}</span>
+                    {% endfor %}
                     <span class="ds-badge">Featured Focus</span>
                   </div>
                   <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ pinnedPost.data.dateString }}</span>
@@ -118,7 +121,9 @@ permalink: /ochenas/journal/index.html
                 {% endif %}
               </div>
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.75rem; border-top:1px solid var(--ds-border); font-size:0.76rem;" class="ds-mono">
-                {% if pinnedPost.data.relatedLabel %}
+                {% if pinProjects.length %}
+                  <span class="ds-muted">{{ pinProjects.length }} connected {{ "project" if pinProjects.length == 1 else "projects" }}</span>
+                {% elif pinnedPost.data.relatedLabel %}
                   <span class="ds-muted">Project: {{ pinnedPost.data.relatedLabel }}</span>
                 {% else %}
                   <span class="ds-muted">Workbench Spotlight</span>
@@ -131,12 +136,14 @@ permalink: /ochenas/journal/index.html
           <!-- 2 Dynamic Most-Recent Entries -->
           <div class="hub-workbench-stack">
             {% for post in recentPosts %}
-              {% set catName = post.data.category or "Digital" %}
+              {% set postPillars = post | getPillars %}
               <a href="/journal/{{ post.fileSlug }}/" class="ds-card hub-journal-card" style="padding:1.15rem 1.25rem; flex:1;">
                 <div>
-                  <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem;">
-                    <div style="display:flex; align-items:center; gap:0.4rem;">
-                      <span class="ds-badge hub-cat-{{ catName | lower }}">{{ catName }}</span>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem;">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem;">
+                      {% for pp in postPillars %}
+                        <span class="ds-badge hub-cat-{{ pp | lower }}">{{ pp }}</span>
+                      {% endfor %}
                       <span class="ds-mono ds-muted" style="font-size:0.7rem;">RECENT</span>
                     </div>
                     <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ post.data.dateString }}</span>
@@ -147,7 +154,7 @@ permalink: /ochenas/journal/index.html
                   {% endif %}
                 </div>
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.7rem; border-top:1px solid var(--ds-border); font-size:0.75rem;" class="ds-mono">
-                  <span class="ds-muted">{{ post.data.relatedLabel or catName }}</span>
+                  <span class="ds-muted">{{ post.data.relatedLabel or (postPillars | join(" · ")) }}</span>
                   <span style="color:#EDE4D3; font-weight:600;">Read →</span>
                 </div>
               </a>
@@ -157,7 +164,7 @@ permalink: /ochenas/journal/index.html
       </div>
     {% endif %}
 
-    <!-- Lower Section: 2x2 Pillar Quadrant Browser -->
+    <!-- Lower Section: Cross-Listed 2x2 Pillar Quadrant Browser (5 per quadrant cap on All) -->
     <div style="display:flex; flex-direction:column; gap:0.85rem;">
       <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.5rem;">
         <div>
@@ -173,7 +180,7 @@ permalink: /ochenas/journal/index.html
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
               <div style="display:flex; align-items:center; gap:0.55rem;">
                 <span class="ds-badge hub-cat-{{ pillar.key | lower }}">{{ pillar.key }}</span>
-                <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ pPosts.length }} {{ "entry" if pPosts.length == 1 else "entries" }}</span>
+                <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ pPosts.length }} {{ "note" if pPosts.length == 1 else "notes" }}</span>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:0.55rem; font-size:0.74rem;" class="ds-mono">
                 {% for lnk in pillar.links %}
@@ -187,7 +194,16 @@ permalink: /ochenas/journal/index.html
             <div class="hub-pillar-entry-list">
               {% if pPosts.length %}
                 {% for post in pPosts %}
-                  <a href="/journal/{{ post.fileSlug }}/" class="hub-pillar-entry">
+                  {% set postPillars = post | getPillars %}
+                  {% set postProjects = post | getProjects %}
+                  <a
+                    href="/journal/{{ post.fileSlug }}/"
+                    class="hub-pillar-entry"
+                    data-slug="{{ post.fileSlug }}"
+                    data-quad-idx="{{ loop.index0 }}"
+                    data-pillars="{{ postPillars | join(' ') }}"
+                    data-projects="{{ postProjects | join(' ') }}"
+                  >
                     <div style="display:flex; align-items:baseline; justify-content:space-between; gap:0.5rem;">
                       <strong class="ds-display" style="font-size:1.02rem; line-height:1.25;">{{ post.data.title }}</strong>
                       <span class="ds-mono ds-muted" style="font-size:0.72rem; white-space:nowrap;">{{ post.data.dateString }}</span>
@@ -195,12 +211,30 @@ permalink: /ochenas/journal/index.html
                     {% if post.data.summary %}
                       <span class="ds-muted" style="font-size:0.83rem;">{{ post.data.summary }}</span>
                     {% endif %}
+                    {% if postPillars.length > 1 %}
+                      <div style="display:flex; flex-wrap:wrap; gap:0.3rem; margin-top:0.2rem;">
+                        {% for pp in postPillars %}
+                          <span class="ds-badge hub-cat-{{ pp | lower }}" style="font-size:0.64rem; padding:0.12rem 0.45rem;">{{ pp }}</span>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
                   </a>
                 {% endfor %}
               {% else %}
                 <div class="ds-mono ds-muted" style="font-size:0.78rem; padding:0.65rem 0;">No entries logged under {{ pillar.key }} yet.</div>
               {% endif %}
             </div>
+
+            {% if pPosts.length > 5 %}
+              <button
+                type="button"
+                class="ds-btn-secondary hub-quad-more"
+                data-expand-cat="{{ pillar.key }}"
+                style="align-self:flex-start; padding:0.32rem 0.72rem; font-size:0.74rem;"
+              >
+                Show all {{ pPosts.length }} {{ pillar.key }} notes →
+              </button>
+            {% endif %}
           </section>
         {% endfor %}
       </div>
@@ -215,8 +249,10 @@ permalink: /ochenas/journal/index.html
 
 <script>
 (function () {
+  var QUAD_CAP = 5;
   var buttons = Array.prototype.slice.call(document.querySelectorAll('#journal-filters button'));
   var quadrants = Array.prototype.slice.call(document.querySelectorAll('#journal-quadrants .hub-pillar-quadrant'));
+  var expandBtns = Array.prototype.slice.call(document.querySelectorAll('[data-expand-cat]'));
   var workbenchEl = document.getElementById('journal-workbench');
   var searchInp = document.getElementById('journal-search-input');
   var searchClr = document.getElementById('journal-search-clear');
@@ -231,23 +267,40 @@ permalink: /ochenas/journal/index.html
     var isFiltered = activeCat !== 'All' || !!q;
     if (workbenchEl) workbenchEl.style.display = isFiltered ? 'none' : '';
 
-    var totalShown = 0;
+    var uniqueSlugs = {};
     var visibleQuads = [];
+
     quadrants.forEach(function (quad) {
       var p = quad.getAttribute('data-pillar');
       var okP = activeCat === 'All' || p === activeCat;
       var entries = Array.prototype.slice.call(quad.querySelectorAll('.hub-pillar-entry'));
+      var moreBtn = quad.querySelector('.hub-quad-more');
       var matchedInQuad = 0;
+
       entries.forEach(function (entry) {
-        var hay = (entry.textContent || '').toLowerCase() + ' ' + p.toLowerCase();
-        var okEntry = okP && (!q || hay.indexOf(q) !== -1);
-        entry.style.display = okEntry ? '' : 'none';
-        if (okEntry) matchedInQuad++;
+        var idx = parseInt(entry.getAttribute('data-quad-idx') || '0', 10);
+        var hay = (
+          (entry.textContent || '') + ' ' +
+          (entry.getAttribute('data-pillars') || '') + ' ' +
+          (entry.getAttribute('data-projects') || '') + ' ' + p
+        ).toLowerCase();
+        var okMatch = okP && (!q || hay.indexOf(q) !== -1);
+        if (okMatch) {
+          matchedInQuad++;
+          var slug = entry.getAttribute('data-slug') || entry.getAttribute('href');
+          if (slug) uniqueSlugs[slug] = true;
+        }
+        var withinCap = isFiltered || idx < QUAD_CAP;
+        entry.style.display = (okMatch && withinCap) ? '' : 'none';
       });
+
+      if (moreBtn) {
+        moreBtn.style.display = (!isFiltered && entries.length > QUAD_CAP) ? '' : 'none';
+      }
+
       var showQuad = okP && (!q || matchedInQuad > 0);
       quad.style.display = showQuad ? '' : 'none';
       if (showQuad) visibleQuads.push(quad);
-      totalShown += matchedInQuad;
     });
 
     quadrants.forEach(function (quad) {
@@ -256,9 +309,11 @@ permalink: /ochenas/journal/index.html
     buttons.forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-cat') === activeCat);
     });
-    if (emptyEl) emptyEl.hidden = totalShown > 0 || (!q && activeCat === 'All');
+
+    var uniqueCount = Object.keys(uniqueSlugs).length;
+    if (emptyEl) emptyEl.hidden = uniqueCount > 0 || !isFiltered;
     if (stamp) {
-      var parts = [totalShown + (totalShown === 1 ? ' FIELD NOTE' : ' FIELD NOTES')];
+      var parts = [uniqueCount + (uniqueCount === 1 ? ' FIELD NOTE' : ' FIELD NOTES')];
       parts.push(activeCat === 'All' ? '4 PILLARS' : activeCat.toUpperCase());
       if (q) parts.push('"' + q.toUpperCase() + '"');
       stamp.textContent = parts.join(' · ');
@@ -268,6 +323,12 @@ permalink: /ochenas/journal/index.html
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
       activeCat = b.getAttribute('data-cat') || 'All';
+      applyFilters();
+    });
+  });
+  expandBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeCat = btn.getAttribute('data-expand-cat') || 'All';
       applyFilters();
     });
   });
@@ -288,9 +349,7 @@ permalink: /ochenas/journal/index.html
   }
 
   var initCat = new URLSearchParams(window.location.search).get('category');
-  if (initCat) {
-    activeCat = initCat;
-    applyFilters();
-  }
+  if (initCat) activeCat = initCat;
+  applyFilters();
 })();
 </script>

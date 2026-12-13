@@ -121,11 +121,13 @@ layout: base.njk
         </div>
         <div class="hub-pillar-entry-list">
           {% for note in relatedNotes %}
-            {% set noteCat = note.data.category or "Digital" %}
+            {% set notePillars = note | getPillars %}
             <a href="/journal/{{ note.fileSlug }}/" class="hub-pillar-entry">
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
-                <div style="display:flex; align-items:center; gap:0.5rem;">
-                  <span class="ds-badge hub-cat-{{ noteCat | lower }}">{{ noteCat }}</span>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                  {% for np in notePillars %}
+                    <span class="ds-badge hub-cat-{{ np | lower }}">{{ np }}</span>
+                  {% endfor %}
                   <strong class="ds-display" style="font-size:1.05rem;">{{ note.data.title }}</strong>
                 </div>
                 <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ note.data.dateString }}</span>

@@ -24,15 +24,42 @@ export default function (eleventyConfig) {
     });
   });
 
-  // Collection helpers for Journal <-> Project bi-directional linking
+  const normalizePillars = (itemOrData) => {
+    const d = itemOrData?.data || itemOrData || {};
+    if (Array.isArray(d.pillars) && d.pillars.length) {
+      return d.pillars.filter(Boolean);
+    }
+    if (typeof d.category === "string" && d.category.trim()) {
+      return [d.category.trim()];
+    }
+    return ["Digital"];
+  };
+
+  const normalizeProjects = (itemOrData) => {
+    const d = itemOrData?.data || itemOrData || {};
+    const out = [];
+    if (Array.isArray(d.projects)) {
+      d.projects.forEach((p) => { if (p) out.push(String(p).trim()); });
+    }
+    if (typeof d.project === "string" && d.project.trim()) {
+      const single = d.project.trim();
+      if (!out.includes(single)) out.push(single);
+    }
+    return out;
+  };
+
+  // Collection helpers for multi-pillar & multi-project Journal <-> Project linking
+  eleventyConfig.addFilter("getPillars", (itemOrData) => normalizePillars(itemOrData));
+  eleventyConfig.addFilter("getProjects", (itemOrData) => normalizeProjects(itemOrData));
+
   eleventyConfig.addFilter("byProject", function (items, projectSlug) {
     if (!Array.isArray(items) || !projectSlug) return [];
-    return items.filter((item) => item?.data?.project === projectSlug);
+    return items.filter((item) => normalizeProjects(item).includes(projectSlug));
   });
 
   eleventyConfig.addFilter("byCategory", function (items, category) {
     if (!Array.isArray(items) || !category) return [];
-    return items.filter((item) => (item?.data?.category || "Digital") === category);
+    return items.filter((item) => normalizePillars(item).includes(category));
   });
 
   const escAttr = (str) =>

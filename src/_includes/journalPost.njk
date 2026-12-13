@@ -1,36 +1,54 @@
 ---
 layout: base.njk
 ---
-{%- set catLower = (category or "Digital") | lower -%}
-{%- set parentProject = null -%}
-{%- if project and collections.ochenasProjects -%}
-  {%- for proj in collections.ochenasProjects -%}
-    {%- if proj.fileSlug == project -%}{%- set parentProject = proj -%}{%- endif -%}
+{%- set entryPillars = ({ pillars: pillars, category: category }) | getPillars -%}
+{%- set linkedSlugs = ({ projects: projects, project: project }) | getProjects -%}
+{%- set linkedProjects = [] -%}
+{%- if linkedSlugs.length and collections.ochenasProjects -%}
+  {%- for slug in linkedSlugs -%}
+    {%- for proj in collections.ochenasProjects -%}
+      {%- if proj.fileSlug == slug -%}
+        {%- set linkedProjects = (linkedProjects.push(proj), linkedProjects) -%}
+      {%- endif -%}
+    {%- endfor -%}
   {%- endfor -%}
 {%- endif -%}
-<section class="hub-page">
-  <div class="container" style="display:flex; flex-direction:column; gap:1.25rem;">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-      <a href="/journal/" class="ds-btn-secondary">← Back to Journal</a>
-      {% if parentProject %}
-        <a href="/projects/{{ parentProject.fileSlug }}/" class="ds-btn-secondary">Parent Project: {{ parentProject.data.title }} →</a>
-      {% endif %}
-    </div>
 
-    <article class="ds-card hub-hero-card" style="max-width:56rem;">
+<section class="hub-page">
+  <div class="container" style="display:flex; flex-direction:column; gap:1.5rem; max-width:58rem;">
+    <article class="ds-card hub-hero-card">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.55rem;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
-          <span class="ds-badge hub-cat-{{ catLower }}">{{ category or "Journal" }}</span>
+
+      <!-- Unified Top Metadata Bar (Matches Work & Project pages) -->
+      <div class="hub-card-top-row">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+          {% for p in entryPillars %}
+            <span class="ds-badge hub-cat-{{ p | lower }}">{{ p }}</span>
+          {% endfor %}
           {% if pinned %}<span class="ds-badge">Pinned Focus</span>{% endif %}
         </div>
-        {% if dateString %}<span class="ds-mono ds-muted" style="font-size:0.78rem;">{{ dateString }}</span>{% endif %}
+        <div class="hub-card-meta-right ds-mono">
+          {% if dateString %}<div style="color:#EDE4D3; font-size:0.76rem; font-weight:600;">{{ dateString }}</div>{% endif %}
+          <div class="ds-muted" style="font-size:0.71rem; text-transform:uppercase;">
+            Field Note{% if linkedProjects.length %} · {{ linkedProjects.length }} {{ "Project" if linkedProjects.length == 1 else "Projects" }}{% endif %}
+          </div>
+        </div>
       </div>
 
-      <h1 class="ds-display" style="font-size:clamp(1.7rem,3.4vw,2.45rem); margin:0.2rem 0 0;">{{ title }}</h1>
-      {% if summary %}
-        <p class="ds-muted" style="font-size:1.02rem; margin:0; max-width:66ch;">{{ summary }}</p>
-      {% endif %}
+      <div>
+        <h1 class="ds-display" style="font-size:clamp(1.75rem,3.5vw,2.5rem); margin:0.1rem 0 0.5rem;">{{ title }}</h1>
+        {% if summary %}
+          <p style="font-size:1.02rem; color:#EDE4D3; max-width:68ch; margin:0;">{{ summary }}</p>
+        {% endif %}
+        {% if linkedProjects.length %}
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem; margin-top:0.85rem;">
+            <span class="ds-mono ds-muted" style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em;">Connected Projects:</span>
+            {% for proj in linkedProjects %}
+              <a href="/projects/{{ proj.fileSlug }}/" class="ds-btn-secondary" style="padding:0.28rem 0.68rem; font-size:0.76rem;">{{ proj.data.title }} →</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
 
       {% if hero %}
         <figure class="hub-project-hero">
@@ -39,23 +57,56 @@ layout: base.njk
         </figure>
       {% endif %}
 
-      <div id="hub-journal-body" class="hub-prose hub-case-prose" style="padding-top:1.15rem; border-top:1px solid var(--ds-border);">
+      <div id="hub-journal-body" class="hub-prose hub-case-prose" style="padding-top:1.25rem; border-top:1px solid var(--ds-border);">
         {{ content | safe }}
       </div>
 
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:1rem; border-top:1px solid var(--ds-border); font-size:0.8rem;" class="ds-mono">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:1.15rem; border-top:1px solid var(--ds-border); font-size:0.8rem;" class="ds-mono">
+        <a href="/journal/" style="color:#EDE4D3; text-decoration:none;">← Back to Journal</a>
         <div style="display:flex; flex-wrap:wrap; gap:1rem;">
-          {% if parentProject %}
-            <span>Distilled into: <a href="/projects/{{ parentProject.fileSlug }}/" style="color:#EDE4D3; text-underline-offset:3px;">{{ parentProject.data.title }} →</a></span>
+          {% if linkedProjects.length %}
+            {% for proj in linkedProjects %}
+              <a href="/projects/{{ proj.fileSlug }}/" style="color:#EDE4D3; text-underline-offset:3px;">{{ proj.data.title }} →</a>
+            {% endfor %}
           {% elif relatedUrl %}
-            <span>Related: <a href="{{ relatedUrl }}" style="color:#EDE4D3; text-underline-offset:3px;">{{ relatedLabel or relatedUrl }}</a></span>
+            <a href="{{ relatedUrl }}" style="color:#EDE4D3; text-underline-offset:3px;">{{ relatedLabel or relatedUrl }} →</a>
           {% else %}
-            <span class="ds-muted">Filed under {{ category or "Journal" }}</span>
+            <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">Explore Projects →</a>
           {% endif %}
         </div>
-        <a href="/journal/" style="color:#EDE4D3; text-decoration:none;">All Journal Entries →</a>
       </div>
     </article>
+
+    {% set allEntries = collections.ochenasJournal | reverse %}
+    {% set prevEntry = null %}
+    {% set nextEntry = null %}
+    {% for item in allEntries %}
+      {% if item.url == page.url %}
+        {% if loop.index0 > 0 %}{% set prevEntry = allEntries[loop.index0 - 1] %}{% endif %}
+        {% if loop.index < allEntries.length %}{% set nextEntry = allEntries[loop.index0 + 1] %}{% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if prevEntry or nextEntry %}
+      <nav class="grid-2" aria-label="Adjacent journal entries">
+        {% if prevEntry %}
+          <a href="/journal/{{ prevEntry.fileSlug }}/" class="ds-card hub-journal-card" style="padding:1rem 1.15rem;">
+            <span class="hub-stamp">← NEWER FIELD NOTE</span>
+            <strong class="ds-display" style="font-size:1.05rem;">{{ prevEntry.data.title }}</strong>
+            <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ (prevEntry | getPillars) | join(" · ") }}{% if prevEntry.data.dateString %} · {{ prevEntry.data.dateString }}{% endif %}</span>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+        {% if nextEntry %}
+          <a href="/journal/{{ nextEntry.fileSlug }}/" class="ds-card hub-journal-card" style="padding:1rem 1.15rem; text-align:right; align-items:flex-end;">
+            <span class="hub-stamp">OLDER FIELD NOTE →</span>
+            <strong class="ds-display" style="font-size:1.05rem;">{{ nextEntry.data.title }}</strong>
+            <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ (nextEntry | getPillars) | join(" · ") }}{% if nextEntry.data.dateString %} · {{ nextEntry.data.dateString }}{% endif %}</span>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
   </div>
 </section>
 

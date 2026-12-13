@@ -2,8 +2,10 @@
 title: "Outfitting the Mobile Diagnostics Kit for Coachwright RV"
 date: 2026-11-08
 dateString: "2026-11-08"
-category: Physical
-project: coachwright-rv
+pillars:
+  - Physical
+projects:
+  - coachwright-rv
 thumb: /assets/images/ochenas/projects/coachwright-thumb.svg
 hero: /assets/images/ochenas/projects/coachwright-detail-kit.svg
 heroCaption: "Standardized electrical, plumbing, and high-frequency spares loadout for first-visit mobile repairs."

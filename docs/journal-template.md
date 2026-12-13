@@ -1,6 +1,6 @@
 # Journal Entry Template (`src/sites/ochenas/journal/<slug>.md`)
 
-Use Journal entries for fresh brain-dumps, option comparisons, trade-off logs, and in-progress updates while ideas are hot. As notes stack up around a topic, condense them into a dedicated project page under `src/sites/ochenas/projects/<project-slug>.md` and point these entries at it via `project: <project-slug>`.
+Use Journal entries for fresh brain-dumps, option comparisons, trade-off logs, and in-progress updates while ideas are hot. Each entry can be tagged with **any combination** of `Property`, `Physical`, `Digital`, and `Human`, and can connect to **zero, one, or multiple** distilled project pages via `projects: [...]`.
 
 Copy everything below the horizontal rule into:
 `src/sites/ochenas/journal/<your-slug>.md`
@@ -12,13 +12,17 @@ Copy everything below the horizontal rule into:
 title: "Working Title of the Field Note or Decision"
 date: 2026-12-13
 dateString: "2026-12-13"
-category: Property              # Property | Physical | Digital | Human
+pillars:                        # Any combination of Property | Physical | Digital | Human
+  - Property
+  - Physical
 pinned: false                   # Set true to feature in the top editorial spotlight on /journal/
-project: werkstatt-3d           # Optional slug matching src/sites/ochenas/projects/<slug>.md
+projects:                       # Optional list of project slugs from src/sites/ochenas/projects/*.md
+  - werkstatt-3d
+  - camp-silvia
 thumb: /assets/images/ochenas/projects/werkstatt-thumb.svg
 hero: ""                        # Optional hero photo at top of this journal entry
 heroCaption: ""
-summary: "One-sentence summary shown on /journal/ cards and in the linked Project decision log."
+summary: "One-sentence summary shown on /journal/ cards and in linked Project decision logs."
 relatedLabel: "werkstatt.ochenas.com"
 relatedUrl: "https://werkstatt.ochenas.com/"
 ---
