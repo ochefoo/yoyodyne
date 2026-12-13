@@ -5,7 +5,7 @@
   "brandMonogram": "JO",
   "layout": "base.njk",
   "nav": [
-    { "label": "Home", "href": "/" },
+    { "label": "Overview", "href": "/" },
     { "label": "Work", "href": "/work/" },
     { "label": "Projects", "href": "/projects/" },
     { "label": "Journal", "href": "/journal/" },

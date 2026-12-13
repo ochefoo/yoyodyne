@@ -3,15 +3,11 @@
   "siteKey": "ochenas",
   "subdomainKey": "concerts",
   "siteTitle": "Ochenas // Concert Archive",
-  "brandMonogram": "CA",
+  "brandMonogram": "JO",
   "domain": "concerts.ochenas.com",
   "ctaLabel": "All Shows →",
   "ctaHref": "/shows/",
   "nav": [
-    {
-      "label": "← Ochenas Hub",
-      "href": "https://ochenas.com"
-    },
     {
       "label": "Overview",
       "href": "/"

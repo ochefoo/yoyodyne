@@ -3,12 +3,12 @@
 <header class="site-header ochenas-header" data-channel="{{ activeChannel }}">
   <div class="header-inner ochenas-header__top">
     <div class="ochenas-identity">
-      <a href="https://ochenas.com/" class="brand-lockup ochenas-hub-link"><span class="brand-mark">{{ brandMonogram or "O" }}</span><span class="ds-display" style="font-weight:700;font-size:1rem;">ochenas.com</span></a>
+      <a href="https://ochenas.com/" class="brand-lockup ochenas-hub-link" title="ochenas.com Home" aria-label="ochenas.com Home"><span class="brand-mark">JO</span><span class="ds-display" style="font-weight:700;font-size:1rem;">ochenas.com</span></a>
       <nav class="ochenas-crumb ds-mono" aria-label="Current location">{%- for s in ochenasSubdomains -%}{%- if s.domain == domain and s.domain != "ochenas.com" -%}<span class="ochenas-sep">/</span><a href="/" class="ochenas-crumb__sub">{{ s.short }}</a>{%- endif -%}{%- endfor -%}{%- if title and title != siteTitle -%}<span class="ochenas-sep">/</span><span class="ochenas-crumb__page" aria-current="location">{{ title }}</span>{%- endif -%}</nav>
       <span class="ochenas-melon" data-melon hidden title="Don't ask. I'll tell you later.">🍉</span>
     </div>
     <div class="ochenas-right">
-      <nav class="nav-links ochenas-switcher" aria-label="Ochenas Subdomains">{%- for s in ochenasSubdomains -%}<a href="{{ s.url }}" data-ch="{{ s.short }}" class="ochenas-pill{% if s.domain == domain %} is-active{% endif %}"{% if s.domain == domain %} aria-current="page"{% endif %}><span class="ochenas-pill__dot" aria-hidden="true"></span>{{ s.label }}</a>{%- endfor -%}</nav>
+      <nav class="nav-links ochenas-switcher" aria-label="Ochenas Subdomains">{%- for s in ochenasSubdomains -%}{%- if s.short != "hub" -%}<a href="{{ s.url }}" data-ch="{{ s.short }}" class="ochenas-pill{% if s.domain == domain %} is-active{% endif %}"{% if s.domain == domain %} aria-current="page"{% endif %}><span class="ochenas-pill__dot" aria-hidden="true"></span>{{ s.label }}</a>{%- endif -%}{%- endfor -%}</nav>
       <button type="button" class="d8-btn ds-mono" data-d8-trigger title="Engage Oscillation Overthruster (or type 8th)">D8</button>
     </div>
   </div>
