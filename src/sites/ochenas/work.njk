@@ -6,21 +6,18 @@ permalink: /ochenas/work/index.html
 {% set workCases = collections.ochenasWork | sort(false, false, "data.order") %}
 <section class="hub-page">
   <div class="container" style="display:flex; flex-direction:column; gap:1.6rem;">
-    <!-- Portfolio Hero -->
-    <div class="ds-card hub-hero-card">
+    <!-- Unified Compact Portfolio Hero -->
+    <div class="ds-card hub-hero-card hub-page-hero">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
         <span class="hub-stamp" id="work-count-stamp">{{ workCases.length }} CASE STUDIES · 2006 – 2025</span>
-        <button type="button" id="work-vault-relock" class="ds-btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.74rem;" hidden>Lock Session</button>
+        <button type="button" id="work-vault-relock" class="ds-btn-secondary" style="padding:0.24rem 0.6rem; font-size:0.72rem;" hidden>Lock Session</button>
       </div>
 
       <div>
-        <h1 class="ds-display" style="font-size:clamp(1.85rem,3.6vw,2.65rem); margin:0.25rem 0 0.5rem;">Selected Career Work</h1>
-        <p style="font-size:1.03rem; color:#EDE4D3; max-width:68ch; margin:0 0 0.55rem;">
-          Twenty-five years creating delightful unions of the physical &amp; digital — progressing naturally from hands-on Industrial &amp; Interaction Designer to Manager, Sprint Facilitator, and SVP-level Head of CX.
-        </p>
-        <p class="ds-muted" style="font-size:0.9rem; max-width:68ch; margin:0;">
-          These are my career case studies across financial services, big-box retail, industrial vehicles, and telecom. Overview cards are public; full deep-dive case studies &amp; internal artifacts unlock once per session with a shared passphrase. Looking for what I'm building independently today? <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">Explore active Yoyodyne builds &amp; ventures →</a>
+        <h1 class="ds-display hub-page-hero__title">Selected Career Work</h1>
+        <p class="ds-muted hub-page-hero__lead">
+          25 years uniting physical and digital design from IC to SVP-level CX. Full studies unlock once per session — or explore <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">active builds →</a>
         </p>
       </div>
 

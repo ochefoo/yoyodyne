@@ -866,10 +866,32 @@ a { color: inherit; }
   overflow: hidden;
   padding: 1.75rem;
 }
+[data-site="ochenas"]:not([data-subdomain]) .hub-hero-card.hub-page-hero {
+  padding: 1.25rem 1.5rem;
+  gap: 0.72rem;
+}
+@media (min-width: 760px) {
+  [data-site="ochenas"]:not([data-subdomain]) .hub-hero-card.hub-page-hero {
+    min-height: 11.75rem;
+  }
+}
 [data-site="ochenas"]:not([data-subdomain]) .hub-ribbon {
   display: flex;
   height: 4px;
   margin: -1.75rem -1.75rem 0.25rem -1.75rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-hero-card.hub-page-hero .hub-ribbon {
+  margin: -1.25rem -1.5rem 0 -1.5rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-page-hero__title {
+  font-size: clamp(1.65rem, 2.8vw, 2.1rem);
+  margin: 0 0 0.3rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-page-hero__lead {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  max-width: 72ch;
+  margin: 0;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-ribbon span:nth-child(1) { flex: 3; background: #EDE4D3; }
 [data-site="ochenas"]:not([data-subdomain]) .hub-ribbon span:nth-child(2) { flex: 1; background: #FF7A1A; }

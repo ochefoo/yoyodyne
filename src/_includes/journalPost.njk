@@ -30,7 +30,7 @@ layout: base.njk
         <div class="hub-card-meta-right ds-mono">
           {% if dateString %}<div style="color:#EDE4D3; font-size:0.76rem; font-weight:600;">{{ dateString }}</div>{% endif %}
           <div class="ds-muted" style="font-size:0.71rem; text-transform:uppercase;">
-            Field Note{% if linkedProjects.length %} · {{ linkedProjects.length }} {{ "Project" if linkedProjects.length == 1 else "Projects" }}{% endif %}
+            Journal Entry{% if linkedProjects.length %} · {{ linkedProjects.length }} {{ "Project" if linkedProjects.length == 1 else "Projects" }}{% endif %}
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@ layout: base.njk
       <nav class="grid-2" aria-label="Adjacent journal entries">
         {% if prevEntry %}
           <a href="/journal/{{ prevEntry.fileSlug }}/" class="ds-card hub-journal-card" style="padding:1rem 1.15rem;">
-            <span class="hub-stamp">← NEWER FIELD NOTE</span>
+            <span class="hub-stamp">← NEWER JOURNAL ENTRY</span>
             <strong class="ds-display" style="font-size:1.05rem;">{{ prevEntry.data.title }}</strong>
             <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ (prevEntry | getPillars) | join(" · ") }}{% if prevEntry.data.dateString %} · {{ prevEntry.data.dateString }}{% endif %}</span>
           </a>
@@ -100,7 +100,7 @@ layout: base.njk
         {% endif %}
         {% if nextEntry %}
           <a href="/journal/{{ nextEntry.fileSlug }}/" class="ds-card hub-journal-card" style="padding:1rem 1.15rem; text-align:right; align-items:flex-end;">
-            <span class="hub-stamp">OLDER FIELD NOTE →</span>
+            <span class="hub-stamp">OLDER JOURNAL ENTRY →</span>
             <strong class="ds-display" style="font-size:1.05rem;">{{ nextEntry.data.title }}</strong>
             <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ (nextEntry | getPillars) | join(" · ") }}{% if nextEntry.data.dateString %} · {{ nextEntry.data.dateString }}{% endif %}</span>
           </a>

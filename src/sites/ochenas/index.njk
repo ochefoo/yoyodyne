@@ -1,55 +1,49 @@
 ---
 title: Overview
-description: Personal hub for Jonathan Ochenas — cross-archive search, WKRP, Concerts, Werkstatt, and field journal.
+description: Personal hub for Jon Ochenas — cross-archive search, WKRP, Concerts, Werkstatt, and journal.
 permalink: /ochenas/index.html
 ---
 <section class="hub-page">
   <div class="container" style="display:flex; flex-direction:column; gap:1.75rem;">
-    <!-- Hero + Cross-Archive Omnisearch -->
-    <div class="ds-card hub-hero-card">
+    <!-- Unified Compact Hero + Cross-Archive Omnisearch -->
+    <div class="ds-card hub-hero-card hub-page-hero">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <span class="hub-stamp">ELLENBORO, NC · 6 CUSTOM DOMAINS</span>
+      </div>
       <div>
-        <h1 class="ds-display" style="font-size:clamp(2rem,4vw,3rem); margin:0.25rem 0 0.5rem;">Jonathan Ochenas</h1>
-        <p class="ds-muted" style="font-size:1.02rem; max-width:64ch; margin:0;">
-          Builder, archivist, and former design executive with 32 U.S. patents. Field notes, 40 years of concert stubs, 1970s radio history, and a 40'&times;50' steel workshop — all wired under one roof.
+        <h1 class="ds-display hub-page-hero__title">Jon Ochenas</h1>
+        <p class="ds-muted hub-page-hero__lead">
+          Builder, archivist, and former design executive with 32 U.S. patents — journal, 40 years of concert stubs, WKRP radio history, and a 40'&times;50' workshop under one roof.
         </p>
       </div>
 
-      <!-- Cross-Archive Omnisearch -->
-      <div class="hub-omni-wrap" style="display:flex; flex-direction:column; gap:0.55rem;">
-        <div class="hub-omni-box">
-          <span class="ds-mono" style="color:#EDE4D3; font-size:0.9rem;" aria-hidden="true">&#8981;</span>
+      <!-- Unified Compact Search & Filter Toolbar (Identical to Work, Projects, and Journal) -->
+      <div class="hub-toolbar">
+        <div id="hub-omni-scopes" class="hub-seg" role="group" aria-label="Filter search archive">
+          <button type="button" class="hub-seg__btn is-active" data-omni-scope="all">All</button>
+          <button type="button" class="hub-seg__btn" data-omni-scope="work">Work</button>
+          <button type="button" class="hub-seg__btn" data-omni-scope="projects">Projects</button>
+          <button type="button" class="hub-seg__btn" data-omni-scope="journal">Journal</button>
+          <button type="button" class="hub-seg__btn" data-omni-scope="concerts">Concerts</button>
+          <button type="button" class="hub-seg__btn" data-omni-scope="wkrp">WKRP</button>
+          <button type="button" class="hub-seg__btn" data-omni-scope="werkstatt">Werkstatt</button>
+        </div>
+        <div class="hub-search">
+          <span class="ds-mono ds-muted" style="font-size:0.82rem;" aria-hidden="true">&#8981;</span>
           <input
             id="hub-omni-input"
             type="search"
-            class="hub-omni-input"
-            placeholder="Search Work, Projects, Journal, Concerts, WKRP, Werkstatt..."
+            class="hub-search__input"
+            placeholder="Search all archives..."
             aria-label="Search across all ochenas.com archives"
             autocomplete="off"
           />
           <button type="button" id="hub-omni-clear" class="hub-search__clear" aria-label="Clear search" hidden>&times;</button>
           <span class="hub-omni-kbd">Ctrl K</span>
         </div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem 0.85rem;">
-          <div id="hub-omni-scopes" class="hub-seg" role="group" aria-label="Filter search archive">
-            <button type="button" class="hub-seg__btn is-active" data-omni-scope="all">All</button>
-            <button type="button" class="hub-seg__btn" data-omni-scope="work">Work</button>
-            <button type="button" class="hub-seg__btn" data-omni-scope="projects">Projects</button>
-            <button type="button" class="hub-seg__btn" data-omni-scope="journal">Journal</button>
-            <button type="button" class="hub-seg__btn" data-omni-scope="concerts">Concerts</button>
-            <button type="button" class="hub-seg__btn" data-omni-scope="wkrp">WKRP</button>
-            <button type="button" class="hub-seg__btn" data-omni-scope="werkstatt">Werkstatt</button>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; font-size:0.75rem;" class="ds-muted">
-            <span class="ds-mono">Try:</span>
-            <button type="button" class="hub-omni-chip" data-omni-q="Crown">Crown</button>
-            <button type="button" class="hub-omni-chip" data-omni-q="Hendrix">Hendrix</button>
-            <button type="button" class="hub-omni-chip" data-omni-q="Orange Peel">Orange Peel</button>
-            <button type="button" class="hub-omni-chip" data-omni-q="Slab">Slab</button>
-          </div>
-        </div>
-        <div id="hub-omni-results" class="hub-omni-results" hidden></div>
       </div>
+      <div id="hub-omni-results" class="hub-omni-results" hidden></div>
     </div>
 
     <!-- Channel-Matched Subdomain Portals -->
@@ -140,7 +134,7 @@ permalink: /ochenas/index.html
     <div class="ds-card" style="padding:1.5rem;">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
         <div>
-          <div class="hub-stamp">RECENT FIELD NOTES</div>
+          <div class="hub-stamp">RECENT JOURNAL</div>
           <h2 class="ds-display" style="font-size:1.35rem; margin:0.2rem 0 0;">Latest from the Journal</h2>
         </div>
         <a href="/journal/" class="ds-btn-secondary">All Journal Entries →</a>
@@ -162,7 +156,7 @@ permalink: /ochenas/index.html
               <h3 class="ds-display" style="font-size:1.05rem; margin:0 0 0.35rem;">{{ post.data.title }}</h3>
               {% if post.data.summary %}<p class="ds-muted" style="font-size:0.84rem; margin:0;">{{ post.data.summary }}</p>{% endif %}
             </div>
-            <span class="ds-mono" style="font-size:0.75rem; color:#EDE4D3; font-weight:600;">Read note →</span>
+            <span class="ds-mono" style="font-size:0.75rem; color:#EDE4D3; font-weight:600;">Read entry →</span>
           </a>
         {% endfor %}
       </div>

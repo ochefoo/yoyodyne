@@ -9,7 +9,7 @@ Copy everything below the horizontal rule into:
 
 ```markdown
 ---
-title: "Working Title of the Field Note or Decision"
+title: "Working Title of the Journal Entry or Decision"
 date: 2026-12-13
 dateString: "2026-12-13"
 pillars:                        # Any combination of Property | Physical | Digital | Human

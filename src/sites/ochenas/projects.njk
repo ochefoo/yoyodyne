@@ -6,16 +6,16 @@ permalink: /ochenas/projects/index.html
 {% set allProjects = collections.ochenasProjects | sort(false, false, "data.order") %}
 <section class="hub-page">
   <div class="container" style="display:flex; flex-direction:column; gap:1.5rem;">
-    <div class="ds-card hub-hero-card">
+    <div class="ds-card hub-hero-card hub-page-hero">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
         <span class="hub-stamp" id="proj-count-stamp">{{ allProjects.length }} PROJECTS · ALL PILLARS</span>
-        <a href="/journal/" class="ds-mono ds-muted" style="font-size:0.75rem; text-underline-offset:3px;">Raw field notes &amp; workbench →</a>
+        <a href="/journal/" class="ds-mono ds-muted" style="font-size:0.74rem; text-underline-offset:3px;">Journal &amp; workbench →</a>
       </div>
       <div>
-        <h1 class="ds-display" style="font-size:clamp(1.75rem,3.4vw,2.5rem); margin:0 0 0.45rem;">Projects &amp; Builds</h1>
-        <p class="ds-muted" style="margin:0; max-width:68ch;">
-          Distilled write-ups, live sites, and real-world builds across the Yoyodyne network organized under <strong>Human, Physical, Digital, and Property</strong>—each linking back to the <a href="/journal/" style="color:#EDE4D3; text-underline-offset:3px;">Journal entries</a> where options were explored and decisions made. Looking for enterprise career case studies? <a href="/work/" style="color:#EDE4D3; text-underline-offset:3px;">View Career Portfolio →</a>
+        <h1 class="ds-display hub-page-hero__title">Projects &amp; Builds</h1>
+        <p class="ds-muted hub-page-hero__lead">
+          Distilled builds and live Yoyodyne sites across Human, Physical, Digital, and Property — linked to <a href="/journal/" style="color:#EDE4D3; text-underline-offset:3px;">Journal</a> decisions and separate from <a href="/work/" style="color:#EDE4D3; text-underline-offset:3px;">Career Work →</a>
         </p>
       </div>
       <div class="hub-toolbar">
@@ -48,7 +48,7 @@ permalink: /ochenas/projects/index.html
           <div class="hub-project-card__meta ds-mono">
             <span style="color:var(--ch-text); font-weight:700;">{{ d.domainLabel or "Yoyodyne" }}</span>
             <span class="ds-muted">
-              {% if d.status %}{{ d.status | upper }}{% endif %}{% if linkedNotes and linkedNotes.length %}{% if d.status %} · {% endif %}{{ linkedNotes.length }} {{ "NOTE" if linkedNotes.length == 1 else "NOTES" }}{% endif %}
+              {% if d.status %}{{ d.status | upper }}{% endif %}{% if linkedNotes and linkedNotes.length %}{% if d.status %} · {% endif %}{{ linkedNotes.length }} {{ "ENTRY" if linkedNotes.length == 1 else "ENTRIES" }}{% endif %}
             </span>
           </div>
           <div class="hub-project-card__body">

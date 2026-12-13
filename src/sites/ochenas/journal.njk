@@ -56,17 +56,17 @@ permalink: /ochenas/journal/index.html
 
 <section class="hub-page">
   <div class="container" style="display:flex; flex-direction:column; gap:1.65rem;">
-    <!-- Unified Journal & Now Hero -->
-    <div class="ds-card hub-hero-card">
+    <!-- Unified Compact Journal Hero -->
+    <div class="ds-card hub-hero-card hub-page-hero">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
         <span class="hub-stamp">UPDATED: DEC 2026 · ELLENBORO, NC</span>
-        <span class="hub-stamp" id="journal-count-stamp">{{ allPosts.length }} FIELD NOTES · 4 PILLARS</span>
+        <span class="hub-stamp" id="journal-count-stamp">{{ allPosts.length }} JOURNAL ENTRIES · 4 PILLARS</span>
       </div>
       <div>
-        <h1 class="ds-display" style="font-size:clamp(1.75rem,3.4vw,2.5rem); margin:0.15rem 0 0.45rem;">Journal &amp; Workbench</h1>
-        <p class="ds-muted" style="margin:0; max-width:68ch;">
-          What I'm actively thinking through, testing, and building right now—captured while ideas and trade-offs are fresh across any combination of <strong>Property, Physical, Digital, and Human</strong> work. When a topic matures, the decisions distill into tight, dedicated builds on <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">Projects →</a>
+        <h1 class="ds-display hub-page-hero__title">Journal &amp; Workbench</h1>
+        <p class="ds-muted hub-page-hero__lead">
+          Active thinking, trade-offs, and build decisions across Property, Physical, Digital, and Human — distilled over time into <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">Projects →</a>
         </p>
       </div>
       <!-- Unified Compact Search & Filter Toolbar (Aligned with Overview, Work, and Projects) -->
@@ -80,7 +80,7 @@ permalink: /ochenas/journal/index.html
         </div>
         <div class="hub-search">
           <span class="ds-mono ds-muted" style="font-size:0.82rem;" aria-hidden="true">&#8981;</span>
-          <input id="journal-search-input" type="search" class="hub-search__input" placeholder="Search field notes..." aria-label="Search journal entries" autocomplete="off" />
+          <input id="journal-search-input" type="search" class="hub-search__input" placeholder="Search journal..." aria-label="Search journal entries" autocomplete="off" />
           <button type="button" id="journal-search-clear" class="hub-search__clear" aria-label="Clear search" hidden>&times;</button>
         </div>
       </div>
@@ -128,7 +128,7 @@ permalink: /ochenas/journal/index.html
                 {% else %}
                   <span class="ds-muted">Workbench Spotlight</span>
                 {% endif %}
-                <span style="color:#EDE4D3; font-weight:700;">Read field note →</span>
+                <span style="color:#EDE4D3; font-weight:700;">Read entry →</span>
               </div>
             </div>
           </a>
@@ -169,7 +169,7 @@ permalink: /ochenas/journal/index.html
       <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.5rem;">
         <div>
           <span class="hub-stamp">BROWSE ALL BY PILLAR · 2×2 WORKBENCH MATRIX</span>
-          <h2 class="ds-display" style="font-size:1.35rem; margin:0.18rem 0 0;">All Field Notes &amp; Active Focus</h2>
+          <h2 class="ds-display" style="font-size:1.35rem; margin:0.18rem 0 0;">All Journal Entries &amp; Active Focus</h2>
         </div>
       </div>
 
@@ -180,7 +180,7 @@ permalink: /ochenas/journal/index.html
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
               <div style="display:flex; align-items:center; gap:0.55rem;">
                 <span class="ds-badge hub-cat-{{ pillar.key | lower }}">{{ pillar.key }}</span>
-                <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ pPosts.length }} {{ "note" if pPosts.length == 1 else "notes" }}</span>
+                <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ pPosts.length }} {{ "entry" if pPosts.length == 1 else "entries" }}</span>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:0.55rem; font-size:0.74rem;" class="ds-mono">
                 {% for lnk in pillar.links %}
@@ -232,7 +232,7 @@ permalink: /ochenas/journal/index.html
                 data-expand-cat="{{ pillar.key }}"
                 style="align-self:flex-start; padding:0.32rem 0.72rem; font-size:0.74rem;"
               >
-                Show all {{ pPosts.length }} {{ pillar.key }} notes →
+                Show all {{ pPosts.length }} {{ pillar.key }} entries →
               </button>
             {% endif %}
           </section>
@@ -240,7 +240,7 @@ permalink: /ochenas/journal/index.html
       </div>
 
       <div id="journal-empty" class="hub-empty-state" hidden>
-        <span class="ds-mono ds-muted" style="font-size:0.8rem;">No field notes match that filter.</span>
+        <span class="ds-mono ds-muted" style="font-size:0.8rem;">No journal entries match that filter.</span>
         <button type="button" id="journal-reset-btn" class="ds-btn-secondary" style="padding:0.32rem 0.7rem; font-size:0.75rem;">Reset filters</button>
       </div>
     </div>
@@ -313,7 +313,7 @@ permalink: /ochenas/journal/index.html
     var uniqueCount = Object.keys(uniqueSlugs).length;
     if (emptyEl) emptyEl.hidden = uniqueCount > 0 || !isFiltered;
     if (stamp) {
-      var parts = [uniqueCount + (uniqueCount === 1 ? ' FIELD NOTE' : ' FIELD NOTES')];
+      var parts = [uniqueCount + (uniqueCount === 1 ? ' JOURNAL ENTRY' : ' JOURNAL ENTRIES')];
       parts.push(activeCat === 'All' ? '4 PILLARS' : activeCat.toUpperCase());
       if (q) parts.push('"' + q.toUpperCase() + '"');
       stamp.textContent = parts.join(' · ');
