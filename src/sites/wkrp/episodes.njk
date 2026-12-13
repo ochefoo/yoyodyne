@@ -1,5 +1,6 @@
 ---
 title: "Episodes"
+description: "Seasons 1–4 episode guide for WKRP in Cincinnati with original air dates, Nielsen ratings, featured cast, and synopses."
 permalink: /wkrp/episodes/index.html
 ---
 <section class="wkrp-page">
@@ -71,7 +72,6 @@ permalink: /wkrp/episodes/index.html
             <div>
               <span class="ds-badge ds-badge-accent">{{ ep.season_episode }}</span>
               {% if not isOriginal %}<span class="ds-badge">Rerun Block</span>{% endif %}
-              {% if ep.production_code %}<span class="ds-badge">Prod #{{ ep.production_code }}</span>{% endif %}
             </div>
             <small class="ds-mono ds-muted">{{ ep.original_air_date }}{% if ep.nielsen_rank %} · {{ ep.nielsen_rank }}{% endif %}{% if ep.rating_share %} ({{ ep.rating_share }}){% endif %}</small>
           </div>
@@ -83,11 +83,7 @@ permalink: /wkrp/episodes/index.html
           {% endif %}
 
           {% if ep.featured_cast and ep.featured_cast.length %}
-            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.5rem 0;">
-              {% for castMember in ep.featured_cast %}
-                <span class="ds-badge">{{ castMember }}</span>
-              {% endfor %}
-            </div>
+            <p class="ds-muted" style="margin:0.35rem 0 0.5rem;font-size:0.84rem;"><strong>Cast:</strong> {{ ep.featured_cast | join(", ") }}</p>
           {% endif %}
 
           <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">

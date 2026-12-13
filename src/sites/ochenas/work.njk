@@ -10,7 +10,6 @@ permalink: /ochenas/work/index.html
     <div class="ds-card hub-hero-card">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <span class="ds-badge ds-badge-accent">OCHENAS.COM / WORK · CAREER PORTFOLIO</span>
         <span class="hub-stamp" id="work-count-stamp">{{ workCases.length }} CASE STUDIES · 2006 – 2025</span>
       </div>
 
@@ -63,19 +62,10 @@ permalink: /ochenas/work/index.html
           </div>
           <div class="hub-work-body">
             <div>
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;">
-                <span class="ds-mono ds-muted" style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em;">{{ d.roleLevel }}</span>
-                {% if d.featured %}<span class="ds-mono" style="font-size:0.68rem; color:#FFA057; font-weight:700;">★ FLAGSHIP</span>{% endif %}
-              </div>
               <h2 class="ds-display" style="font-size:1.3rem; margin:0 0 0.45rem;">{{ d.title }}</h2>
               <p class="ds-muted" style="font-size:0.89rem; margin:0;">{{ d.summary }}</p>
             </div>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.8rem; border-top:1px solid var(--ds-border);">
-              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-                {% for p in d.pillars %}
-                  <span class="ds-badge hub-cat-{{ p | lower }}">{{ p }}</span>
-                {% endfor %}
-              </div>
+            <div style="display:flex; align-items:center; justify-content:flex-end; padding-top:0.75rem; border-top:1px solid var(--ds-border);">
               <span class="ds-mono" style="font-size:0.76rem; color:#EDE4D3; font-weight:700;">🔒 Unlock Case Study →</span>
             </div>
           </div>

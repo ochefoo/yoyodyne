@@ -1,5 +1,6 @@
 ---
 title: "Songs"
+description: "Searchable chronological log of all 300 songs and broadcast cues from WKRP in Cincinnati Seasons 1–4 with in-booth playback."
 permalink: /wkrp/music/index.html
 ---
 <section class="wkrp-page">
@@ -8,10 +9,10 @@ permalink: /wkrp/music/index.html
       <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
         <div>
-          <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>1490 / 550 AM · CHRONOLOGICAL SONG LOG</span>
+          <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>CHRONOLOGICAL SONG LOG</span>
           <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Songs &amp; Broadcast Cues</h1>
           <p class="ds-muted" style="margin:0;">
-            Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged cues · Playlist <code>{{ wkrp.playlistId }}</code> ({{ wkrp.counts.playlistReadySongs }} ready, {{ wkrp.counts.reviewSongs }} review, {{ wkrp.counts.dvdNoteSongs }} DVD/syndication flags).
+            Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged broadcast cues.
           </p>
         </div>
         <div>
@@ -72,8 +73,7 @@ permalink: /wkrp/music/index.html
 
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:0.75rem;">
           <label><input type="checkbox" id="song-only-dvd"> DVD / Syndication Notes ({{ wkrp.counts.dvdNoteSongs }})</label>
-          <label><input type="checkbox" id="song-only-ready"> Playlist Ready Only ({{ wkrp.counts.playlistReadySongs }})</label>
-          <label><input type="checkbox" id="song-only-non-ready"> Non-Ready / Review / Unidentified</label>
+          <label><input type="checkbox" id="song-only-ready"> Playable on YouTube Music ({{ wkrp.counts.playlistReadySongs }})</label>
           <button type="button" class="ds-btn-secondary" id="song-clear-filters">Clear Filters</button>
           <span class="ds-badge ds-badge-accent" id="song-visible-count">{{ wkrp.counts.totalSongRecords }} shown</span>
         </div>
@@ -104,7 +104,7 @@ permalink: /wkrp/music/index.html
               data-dvd="{{ 'true' if song.dvd_note_flag else 'false' }}"
               data-search="{{ (song.song_id + ' ' + song.title + ' ' + song.artist + ' ' + song.album + ' ' + song.record_label + ' ' + song.season_episode + ' ' + song.episode_title + ' ' + song.scene_context + ' ' + song.scene_role + ' ' + song.entry_type + ' ' + song.notes + ' ' + (song.featured_cast | join(' '))) | lower | escape }}"
             >
-              <td><strong>{{ song.overall_track_number }}</strong><br><small class="ds-mono ds-muted">{{ song.song_id }}</small></td>
+              <td><strong>{{ song.overall_track_number }}</strong></td>
               <td>
                 <strong>{{ song.title or "(Unidentified Track)" }}</strong>
                 {% if song.artist %}<div>{{ song.artist }}</div>{% endif %}
@@ -126,7 +126,6 @@ permalink: /wkrp/music/index.html
               </td>
               <td>
                 <span class="ds-badge{% if song.playlist_import_ready == 'Yes' %} wkrp-badge-ready{% endif %}">{{ song.entry_type }}</span>
-                <div><small class="ds-muted">Playlist: {{ song.playlist_import_ready }}</small></div>
                 {% if song.dvd_note_flag %}
                   <div style="margin-top:0.25rem;"><span class="ds-badge wkrp-badge-dvd">DVD: {{ song.dvd_note_flag }}</span></div>
                 {% endif %}
@@ -139,11 +138,11 @@ permalink: /wkrp/music/index.html
                   <button
                     type="button"
                     class="ds-btn-secondary song-inspect-btn"
-                    data-id="{{ song.song_id }}"
+                    data-id="Track #{{ song.overall_track_number }}"
                     data-title="{{ (song.title or '(Unidentified Track)') | escape }}{% if song.artist %} — {{ song.artist | escape }}{% endif %}"
                     data-episode="{{ song.season_episode }} · {{ song.episode_title | escape }} ({{ song.original_air_date | escape }})"
                     data-scene="{{ song.scene_context | escape }}{% if song.notes %} | {{ song.notes | escape }}{% endif %}"
-                    data-meta="Track #{{ song.overall_track_number }} · Type: {{ song.entry_type | escape }} · Role: {{ song.scene_role | escape }} · Playlist: {{ song.playlist_import_ready }}{% if song.dvd_note_flag %} · DVD Flag: {{ song.dvd_note_flag | escape }}{% endif %}"
+                    data-meta="{{ song.entry_type | escape }}{% if song.scene_role %} · {{ song.scene_role | escape }}{% endif %}{% if song.dvd_note_flag %} · DVD: {{ song.dvd_note_flag | escape }}{% endif %}"
                     data-url="{{ song.yt_music_url | escape }}"
                     data-vid="{{ song.yt_video_id | escape }}"
                   >Details</button>
@@ -222,7 +221,6 @@ permalink: /wkrp/music/index.html
   var sortSel = document.getElementById('song-sort-order');
   var dvdChk = document.getElementById('song-only-dvd');
   var readyChk = document.getElementById('song-only-ready');
-  var nonReadyChk = document.getElementById('song-only-non-ready');
   var clearBtn = document.getElementById('song-clear-filters');
   var countEl = document.getElementById('song-visible-count');
 
@@ -302,10 +300,9 @@ permalink: /wkrp/music/index.html
       var matchDvd = !dvdChk.checked || row.getAttribute('data-dvd') === 'true';
       var ready = row.getAttribute('data-ready');
       var matchReady = !readyChk.checked || ready === 'Yes';
-      var matchNonReady = !nonReadyChk.checked || ready !== 'Yes';
       var matchQuery = !q || row.getAttribute('data-search').indexOf(q) !== -1;
 
-      var visible = matchSeason && matchType && matchRole && matchDvd && matchReady && matchNonReady && matchQuery;
+      var visible = matchSeason && matchType && matchRole && matchDvd && matchReady && matchQuery;
       row.hidden = !visible;
       if (visible) shown += 1;
     });
@@ -376,7 +373,6 @@ permalink: /wkrp/music/index.html
   sortSel.addEventListener('change', applySongFilter);
   dvdChk.addEventListener('change', applySongFilter);
   readyChk.addEventListener('change', applySongFilter);
-  nonReadyChk.addEventListener('change', applySongFilter);
   clearBtn.addEventListener('click', function () {
     searchInp.value = '';
     seasonSel.value = 'all';
@@ -385,7 +381,6 @@ permalink: /wkrp/music/index.html
     sortSel.value = 'asc';
     dvdChk.checked = false;
     readyChk.checked = false;
-    nonReadyChk.checked = false;
     applySongFilter();
   });
 })();

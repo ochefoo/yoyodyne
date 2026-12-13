@@ -8,19 +8,10 @@ description: Headliners and supporting bills logged in the Ochenas Concert Archi
     <div class="ds-card concerts-hero-card" style="padding:1.5rem; margin-bottom:1.25rem;">
       <div class="concerts-stage-bar" aria-hidden="true"></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <span class="ds-badge ds-badge-accent"><span class="concerts-stage-dot" aria-hidden="true"></span>ARTIST &amp; HEADLINER INDEX</span>
+        <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0;">Artists &amp; Headliners</h1>
         <span class="ds-badge ds-badge-accent">{{ concerts.counts.uniqueHeadliners }} Unique Headliners</span>
       </div>
-      <div>
-        <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0 0 0.4rem;">Artists &amp; Headliners</h1>
-        <p class="ds-muted" style="margin:0;">Search headliners across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
-      </div>
-      <nav aria-label="Archive navigation" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <a href="/" class="ds-btn-secondary">Overview</a>
-        <a href="/shows/" class="ds-btn-secondary">All Shows</a>
-        <a href="/venues/" class="ds-btn-secondary">Venues</a>
-        <a href="/artists/" class="ds-btn-primary">Artists</a>
-      </nav>
+      <p class="ds-muted" style="margin:0;">Search headliners across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
       <input id="artist-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter artist or venue..." />
     </div>
     <div id="artist-list" class="grid-3">

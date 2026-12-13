@@ -1,5 +1,6 @@
 ---
 title: "Overview"
+description: "WKRP in Cincinnati (1978–1982) chronological music cue log, original episode guide, repeat artists, cast bios, and DVD licensing history."
 permalink: /wkrp/index.html
 ---
 <section class="wkrp-page">
@@ -21,16 +22,8 @@ permalink: /wkrp/index.html
         </div>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
-        <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>1490 / 550 AM · CINCINNATI SOUND &amp; EPISODE LOG</span>
-        <span class="ds-mono ds-muted" style="font-size:0.75rem;">SEASONS 1–4 · 1978–1982</span>
-      </div>
-      <h1 class="ds-display" style="margin:0.25rem 0 0;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
+      <h1 class="ds-display" style="margin:0.4rem 0 0;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
       <p class="ds-muted" style="margin:0;">Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} Song Cues &amp; {{ wkrp.counts.originalEpisodes }} Original Broadcasts</p>
-
-      <div class="ds-callout">
-        <strong>Playlist Sync (<code>{{ wkrp.playlistId }}</code>):</strong> {{ wkrp.counts.playlistReadySongs }} playlist-ready cues out of {{ wkrp.counts.totalSongRecords }} total catalog entries ({{ wkrp.counts.reviewSongs }} in review, {{ wkrp.counts.nonReadySongs }} cast/spoken/unidentified).
-      </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;">
         <div class="wkrp-vu-stat">
@@ -58,22 +51,19 @@ permalink: /wkrp/index.html
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1.25rem;">
       <article class="ds-card">
-        <span class="ds-badge ds-badge-accent">Chronological Log</span>
-        <h2 class="ds-display">Songs ({{ wkrp.counts.totalSongRecords }})</h2>
-        <p>Filter every song cue by season, artist, entry type, scene role, DVD/syndication flags, and YouTube Music links.</p>
+        <h2 class="ds-display" style="margin-top:0;">Songs ({{ wkrp.counts.totalSongRecords }})</h2>
+        <p>Filter every song cue by season, artist, entry type, scene role, DVD/syndication notes, and YouTube Music links.</p>
         <a class="ds-btn-primary" href="/music/">Browse Songs</a>
       </article>
 
       <article class="ds-card">
-        <span class="ds-badge">{{ wkrp.counts.originalEpisodes }} Originals</span>
-        <h2 class="ds-display">Episodes</h2>
-        <p>Seasons 1–4 episode guide defaulting to 88 original broadcasts with a toggle for all showings, Nielsen ratings, and synopses.</p>
+        <h2 class="ds-display" style="margin-top:0;">Episodes ({{ wkrp.counts.originalEpisodes }})</h2>
+        <p>Seasons 1–4 episode guide defaulting to original broadcasts with a toggle for all showings, Nielsen ratings, and synopses.</p>
         <a class="ds-btn-primary" href="/episodes/">Browse Episodes</a>
       </article>
 
       <article class="ds-card">
-        <span class="ds-badge">Artists &amp; Lore</span>
-        <h2 class="ds-display">Artists, Cast &amp; Lore</h2>
+        <h2 class="ds-display" style="margin-top:0;">Artists, Cast &amp; Lore</h2>
         <p>Explore repeat artists across the station log alongside DVD music replacements, cast bios, and broadcast lore.</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <a class="ds-btn-secondary" href="/artists/">Artists Index</a>

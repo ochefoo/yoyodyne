@@ -8,19 +8,10 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
     <div class="ds-card concerts-hero-card" style="padding:1.5rem; margin-bottom:1.25rem;">
       <div class="concerts-stage-bar" aria-hidden="true"></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <span class="ds-badge ds-badge-accent"><span class="concerts-stage-dot" aria-hidden="true"></span>GIGOGRAPHY INDEX · {{ concerts.counts.firstYear }}–{{ concerts.counts.lastYear }}</span>
+        <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0;">Master Show &amp; Setlist Log</h1>
         <span id="shows-count-badge" class="ds-badge ds-badge-accent">Showing {{ concerts.counts.totalShows }} of {{ concerts.counts.totalShows }} shows</span>
       </div>
-      <div>
-        <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0 0 0.4rem;">Master Show &amp; Setlist Log</h1>
-        <p class="ds-muted" style="margin:0;">Filter by artist, opener, venue, city, decade, tour, or crew. Click any row to open the Stage-Taped Setlist Drawer.</p>
-      </div>
-      <nav aria-label="Archive navigation" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <a href="/" class="ds-btn-secondary">Overview</a>
-        <a href="/shows/" class="ds-btn-primary">All Shows</a>
-        <a href="/venues/" class="ds-btn-secondary">Venues</a>
-        <a href="/artists/" class="ds-btn-secondary">Artists</a>
-      </nav>
+      <p class="ds-muted" style="margin:0;">Filter by artist, opener, venue, city, decade, tour, or crew. Click any row to open the full setlist.</p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.65rem;">
         <input id="filter-query" type="search" class="ds-input" placeholder="Search band, venue, tour, crew..." aria-label="Search shows" />
         <select id="filter-decade" class="ds-input" aria-label="Filter by decade">
@@ -61,7 +52,7 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
               <th>Headliner &amp; Bill</th>
               <th>Venue &amp; Location</th>
               <th>Tour / Setlist</th>
-              <th>Links</th>
+              <th>Details</th>
             </tr>
           </thead>
           <tbody>
@@ -85,7 +76,6 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
               >
                 <td class="ds-mono" style="white-space:nowrap;">
                   <strong>{{ show.date }}</strong>
-                  {% if show.archiveCode %}<div><small class="ds-muted">{{ show.archiveCode }}</small></div>{% endif %}
                 </td>
                 <td>
                   <div><strong>{{ show.headliner }}</strong>{% if show.festival %} <span class="ds-badge concerts-badge-fest">{{ show.festival }}</span>{% endif %}</div>
@@ -100,9 +90,7 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
                   {% if show.songCount > 0 %}<span class="ds-badge concerts-badge-songs">{{ show.songCount }} songs</span>{% else %}<span class="ds-muted">—</span>{% endif %}
                 </td>
                 <td class="ds-mono" style="font-size:0.78rem; white-space:nowrap;">
-                  {% if show.setlistfmUrl %}<span class="ds-badge ds-badge-accent">Setlist.fm</span>{% endif %}
-                  {% if show.archiveUrl %}<span class="ds-badge">Archive.org</span>{% endif %}
-                  <span style="color:#C084FC; font-weight:600; margin-left:0.25rem;">Setlist →</span>
+                  <span style="color:#C084FC; font-weight:600;">Setlist →</span>
                 </td>
               </tr>
             {% endfor %}
@@ -187,7 +175,7 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
   function openDrawer(id) {
     const s = byId[id];
     if (!s || !drawer) return;
-    drawerDate.textContent = (s.archiveCode ? "STUB " + s.archiveCode + " · " : "") + s.date;
+    drawerDate.textContent = s.date;
     if (drawerFest) {
       if (s.festival) {
         drawerFest.textContent = s.festival;

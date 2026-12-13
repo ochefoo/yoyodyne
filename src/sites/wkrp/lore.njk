@@ -1,5 +1,6 @@
 ---
 title: "Cast & Lore"
+description: "WKRP in Cincinnati cast biographies, pop-culture broadcast lore, episode guide, and DVD music replacement notes."
 permalink: /wkrp/lore/index.html
 ---
 <section class="wkrp-page">
@@ -17,8 +18,7 @@ permalink: /wkrp/lore/index.html
       </nav>
     </div>
     <section id="cast-bios" class="ds-card" style="margin-top:1.25rem;scroll-margin-top:1rem;">
-      <span class="ds-badge">SECTION 1 · ENSEMBLE PROFILES</span>
-      <h2 class="ds-display" style="margin:0.4rem 0 0.25rem;">1. Cast &amp; Bios</h2>
+      <h2 class="ds-display" style="margin:0 0 0.25rem;">1. Cast &amp; Bios</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0.85rem;margin-top:0.85rem;">
         {% for member in wkrp.castBios %}
           <article class="ds-callout" style="margin:0;">
@@ -32,8 +32,7 @@ permalink: /wkrp/lore/index.html
       </div>
     </section>
     <section id="lore" class="ds-card" style="margin-top:1.25rem;scroll-margin-top:1rem;">
-      <span class="ds-badge">SECTION 2 · POP CULTURE &amp; BROADCAST HISTORY</span>
-      <h2 class="ds-display" style="margin:0.4rem 0 0.25rem;">2. Lore</h2>
+      <h2 class="ds-display" style="margin:0 0 0.25rem;">2. Lore</h2>
       <div style="display:grid;gap:0.85rem;margin-top:0.85rem;">
         {% for item in wkrp.loreEntries %}
           <article class="ds-callout" style="margin:0;">
@@ -47,7 +46,7 @@ permalink: /wkrp/lore/index.html
     </section>
     <section id="episode-guide" class="ds-card" style="margin-top:1.25rem;scroll-margin-top:1rem;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:0.75rem;">
-        <div><span class="ds-badge">SECTION 3 · SEASONS 1–4 (1978–1982)</span><h2 class="ds-display" style="margin:0.4rem 0 0.25rem;">3. Episode Guide</h2></div>
+        <div><h2 class="ds-display" style="margin:0;">3. Episode Guide</h2></div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
           <input type="search" class="ds-input" id="lore-ep-search" placeholder="Filter title, synopsis, cast...">
           <select class="ds-input" id="lore-ep-season"><option value="all">All Seasons</option><option value="1">Season 1</option><option value="2">Season 2</option><option value="3">Season 3</option><option value="4">Season 4</option></select>
@@ -62,7 +61,7 @@ permalink: /wkrp/lore/index.html
             {% for ep in wkrp.episodes %}
               {% set is_rerun = ("rerun" in (ep.episode_id | lower)) or ("rerun" in (ep.episode_title | lower)) %}
               <tr class="lore-ep-row" data-season="{{ ep.season }}" data-rerun="{{ "true" if is_rerun else "false" }}" data-search="{{ (ep.season_episode + " " + ep.production_code + " " + ep.episode_title + " " + ep.synopsis + " " + (ep.featured_cast | join(" "))) | lower | escape }}">
-                <td><span class="ds-badge">{{ ep.season_episode }}</span>{% if ep.production_code %}<div><small class="ds-mono ds-muted">{{ ep.production_code }}</small></div>{% endif %}</td>
+                <td><span class="ds-badge">{{ ep.season_episode }}</span></td>
                 <td><strong>{{ ep.episode_title }}</strong><div><small class="ds-muted">{{ ep.original_air_date }}</small></div></td>
                 <td style="max-width:440px;">{{ ep.synopsis }}</td>
                 <td><small>{{ ep.featured_cast | join(", ") if ep.featured_cast and ep.featured_cast.length else "—" }}</small></td>
@@ -74,14 +73,12 @@ permalink: /wkrp/lore/index.html
       </div>
     </section>
     <section id="syndication-notes" class="ds-card" style="margin-top:1.25rem;overflow-x:auto;scroll-margin-top:1rem;">
-      <span class="ds-badge">SECTION 4 · MUSIC LICENSING &amp; HOME VIDEO</span>
-      <h2 class="ds-display" style="margin:0.4rem 0 0.25rem;">4. Syndication Notes</h2>
+      <h2 class="ds-display" style="margin:0 0 0.25rem;">4. Syndication Notes</h2>
       <table class="ds-table" style="margin-top:0.85rem;">
-        <thead><tr><th>Track ID</th><th>Episode</th><th>Track &amp; Artist</th><th>Flag</th><th>Syndication / Licensing Note</th></tr></thead>
+        <thead><tr><th>Episode</th><th>Track &amp; Artist</th><th>Flag</th><th>Syndication / Licensing Note</th></tr></thead>
         <tbody>
           {% for song in wkrp.dvdNoteSongs %}
             <tr>
-              <td class="ds-mono">{{ song.song_id }}</td>
               <td><span class="ds-badge">{{ song.season_episode }}</span><div>{{ song.episode_title }}</div></td>
               <td><strong>{{ song.title }}</strong>{% if song.artist %}<div>{{ song.artist }}</div>{% endif %}</td>
               <td><span class="ds-badge wkrp-badge-dvd">{{ song.dvd_note_flag }}</span></td>

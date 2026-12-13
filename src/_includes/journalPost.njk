@@ -12,7 +12,6 @@ layout: base.njk
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
         <span class="ds-badge hub-cat-{{ catLower }}">{{ category or "Journal" }}</span>
         {% if dateString %}<span class="ds-mono ds-muted" style="font-size:0.78rem;">{{ dateString }}</span>{% endif %}
-        <span class="ds-mono ds-muted" style="font-size:0.75rem;">/journal/{{ page.fileSlug }}/</span>
       </div>
       <h1 class="ds-display" style="font-size:clamp(1.7rem,3.4vw,2.4rem); margin:0.25rem 0 0;">{{ title }}</h1>
       {% if summary %}
