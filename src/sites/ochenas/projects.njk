@@ -18,12 +18,19 @@ permalink: /ochenas/projects/index.html
           Distilled write-ups, live sites, and real-world builds across the Yoyodyne network organized under <strong>Human, Physical, Digital, and Property</strong>—each linking back to the <a href="/journal/" style="color:#EDE4D3; text-underline-offset:3px;">Journal entries</a> where options were explored and decisions made. Looking for enterprise career case studies? <a href="/work/" style="color:#EDE4D3; text-underline-offset:3px;">View Career Portfolio →</a>
         </p>
       </div>
-      <div id="proj-filters" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <button type="button" data-pcat="All" class="ds-btn-secondary is-active">All ({{ allProjects.length }})</button>
-        <button type="button" data-pcat="Human" class="ds-btn-secondary">Human</button>
-        <button type="button" data-pcat="Physical" class="ds-btn-secondary">Physical</button>
-        <button type="button" data-pcat="Digital" class="ds-btn-secondary">Digital</button>
-        <button type="button" data-pcat="Property" class="ds-btn-secondary">Property</button>
+      <div class="hub-toolbar">
+        <div id="proj-filters" class="hub-seg" role="group" aria-label="Filter projects by pillar">
+          <button type="button" data-pcat="All" class="hub-seg__btn is-active">All ({{ allProjects.length }})</button>
+          <button type="button" data-pcat="Human" class="hub-seg__btn">Human</button>
+          <button type="button" data-pcat="Physical" class="hub-seg__btn">Physical</button>
+          <button type="button" data-pcat="Digital" class="hub-seg__btn">Digital</button>
+          <button type="button" data-pcat="Property" class="hub-seg__btn">Property</button>
+        </div>
+        <div class="hub-search">
+          <span class="ds-mono ds-muted" style="font-size:0.82rem;" aria-hidden="true">&#8981;</span>
+          <input id="proj-search-input" type="search" class="hub-search__input" placeholder="Search projects..." aria-label="Search projects" autocomplete="off" />
+          <button type="button" id="proj-search-clear" class="hub-search__clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
       </div>
     </div>
 
@@ -69,6 +76,11 @@ permalink: /ochenas/projects/index.html
         </article>
       {% endfor %}
     </div>
+
+    <div id="proj-empty" class="hub-empty-state" hidden>
+      <span class="ds-mono ds-muted" style="font-size:0.8rem;">No projects match that filter.</span>
+      <button type="button" id="proj-reset-btn" class="ds-btn-secondary" style="padding:0.32rem 0.7rem; font-size:0.75rem;">Reset filters</button>
+    </div>
   </div>
 </section>
 
@@ -76,20 +88,56 @@ permalink: /ochenas/projects/index.html
 (function () {
   var btns = Array.prototype.slice.call(document.querySelectorAll('#proj-filters button'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('#proj-grid .proj-card'));
+  var searchInp = document.getElementById('proj-search-input');
+  var searchClr = document.getElementById('proj-search-clear');
+  var emptyEl = document.getElementById('proj-empty');
+  var resetBtn = document.getElementById('proj-reset-btn');
   var stamp = document.getElementById('proj-count-stamp');
+  var activeCat = 'All';
+
+  function applyFilters() {
+    var q = (searchInp ? searchInp.value : '').trim().toLowerCase();
+    if (searchClr) searchClr.hidden = !q;
+    var shown = 0;
+    cards.forEach(function (c) {
+      var cats = (c.getAttribute('data-cats') || '').split(' ');
+      var hay = (c.textContent || '').toLowerCase();
+      var okCat = activeCat === 'All' || cats.indexOf(activeCat) !== -1;
+      var okQ = !q || hay.indexOf(q) !== -1;
+      var ok = okCat && okQ;
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    btns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-pcat') === activeCat); });
+    if (emptyEl) emptyEl.hidden = shown > 0;
+    if (stamp) {
+      var parts = [shown + (shown === 1 ? ' PROJECT' : ' PROJECTS')];
+      parts.push(activeCat === 'All' ? 'ALL PILLARS' : activeCat.toUpperCase());
+      if (q) parts.push('"' + q.toUpperCase() + '"');
+      stamp.textContent = parts.join(' · ');
+    }
+  }
+
   btns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var cat = btn.getAttribute('data-pcat');
-      var shown = 0;
-      cards.forEach(function (c) {
-        var cats = (c.getAttribute('data-cats') || '').split(' ');
-        var ok = cat === 'All' || cats.indexOf(cat) !== -1;
-        c.style.display = ok ? '' : 'none';
-        if (ok) shown++;
-      });
-      btns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      if (stamp) stamp.textContent = shown + (shown === 1 ? ' PROJECT' : ' PROJECTS') + (cat === 'All' ? ' · ALL PILLARS' : ' · ' + cat.toUpperCase());
+      activeCat = btn.getAttribute('data-pcat') || 'All';
+      applyFilters();
     });
   });
+  if (searchInp) searchInp.addEventListener('input', applyFilters);
+  if (searchClr) {
+    searchClr.addEventListener('click', function () {
+      searchInp.value = '';
+      applyFilters();
+      searchInp.focus();
+    });
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      activeCat = 'All';
+      if (searchInp) searchInp.value = '';
+      applyFilters();
+    });
+  }
 })();
 </script>

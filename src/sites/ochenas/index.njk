@@ -16,35 +16,39 @@ permalink: /ochenas/index.html
       </div>
 
       <!-- Cross-Archive Omnisearch -->
-      <div>
+      <div class="hub-omni-wrap" style="display:flex; flex-direction:column; gap:0.55rem;">
         <div class="hub-omni-box">
-          <span class="ds-mono" style="color:#EDE4D3; font-size:0.95rem;" aria-hidden="true">&#8981;</span>
+          <span class="ds-mono" style="color:#EDE4D3; font-size:0.9rem;" aria-hidden="true">&#8981;</span>
           <input
             id="hub-omni-input"
             type="search"
             class="hub-omni-input"
-            placeholder="Search across {{ collections.ochenasWork.length }} case studies, {{ wkrp.counts.totalSongRecords }} WKRP songs, {{ concerts.counts.totalShows }} concerts, Werkstatt BOM, and Journal..."
+            placeholder="Search Work, Projects, Journal, Concerts, WKRP, Werkstatt..."
             aria-label="Search across all ochenas.com archives"
             autocomplete="off"
           />
+          <button type="button" id="hub-omni-clear" class="hub-search__clear" aria-label="Clear search" hidden>&times;</button>
           <span class="hub-omni-kbd">Ctrl K</span>
         </div>
-        <div id="hub-omni-results" class="hub-omni-results" hidden></div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem; margin-top:0.5rem; font-size:0.78rem;" class="ds-muted">
-          <span class="ds-mono">Try:</span>
-          <button type="button" class="hub-omni-chip" data-omni-q="Crown">Crown</button>
-          <button type="button" class="hub-omni-chip" data-omni-q="Hendrix">Hendrix</button>
-          <button type="button" class="hub-omni-chip" data-omni-q="Orange Peel">Orange Peel</button>
-          <button type="button" class="hub-omni-chip" data-omni-q="Slab">Slab</button>
-          <button type="button" class="hub-omni-chip" data-omni-q="Acorn">Acorn</button>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem 0.85rem;">
+          <div id="hub-omni-scopes" class="hub-seg" role="group" aria-label="Filter search archive">
+            <button type="button" class="hub-seg__btn is-active" data-omni-scope="all">All</button>
+            <button type="button" class="hub-seg__btn" data-omni-scope="work">Work</button>
+            <button type="button" class="hub-seg__btn" data-omni-scope="projects">Projects</button>
+            <button type="button" class="hub-seg__btn" data-omni-scope="journal">Journal</button>
+            <button type="button" class="hub-seg__btn" data-omni-scope="concerts">Concerts</button>
+            <button type="button" class="hub-seg__btn" data-omni-scope="wkrp">WKRP</button>
+            <button type="button" class="hub-seg__btn" data-omni-scope="werkstatt">Werkstatt</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; font-size:0.75rem;" class="ds-muted">
+            <span class="ds-mono">Try:</span>
+            <button type="button" class="hub-omni-chip" data-omni-q="Crown">Crown</button>
+            <button type="button" class="hub-omni-chip" data-omni-q="Hendrix">Hendrix</button>
+            <button type="button" class="hub-omni-chip" data-omni-q="Orange Peel">Orange Peel</button>
+            <button type="button" class="hub-omni-chip" data-omni-q="Slab">Slab</button>
+          </div>
         </div>
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
-        <a href="/work/" class="ds-btn-primary">Explore Career Work →</a>
-        <a href="/projects/" class="ds-btn-secondary">Active Projects</a>
-        <a href="/journal/" class="ds-btn-secondary">Journal &amp; Workbench</a>
-        <a href="/about/" class="ds-btn-secondary">About &amp; CV</a>
+        <div id="hub-omni-results" class="hub-omni-results" hidden></div>
       </div>
     </div>
 
@@ -173,7 +177,10 @@ permalink: /ochenas/index.html
 (function () {
   var inp = document.getElementById('hub-omni-input');
   var box = document.getElementById('hub-omni-results');
+  var clearBtn = document.getElementById('hub-omni-clear');
+  var scopeBtns = Array.prototype.slice.call(document.querySelectorAll('#hub-omni-scopes button'));
   if (!inp || !box) return;
+  var activeScope = 'all';
 
   function loadJson(id) {
     var el = document.getElementById(id);
@@ -183,6 +190,7 @@ permalink: /ochenas/index.html
 
   var wkrp = loadJson('hub-search-wkrp').map(function (s) {
     return {
+      scope: 'wkrp',
       ch: 'hub-ch-wkrp',
       source: 'WKRP · ' + s.e,
       title: s.t + (s.a ? ' — ' + s.a : ''),
@@ -195,6 +203,7 @@ permalink: /ochenas/index.html
 
   var concerts = loadJson('hub-search-concerts').map(function (s) {
     return {
+      scope: 'concerts',
       ch: 'hub-ch-concerts',
       source: 'Concerts · ' + s.d,
       title: s.h + (s.f ? ' (' + s.f + ')' : ''),
@@ -207,6 +216,7 @@ permalink: /ochenas/index.html
 
   var werkstatt = loadJson('hub-search-werkstatt').map(function (b) {
     return {
+      scope: 'werkstatt',
       ch: 'hub-ch-werkstatt',
       source: 'Werkstatt · ' + (b.cat || 'BOM'),
       title: b.item || b.id,
@@ -219,6 +229,7 @@ permalink: /ochenas/index.html
 
   var journal = loadJson('hub-search-journal').map(function (p) {
     return {
+      scope: 'journal',
       ch: 'hub-ch-hub',
       source: 'Journal · ' + p.cat,
       title: p.t,
@@ -231,6 +242,7 @@ permalink: /ochenas/index.html
 
   var projects = loadJson('hub-search-projects').map(function (pr) {
     return {
+      scope: 'projects',
       ch: pr.ch || 'hub-ch-hub',
       source: 'Project · ' + pr.dom,
       title: pr.t,
@@ -243,6 +255,7 @@ permalink: /ochenas/index.html
 
   var work = loadJson('hub-search-work').map(function (w) {
     return {
+      scope: 'work',
       ch: 'hub-ch-hub',
       source: 'Work · ' + w.co,
       title: w.t,
@@ -265,19 +278,23 @@ permalink: /ochenas/index.html
 
   function runSearch(raw) {
     var q = (raw || '').trim().toLowerCase();
+    if (clearBtn) clearBtn.hidden = !q;
     if (!q) {
       box.hidden = true;
       box.innerHTML = '';
       return;
     }
-    var hits = allItems.filter(function (item) { return item.hay.indexOf(q) !== -1; });
+    var hits = allItems.filter(function (item) {
+      var okScope = activeScope === 'all' || item.scope === activeScope;
+      return okScope && item.hay.indexOf(q) !== -1;
+    });
     box.hidden = false;
     if (!hits.length) {
-      box.innerHTML = '<div class="ds-mono ds-muted" style="font-size:0.78rem;">No matches across WKRP, Concerts, Werkstatt, or Journal for &ldquo;' + esc(raw.trim()) + '&rdquo;.</div>';
+      box.innerHTML = '<div class="ds-mono ds-muted" style="font-size:0.78rem;">No matches' + (activeScope !== 'all' ? ' in ' + esc(activeScope) : '') + ' for &ldquo;' + esc(raw.trim()) + '&rdquo;.</div>';
       return;
     }
     var shown = hits.slice(0, 10);
-    var header = '<div class="ds-mono ds-muted" style="font-size:0.74rem;">Showing ' + shown.length + ' of ' + hits.length + ' match' + (hits.length === 1 ? '' : 'es') + ' across the network</div>';
+    var header = '<div class="ds-mono ds-muted" style="font-size:0.74rem;">Showing ' + shown.length + ' of ' + hits.length + ' match' + (hits.length === 1 ? '' : 'es') + (activeScope !== 'all' ? ' in ' + esc(activeScope) : ' across the network') + '</div>';
     var listHtml = shown.map(function (h) {
       var attrs = h.external ? ' target="_blank" rel="noopener noreferrer"' : '';
       return '<a class="hub-omni-hit" href="' + esc(h.url) + '"' + attrs + '>' +
@@ -293,6 +310,20 @@ permalink: /ochenas/index.html
   }
 
   inp.addEventListener('input', function () { runSearch(inp.value); });
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      inp.value = '';
+      runSearch('');
+      inp.focus();
+    });
+  }
+  scopeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      activeScope = b.getAttribute('data-omni-scope') || 'all';
+      scopeBtns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      runSearch(inp.value);
+    });
+  });
   document.querySelectorAll('[data-omni-q]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       inp.value = btn.getAttribute('data-omni-q') || '';
