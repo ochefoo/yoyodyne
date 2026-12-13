@@ -96,6 +96,78 @@ permalink: /ochenas/index.html
       </div>
     </div>
 
+    <!-- Latest Journal Entries (Directly under Subdomains) -->
+    <div class="ds-card" style="padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <div>
+          <div class="hub-stamp">RECENT JOURNAL</div>
+          <h2 class="ds-display" style="font-size:1.35rem; margin:0.2rem 0 0;">Latest from the Journal</h2>
+        </div>
+        <a href="/journal/" class="ds-btn-secondary">All Journal Entries →</a>
+      </div>
+      <div class="grid-3">
+        {% set latestPosts = collections.ochenasJournal | reverse %}
+        {% for post in latestPosts.slice(0, 3) %}
+          {% set postPillars = post | getPillars %}
+          <a href="/journal/{{ post.fileSlug }}/" class="ds-card ds-surface-alt hub-journal-card" style="padding:1rem;">
+            <div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.45rem; margin-bottom:0.5rem;">
+                <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+                  {% for pp in postPillars %}
+                    <span class="ds-badge hub-cat-{{ pp | lower }}">{{ pp }}</span>
+                  {% endfor %}
+                </div>
+                <span class="ds-mono ds-muted" style="font-size:0.72rem;">{{ post.data.dateString }}</span>
+              </div>
+              <h3 class="ds-display" style="font-size:1.05rem; margin:0 0 0.35rem;">{{ post.data.title }}</h3>
+              {% if post.data.summary %}<p class="ds-muted" style="font-size:0.84rem; margin:0;">{{ post.data.summary }}</p>{% endif %}
+            </div>
+            <span class="ds-mono" style="font-size:0.75rem; color:#EDE4D3; font-weight:600;">Read entry →</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Featured Projects (Above Featured Case Studies, matching its 3-up card pattern) -->
+    <div class="ds-card" style="padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <div>
+          <div class="hub-stamp">YOYODYNE BUILDS · HUMAN + PHYSICAL + DIGITAL + PROPERTY</div>
+          <h2 class="ds-display" style="font-size:1.35rem; margin:0.2rem 0 0;">Featured Projects</h2>
+        </div>
+        <a href="/projects/" class="ds-btn-secondary">All {{ collections.ochenasProjects.length }} Projects →</a>
+      </div>
+      <div class="grid-3">
+        {% set orderedProjects = collections.ochenasProjects | sort(false, false, "data.order") %}
+        {% for slug in ["werkstatt-3d", "coachwright-rv", "camp-silvia"] %}
+          {% for pr in orderedProjects %}
+            {% if pr.fileSlug == slug %}
+              {% set d = pr.data %}
+              {% set chClass = "hub-ch-" + (d.channel or "hub") %}
+              <a href="/projects/{{ pr.fileSlug }}/" class="hub-portal {{ chClass }} hub-project-card" style="box-shadow:none; text-decoration:none; color:inherit;">
+                {% if d.thumb %}
+                  <div class="hub-project-card__thumb">
+                    <img src="{{ d.thumb }}" alt="{{ d.title }}" loading="lazy" />
+                  </div>
+                {% endif %}
+                <div class="hub-project-card__meta ds-mono" style="padding:0.45rem 1rem;">
+                  <span style="color:var(--ch-text); font-weight:700;">{{ d.domainLabel or "Yoyodyne" }}</span>
+                  {% if d.status %}<span class="ds-muted">{{ d.status | upper }}</span>{% endif %}
+                </div>
+                <div class="hub-project-card__body" style="padding:0.95rem 1rem;">
+                  <div>
+                    <h3 class="ds-display" style="font-size:1.05rem; margin:0 0 0.35rem;{% if d.channel == 'werkstatt' %} color:#F8FAFC;{% endif %}">{{ d.title }}</h3>
+                    <p class="ds-muted" style="font-size:0.83rem; margin:0;">{{ d.summary }}</p>
+                  </div>
+                  <span class="ds-mono" style="font-size:0.74rem; color:var(--ch-text); font-weight:600;">Read project →</span>
+                </div>
+              </a>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+
     <!-- Selected Career Work Highlights -->
     <div class="ds-card" style="padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
@@ -126,38 +198,6 @@ permalink: /ochenas/index.html
               </a>
             {% endif %}
           {% endfor %}
-        {% endfor %}
-      </div>
-    </div>
-
-    <!-- Latest Journal Entries -->
-    <div class="ds-card" style="padding:1.5rem;">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <div>
-          <div class="hub-stamp">RECENT JOURNAL</div>
-          <h2 class="ds-display" style="font-size:1.35rem; margin:0.2rem 0 0;">Latest from the Journal</h2>
-        </div>
-        <a href="/journal/" class="ds-btn-secondary">All Journal Entries →</a>
-      </div>
-      <div class="grid-3">
-        {% set latestPosts = collections.ochenasJournal | reverse %}
-        {% for post in latestPosts.slice(0, 3) %}
-          {% set postPillars = post | getPillars %}
-          <a href="/journal/{{ post.fileSlug }}/" class="ds-card ds-surface-alt hub-journal-card" style="padding:1rem;">
-            <div>
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.45rem; margin-bottom:0.5rem;">
-                <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
-                  {% for pp in postPillars %}
-                    <span class="ds-badge hub-cat-{{ pp | lower }}">{{ pp }}</span>
-                  {% endfor %}
-                </div>
-                <span class="ds-mono ds-muted" style="font-size:0.72rem;">{{ post.data.dateString }}</span>
-              </div>
-              <h3 class="ds-display" style="font-size:1.05rem; margin:0 0 0.35rem;">{{ post.data.title }}</h3>
-              {% if post.data.summary %}<p class="ds-muted" style="font-size:0.84rem; margin:0;">{{ post.data.summary }}</p>{% endif %}
-            </div>
-            <span class="ds-mono" style="font-size:0.75rem; color:#EDE4D3; font-weight:600;">Read entry →</span>
-          </a>
         {% endfor %}
       </div>
     </div>
