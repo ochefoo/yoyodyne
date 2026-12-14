@@ -9,7 +9,7 @@ permalink: /wkrp/music/index.html
       <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
         <div>
-          <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>CHRONOLOGICAL SONG LOG</span>
+          <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>1530 AM · CHRONOLOGICAL SONG LOG</span>
           <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Songs &amp; Broadcast Cues</h1>
           <p class="ds-muted" style="margin:0;">
             Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged broadcast cues — select any song to expand cue details and the in-booth player.
@@ -459,5 +459,26 @@ permalink: /wkrp/music/index.html
     readyChk.checked = false;
     applySongFilter();
   });
+
+  // Deep-link support from overview turntable (?track=N)
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var targetTrack = params.get('track');
+    if (targetTrack) {
+      var targetRow = rows.find(function (r) {
+        return r.getAttribute('data-track') === targetTrack;
+      });
+      if (targetRow) {
+        var triggerBtn = targetRow.querySelector('.song-row-trigger');
+        if (triggerBtn) {
+          openSongDrawer(triggerBtn);
+          var dr = drawerMap.get(targetRow);
+          if (dr) {
+            dr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+    }
+  } catch (e) {}
 })();
 </script>

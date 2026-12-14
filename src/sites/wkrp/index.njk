@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-description: "WKRP in Cincinnati (1978–1982) chronological music cue log, original episode guide, repeat artists, cast bios, and DVD licensing history."
+description: "WKRP in Cincinnati (1978–1982) 1530 AM chronological music cue log, original episode guide, repeat artists, cast bios, and DVD licensing history."
 permalink: /wkrp/index.html
 ---
 <section class="wkrp-page">
@@ -8,54 +8,159 @@ permalink: /wkrp/index.html
     <div class="ds-card wkrp-hero-card">
       <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
 
-      <div
-        id="wkrp-tuner-dial"
-        class="wkrp-dial"
-        role="slider"
-        tabindex="0"
-        aria-label="WKRP radio tuner dial"
-        aria-valuemin="0"
-        aria-valuemax="4"
-        aria-valuenow="4"
-        aria-valuetext="1490 AM · WKRP"
-        title="Click or use arrow keys to tune"
-      >
-        <div class="wkrp-dial__meta">
-          <span class="wkrp-dial__band">AM / FM STEREO RECEIVER · CINCINNATI</span>
-          <span id="wkrp-dial-readout" class="wkrp-dial__readout" aria-live="polite">TUNED: <strong>1490 AM · WKRP</strong></span>
-        </div>
-        <div class="wkrp-dial__track">
-          <div class="wkrp-dial__scale" aria-hidden="true">
-            <span>550</span><span>700</span><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span><span>1490</span>
+      <!-- Unified 1970s Stereo Receiver Faceplate: Twin VU Meters + Dual-Band FM/AM Tuner -->
+      <div class="wkrp-receiver">
+        <div id="wkrp-vu-bay" class="wkrp-vu-bay" aria-hidden="true">
+          <div class="wkrp-vu-meter wkrp-vu-meter--l">
+            <svg viewBox="0 0 110 74" focusable="false">
+              <path d="M 17.5 37.2 A 54 54 0 0 1 73.5 25.3" fill="none" stroke="#E8BA88" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M 73.5 25.3 A 54 54 0 0 1 92.5 37.2" fill="none" stroke="#FF5A36" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="17.5" y1="37.2" x2="21.3" y2="41.1" stroke="#E8BA88" stroke-width="1.1" />
+              <line x1="34.8" y1="25.9" x2="36.8" y2="31.0" stroke="#E8BA88" stroke-width="1.1" />
+              <line x1="53.1" y1="22.0" x2="53.3" y2="27.5" stroke="#E8BA88" stroke-width="1.1" />
+              <line x1="73.5" y1="25.3" x2="71.6" y2="30.4" stroke="#FF5A36" stroke-width="1.3" />
+              <line x1="92.5" y1="37.2" x2="88.7" y2="41.1" stroke="#FF5A36" stroke-width="1.3" />
+              <text x="15" y="32" fill="#D9B182" font-size="7" font-family="IBM Plex Mono, monospace">-20</text>
+              <text x="31" y="21" fill="#D9B182" font-size="7" font-family="IBM Plex Mono, monospace">-10</text>
+              <text x="51" y="17" fill="#D9B182" font-size="7" font-family="IBM Plex Mono, monospace">-5</text>
+              <text x="72" y="21" fill="#FF7352" font-size="7.5" font-weight="700" font-family="IBM Plex Mono, monospace">0</text>
+              <text x="87" y="32" fill="#FF7352" font-size="7" font-weight="700" font-family="IBM Plex Mono, monospace">+3</text>
+              <text x="55" y="48" text-anchor="middle" fill="#E8BA88" font-size="8.5" font-weight="700" letter-spacing="1.2" font-family="IBM Plex Mono, monospace" opacity="0.88">VU</text>
+              <text x="12" y="65" fill="#B59B7D" font-size="7.5" font-weight="700" font-family="IBM Plex Mono, monospace">L</text>
+              <g class="wkrp-vu__needle-arm">
+                <line x1="55" y1="76" x2="55" y2="22" stroke="#FFE6C2" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+              <circle cx="55" cy="76" r="10.5" fill="#140F0A" stroke="#4E402E" stroke-width="1.2" />
+            </svg>
           </div>
-          <div class="wkrp-dial__ticks" aria-hidden="true"></div>
-          <div id="wkrp-dial-needle" class="wkrp-dial__needle" style="left: 91%;" aria-hidden="true"></div>
+          <div class="wkrp-vu-meter wkrp-vu-meter--r">
+            <svg viewBox="0 0 110 74" focusable="false">
+              <path d="M 17.5 37.2 A 54 54 0 0 1 73.5 25.3" fill="none" stroke="#E8BA88" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M 73.5 25.3 A 54 54 0 0 1 92.5 37.2" fill="none" stroke="#FF5A36" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="17.5" y1="37.2" x2="21.3" y2="41.1" stroke="#E8BA88" stroke-width="1.1" />
+              <line x1="34.8" y1="25.9" x2="36.8" y2="31.0" stroke="#E8BA88" stroke-width="1.1" />
+              <line x1="53.1" y1="22.0" x2="53.3" y2="27.5" stroke="#E8BA88" stroke-width="1.1" />
+              <line x1="73.5" y1="25.3" x2="71.6" y2="30.4" stroke="#FF5A36" stroke-width="1.3" />
+              <line x1="92.5" y1="37.2" x2="88.7" y2="41.1" stroke="#FF5A36" stroke-width="1.3" />
+              <text x="15" y="32" fill="#D9B182" font-size="7" font-family="IBM Plex Mono, monospace">-20</text>
+              <text x="31" y="21" fill="#D9B182" font-size="7" font-family="IBM Plex Mono, monospace">-10</text>
+              <text x="51" y="17" fill="#D9B182" font-size="7" font-family="IBM Plex Mono, monospace">-5</text>
+              <text x="72" y="21" fill="#FF7352" font-size="7.5" font-weight="700" font-family="IBM Plex Mono, monospace">0</text>
+              <text x="87" y="32" fill="#FF7352" font-size="7" font-weight="700" font-family="IBM Plex Mono, monospace">+3</text>
+              <text x="55" y="48" text-anchor="middle" fill="#E8BA88" font-size="8.5" font-weight="700" letter-spacing="1.2" font-family="IBM Plex Mono, monospace" opacity="0.88">VU</text>
+              <text x="98" y="65" text-anchor="end" fill="#B59B7D" font-size="7.5" font-weight="700" font-family="IBM Plex Mono, monospace">R</text>
+              <g class="wkrp-vu__needle-arm">
+                <line x1="55" y1="76" x2="55" y2="22" stroke="#FFE6C2" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+              <circle cx="55" cy="76" r="10.5" fill="#140F0A" stroke="#4E402E" stroke-width="1.2" />
+            </svg>
+          </div>
+        </div>
+
+        <div
+          id="wkrp-tuner-dial"
+          class="wkrp-dial is-band-am"
+          role="slider"
+          tabindex="0"
+          aria-label="WKRP AM/FM radio tuner dial"
+          aria-valuemin="0"
+          aria-valuemax="4"
+          aria-valuenow="4"
+          aria-valuetext="1530 AM · WKRP Cincinnati"
+          title="Click along the dial or use arrow keys to tune"
+        >
+          <div class="wkrp-dial__meta">
+            <span class="wkrp-dial__band">FM / AM STEREO RECEIVER · CINCINNATI</span>
+            <span class="wkrp-dial__indicators">
+              <span id="wkrp-stereo-lamp" class="wkrp-lamp wkrp-lamp--stereo is-lit">SIGNAL</span>
+              <span class="wkrp-lamp wkrp-lamp--onair"><span class="wkrp-on-air-dot" aria-hidden="true"></span>ON AIR</span>
+              <span id="wkrp-dial-readout" class="wkrp-dial__readout" aria-live="polite"><strong>1530 AM</strong> · WKRP</span>
+            </span>
+          </div>
+
+          <div class="wkrp-dial__glass" aria-hidden="true">
+            <div class="wkrp-dial__band-labels">
+              <span class="wkrp-dial__band-tag wkrp-dial__band-tag--fm">FM <small>MHz</small></span>
+              <span class="wkrp-dial__band-tag wkrp-dial__band-tag--am">AM <small>kHz</small></span>
+            </div>
+            <div id="wkrp-dial-track" class="wkrp-dial__track">
+              <div class="wkrp-dial__scale-row wkrp-dial__scale-row--fm">
+                <span style="left:0%;">88</span>
+                <span class="wkrp-dial__minor-num" style="left:10%;">90</span>
+                <span style="left:20%;">92</span>
+                <span class="wkrp-dial__minor-num" style="left:30%;">94</span>
+                <span style="left:40%;">96</span>
+                <span class="wkrp-dial__minor-num" style="left:50%;">98</span>
+                <span style="left:60%;">100</span>
+                <span class="wkrp-dial__minor-num" style="left:70%;">102</span>
+                <span style="left:80%;">104</span>
+                <span class="wkrp-dial__minor-num" style="left:90%;">106</span>
+                <span style="left:100%;">108</span>
+              </div>
+              <div class="wkrp-dial__ticks"></div>
+              <div class="wkrp-dial__scale-row wkrp-dial__scale-row--am">
+                <span style="left:0%;">530</span>
+                <span style="left:15.9%;">700</span>
+                <span style="left:29.9%;">850</span>
+                <span style="left:43.9%;">1000</span>
+                <span style="left:62.6%;">1200</span>
+                <span style="left:81.3%;">1400</span>
+                <span style="left:100%;">1600</span>
+              </div>
+              <div id="wkrp-dial-needle" class="wkrp-dial__needle" style="left: 93.5%;"></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <h1 class="ds-display" style="margin:0.4rem 0 0;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
-      <p class="ds-muted" style="margin:0;">Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} Song Cues &amp; {{ wkrp.counts.originalEpisodes }} Original Broadcasts</p>
+      <h1 class="ds-display" style="margin:0.15rem 0 0;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
+      <p class="ds-muted" style="margin:0.25rem 0 0;">50,000 watts of rock &amp; roll at 1530 AM · Seasons 1–4 (1978–1982) complete broadcast cue log, episode guide, and station lore.</p>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0.75rem;">
-        <div class="wkrp-vu-stat">
-          <div class="wkrp-vu-num">{{ wkrp.counts.totalSongRecords }}</div>
-          <small class="ds-muted">Song Cues</small>
+      <!-- Station Presets & Drop the Needle Shuffle -->
+      <div class="wkrp-preset-bar" role="group" aria-label="Receiver AM station presets">
+        <div class="wkrp-preset-group">
+          <button type="button" class="wkrp-preset-btn is-active" data-preset="4" aria-pressed="true"><span class="wkrp-preset-led" aria-hidden="true"></span>1530 AM · WKRP</button>
+          <button type="button" class="wkrp-preset-btn" data-preset="1" aria-pressed="false"><span class="wkrp-preset-led" aria-hidden="true"></span>920 AM · Fever</button>
+          <button type="button" class="wkrp-preset-btn" data-preset="2" aria-pressed="false"><span class="wkrp-preset-led" aria-hidden="true"></span>1150 AM · Venus</button>
+          <button type="button" class="wkrp-preset-btn" data-preset="3" aria-pressed="false"><span class="wkrp-preset-led" aria-hidden="true"></span>1360 AM · DVD Vault</button>
+          <button type="button" class="wkrp-preset-btn" data-preset="0" aria-pressed="false"><span class="wkrp-preset-led" aria-hidden="true"></span>700 AM · Les News</button>
         </div>
-        <div class="wkrp-vu-stat">
-          <div class="wkrp-vu-num">{{ wkrp.counts.originalEpisodes }}</div>
-          <small class="ds-muted">Original Episodes</small>
+        <button type="button" id="wkrp-drop-needle" class="wkrp-preset-btn wkrp-preset-shuffle">Drop the Needle ↻</button>
+      </div>
+
+      <!-- Interactive On-the-Turntable Deck -->
+      <div class="wkrp-turntable" aria-live="polite">
+        <div class="wkrp-turntable__main">
+          <div class="wkrp-vinyl" aria-hidden="true"></div>
+          <div class="wkrp-turntable__copy">
+            <div class="wkrp-turntable__kicker">
+              <span id="wkrp-deck-slot">1530 AM · WKRP FORMAT FLIP</span>
+              <span id="wkrp-deck-ep" class="wkrp-turntable__ep">S01E01 · PILOT</span>
+            </div>
+            <div class="wkrp-turntable__title">
+              <span id="wkrp-deck-title">Queen Of The Forest</span>
+              <span class="wkrp-turntable__artist"> — <span id="wkrp-deck-artist">Ted Nugent</span></span>
+            </div>
+            <p id="wkrp-deck-ctx" class="wkrp-turntable__ctx">First song Johnny plays to switch formats</p>
+          </div>
         </div>
-        <div class="wkrp-vu-stat">
-          <div class="wkrp-vu-num">{{ wkrp.counts.rerunEntries }}</div>
-          <small class="ds-muted">Rerun Blocks</small>
+        <div class="wkrp-turntable__actions">
+          <a id="wkrp-deck-yt" class="ds-btn-secondary wkrp-btn-sm" href="https://music.youtube.com/watch?v=85_kmQ-xC6s&list=PLIPe9tOwQguU" target="_blank" rel="noopener">Listen on YouTube Music ↗</a>
+          <a id="wkrp-deck-log" class="ds-btn-secondary wkrp-btn-sm" href="/music/?track=1">Open in Song Log →</a>
         </div>
-        <div class="wkrp-vu-stat">
-          <div class="wkrp-vu-num">{{ wkrp.counts.playlistReadySongs }}</div>
-          <small class="ds-muted">Playlist Ready</small>
-        </div>
-        <div class="wkrp-vu-stat wkrp-vu-stat--alert">
-          <div class="wkrp-vu-num">{{ wkrp.counts.dvdNoteSongs }}</div>
-          <small class="ds-muted">DVD / Syndication Flags</small>
+      </div>
+
+      <!-- Silkscreen Chassis Spec Line -->
+      <div class="wkrp-chassis-specs">
+        <span>MODEL WKRP-1530 · CINCINNATI, OH</span>
+        <div class="wkrp-chassis-specs__list">
+          <span><strong>{{ wkrp.counts.totalSongRecords }}</strong> Song Cues</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>{{ wkrp.counts.originalEpisodes }}</strong> Original Broadcasts</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>{{ wkrp.counts.playlistReadySongs }}</strong> Playlist Ready</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>{{ wkrp.counts.dvdNoteSongs }}</strong> Syndication Flags</span>
         </div>
       </div>
     </div>
@@ -70,7 +175,7 @@ permalink: /wkrp/index.html
       <article class="ds-card">
         <h2 class="ds-display" style="margin-top:0;">Episodes ({{ wkrp.counts.originalEpisodes }})</h2>
         <p>Seasons 1–4 episode guide defaulting to original broadcasts with a toggle for all showings, Nielsen ratings, and synopses.</p>
-        <a class="ds-btn-primary" href="/episodes/">Browse Episodes</a>
+        <a class="ds-btn-secondary" href="/episodes/">Browse Episodes</a>
       </article>
 
       <article class="ds-card">
@@ -84,42 +189,212 @@ permalink: /wkrp/index.html
     </div>
   </div>
 </section>
+<script id="wkrp-crate-data" type="application/json">
+[{% set firstCrate = true %}{% for s in wkrp.songs %}{% if s.playlist_import_ready == "Yes" %}{% if not firstCrate %},{% endif %}{% set firstCrate = false %}{"n":{{ s.overall_track_number }},"t":{{ s.title | dump | safe }},"a":{{ (s.artist or "WKRP Cast") | dump | safe }},"e":{{ s.season_episode | dump | safe }},"et":{{ s.episode_title | dump | safe }},"c":{{ (s.scene_context or s.notes or "Logged WKRP broadcast cue.") | dump | safe }},"v":{{ (s.yt_video_id or "") | dump | safe }}}{% endif %}{% endfor %}]
+</script>
 <script>
 (function () {
   var dial = document.getElementById('wkrp-tuner-dial');
+  var trackEl = document.getElementById('wkrp-dial-track');
   var needle = document.getElementById('wkrp-dial-needle');
   var readout = document.getElementById('wkrp-dial-readout');
-  if (!dial || !needle || !readout) return;
+  var stereoLamp = document.getElementById('wkrp-stereo-lamp');
+  var vuBay = document.getElementById('wkrp-vu-bay');
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.wkrp-preset-btn[data-preset]'));
+  var shuffleBtn = document.getElementById('wkrp-drop-needle');
+
+  var deckSlot = document.getElementById('wkrp-deck-slot');
+  var deckEp = document.getElementById('wkrp-deck-ep');
+  var deckTitle = document.getElementById('wkrp-deck-title');
+  var deckArtist = document.getElementById('wkrp-deck-artist');
+  var deckCtx = document.getElementById('wkrp-deck-ctx');
+  var deckYt = document.getElementById('wkrp-deck-yt');
+  var deckLog = document.getElementById('wkrp-deck-log');
+
+  if (!dial || !needle || !readout || !trackEl) return;
+
+  var crate = [];
+  try {
+    var crateEl = document.getElementById('wkrp-crate-data');
+    if (crateEl) crate = JSON.parse(crateEl.textContent || '[]');
+  } catch (e) { crate = []; }
+
   var stations = [
-    { pct: 6, label: '550 AM · WKRP (EARLY DIAL)' },
-    { pct: 26, label: '88.9 FM · CINCINNATI ROCK' },
-    { pct: 50, label: '96.5 FM · LATE NIGHT BOOTH' },
-    { pct: 74, label: '104.3 FM · VENUS AFTER DARK' },
-    { pct: 91, label: '1490 AM · WKRP' }
+    {
+      pct: 15.9,
+      band: 'am',
+      freq: '700 AM',
+      shortName: 'LES NEWS DESK',
+      slot: '700 AM · BUCKEYE NEWSHAWK',
+      mode: 'talk',
+      track: 29,
+      title: 'Hot Blooded',
+      artist: 'Foreigner',
+      ep: 'S01E10 · A DATE WITH JENNIFER',
+      ctx: 'Played while Les gets ready',
+      url: 'https://music.youtube.com/watch?v=P4OGY0pQFG0&list=PLIPe9tOwQguU'
+    },
+    {
+      pct: 36.4,
+      band: 'am',
+      freq: '920 AM',
+      shortName: 'JOHNNY FEVER',
+      slot: '920 AM · DR. JOHNNY FEVER',
+      mode: 'music',
+      track: 22,
+      title: 'It Came Out Of The Sky',
+      artist: 'Creedence Clearwater Revival',
+      ep: "S01E07 · TURKEY'S AWAY",
+      ctx: 'Played by Johnny after the turkey incident',
+      url: 'https://music.youtube.com/watch?v=9FlvT9vxubI&list=PLIPe9tOwQguU'
+    },
+    {
+      pct: 57.9,
+      band: 'am',
+      freq: '1150 AM',
+      shortName: 'VENUS AFTER DARK',
+      slot: '1150 AM · VENUS FLYTRAP',
+      mode: 'music',
+      track: 2,
+      title: 'Dance, Dance, Dance (Yowsah, Yowsah, Yowsah)',
+      artist: 'Chic',
+      ep: 'S01E01 · PILOT',
+      ctx: 'Played by Venus at the end of the episode',
+      url: 'https://music.youtube.com/watch?v=p0-KTG_04rI&list=PLIPe9tOwQguU'
+    },
+    {
+      pct: 77.6,
+      band: 'am',
+      freq: '1360 AM',
+      shortName: 'DVD VAULT',
+      slot: '1360 AM · SYNDICATION & DVD VAULT',
+      mode: 'music',
+      track: 44,
+      title: "I'm Moving On",
+      artist: 'The Rolling Stones',
+      ep: 'S01E13 · GOODBYE JOHNNY',
+      ctx: 'Played by Johnny in the opening; later replaced in DVD syndication',
+      url: 'https://music.youtube.com/search?q=The%20Rolling%20Stones%20I%27m%20Moving%20On'
+    },
+    {
+      pct: 93.5,
+      band: 'am',
+      freq: '1530 AM',
+      shortName: 'WKRP',
+      slot: '1530 AM · WKRP FORMAT FLIP',
+      mode: 'music',
+      track: 1,
+      title: 'Queen Of The Forest',
+      artist: 'Ted Nugent',
+      ep: 'S01E01 · PILOT',
+      ctx: 'First song Johnny plays to switch formats',
+      url: 'https://music.youtube.com/watch?v=85_kmQ-xC6s&list=PLIPe9tOwQguU'
+    }
   ];
+
   var curIdx = 4;
+  var tuneTimer = null;
+
+  function pulseVu() {
+    if (vuBay) vuBay.classList.add('is-tuning');
+    if (stereoLamp) stereoLamp.classList.remove('is-lit');
+    clearTimeout(tuneTimer);
+    tuneTimer = setTimeout(function () {
+      if (vuBay) vuBay.classList.remove('is-tuning');
+      if (stereoLamp) stereoLamp.classList.add('is-lit');
+    }, 220);
+  }
+
+  function applyDeck(data) {
+    if (deckSlot) deckSlot.textContent = data.slot;
+    if (deckEp) deckEp.textContent = data.ep;
+    if (deckTitle) deckTitle.textContent = data.title;
+    if (deckArtist) deckArtist.textContent = data.artist;
+    if (deckCtx) deckCtx.textContent = data.ctx;
+    if (deckYt) deckYt.href = data.url || '{{ wkrp.playlistUrl }}';
+    if (deckLog) deckLog.href = '/music/?track=' + encodeURIComponent(String(data.track));
+  }
+
+  function setBandVisuals(band, mode) {
+    dial.classList.toggle('is-band-fm', band === 'fm');
+    dial.classList.toggle('is-band-am', band === 'am');
+    if (vuBay) vuBay.classList.toggle('is-talk', mode === 'talk');
+  }
+
+  function setActivePresetButton(activeIdx) {
+    presetBtns.forEach(function (btn) {
+      var isMatch = Number(btn.getAttribute('data-preset')) === activeIdx;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  }
+
   function tuneTo(idx, customPct) {
     curIdx = Math.max(0, Math.min(stations.length - 1, idx));
     var st = stations[curIdx];
-    needle.style.left = (typeof customPct === 'number' ? customPct : st.pct).toFixed(1) + '%';
-    readout.innerHTML = 'TUNED: <strong>' + st.label + '</strong>';
+    var pct = typeof customPct === 'number' ? customPct : st.pct;
+    needle.style.left = pct.toFixed(1) + '%';
+    readout.innerHTML = '<strong>' + st.freq + '</strong> · ' + st.shortName;
     dial.setAttribute('aria-valuenow', String(curIdx));
-    dial.setAttribute('aria-valuetext', st.label);
+    dial.setAttribute('aria-valuetext', st.freq + ' · ' + st.shortName);
+    setBandVisuals(st.band, st.mode);
+    setActivePresetButton(curIdx);
+    applyDeck(st);
+    pulseVu();
   }
+
   dial.addEventListener('click', function (e) {
-    var rect = dial.getBoundingClientRect();
-    var pct = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
+    var rect = trackEl.getBoundingClientRect();
+    var pct = Math.max(2, Math.min(98, ((e.clientX - rect.left) / rect.width) * 100));
     var best = 0;
     stations.forEach(function (s, i) {
       if (Math.abs(s.pct - pct) < Math.abs(stations[best].pct - pct)) best = i;
     });
     tuneTo(best, pct);
   });
+
   dial.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); tuneTo(curIdx + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); tuneTo(curIdx - 1); }
     else if (e.key === 'Home') { e.preventDefault(); tuneTo(0); }
     else if (e.key === 'End') { e.preventDefault(); tuneTo(stations.length - 1); }
   });
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tuneTo(Number(btn.getAttribute('data-preset')));
+    });
+  });
+
+  if (shuffleBtn && crate.length) {
+    var lastTrack = 1;
+    shuffleBtn.addEventListener('click', function () {
+      var pick = crate[Math.floor(Math.random() * crate.length)];
+      if (crate.length > 1 && pick.n === lastTrack) {
+        pick = crate[(crate.indexOf(pick) + 1) % crate.length];
+      }
+      lastTrack = pick.n;
+      var amFreq = 550 + ((pick.n * 37) % 104) * 10;
+      var pct = ((amFreq - 530) / 1070) * 100;
+      needle.style.left = Math.max(2, Math.min(98, pct)).toFixed(1) + '%';
+      readout.innerHTML = '<strong>' + amFreq + ' AM</strong> · RANDOM SPIN';
+      dial.setAttribute('aria-valuetext', amFreq + ' AM · ' + pick.t + ' by ' + pick.a);
+      setBandVisuals('am', 'music');
+      setActivePresetButton(-1);
+      var pickUrl = pick.v
+        ? 'https://music.youtube.com/watch?v=' + encodeURIComponent(pick.v) + '&list={{ wkrp.playlistId }}'
+        : 'https://music.youtube.com/search?q=' + encodeURIComponent((pick.a ? pick.a + ' ' : '') + pick.t);
+      applyDeck({
+        slot: amFreq + ' AM · BOOTH CRATE · TRACK #' + pick.n,
+        ep: pick.e + (pick.et ? ' · ' + pick.et : ''),
+        title: pick.t,
+        artist: pick.a,
+        ctx: pick.c,
+        url: pickUrl,
+        track: pick.n
+      });
+      pulseVu();
+    });
+  }
 })();
 </script>
