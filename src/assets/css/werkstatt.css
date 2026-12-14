@@ -139,10 +139,11 @@ canvas {
   margin-bottom: 4px;
 }
 .wk-kicker {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.5px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: #60a5fa;
 }
 .wk-title {
@@ -206,10 +207,11 @@ canvas {
   gap: 6px;
 }
 .wk-section-label {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.5px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: #94a3b8;
 }
 .wk-seg {

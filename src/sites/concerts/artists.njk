@@ -8,10 +8,10 @@ description: Headliners and supporting bills logged in the Ochenas Concert Archi
     <div class="ds-card concerts-hero-card" style="padding:1.5rem; margin-bottom:1.25rem;">
       <div class="concerts-stage-bar" aria-hidden="true"></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0;">Artists &amp; Headliners</h1>
+        <h1 class="ds-display ds-h1-page" style="margin:0;">Artists &amp; Headliners</h1>
         <span class="ds-badge ds-badge-accent">{{ concerts.counts.uniqueHeadliners }} Unique Headliners</span>
       </div>
-      <p class="ds-muted" style="margin:0;">Search headliners across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
+      <p class="ds-muted ds-lead">Search headliners across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
       <input id="artist-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter artist or venue..." aria-label="Filter artists or venues" />
     </div>
     <div id="artist-list" class="grid-3">
@@ -29,7 +29,7 @@ description: Headliners and supporting bills logged in the Ochenas Concert Archi
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
             <span class="ds-badge ds-badge-accent">{{ aShows.length }} {% if aShows.length == 1 %}show{% else %}shows{% endif %}</span>
           </div>
-          <h2 class="ds-display" style="font-size:1.08rem; margin:0;">{{ a }}</h2>
+          <h2 class="ds-display ds-h3-card" style="margin:0;">{{ a }}</h2>
           <ul class="ds-muted" style="margin:0; padding-left:1.1rem; font-size:0.84rem;">
             {% for s in aShows %}
               <li><a href="/shows/?show={{ s.id }}" style="text-decoration:none;"><span class="ds-mono">{{ s.date }}</span> — {{ s.venue }}{% if s.cityState %} ({{ s.cityState }}){% endif %}</a></li>

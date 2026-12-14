@@ -25,9 +25,9 @@ layout: base.njk
       </div>
 
       <div>
-        <h1 class="ds-display" style="font-size:clamp(1.8rem,3.6vw,2.65rem); margin:0.25rem 0 0.55rem;">{{ title }}</h1>
+        <h1 class="ds-display ds-h1-hero">{{ title }}</h1>
         {% if summary %}
-          <p style="font-size:1.05rem; color:#EDE4D3; max-width:68ch; margin:0;">{{ summary }}</p>
+          <p class="ds-lead" style="color:var(--ds-accent);">{{ summary }}</p>
         {% endif %}
       </div>
 

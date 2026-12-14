@@ -7,9 +7,9 @@ permalink: /wkrp/lore/index.html
   <div class="container">
     <div class="ds-card wkrp-hero-card">
       <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
-      <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>1530 AM · CAST, LORE &amp; BROADCAST ARCHIVE</span>
-      <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Cast &amp; Bios, Lore, Episode Guide &amp; Syndication Notes</h1>
-      <p class="ds-muted" style="margin:0 0 0.9rem;">Complete WKRP in Cincinnati ensemble profiles, broadcast &amp; pop-culture lore, four-season episode guide, and DVD/syndication music replacement notes.</p>
+      <span class="wkrp-kicker"><span class="wkrp-on-air-dot" aria-hidden="true"></span>1530 AM · CAST, LORE &amp; BROADCAST ARCHIVE</span>
+      <h1 class="ds-display ds-h1-page">Cast &amp; Bios, Lore, Episode Guide &amp; Syndication Notes</h1>
+      <p class="ds-muted ds-lead" style="margin-bottom:0.9rem;">Complete WKRP in Cincinnati ensemble profiles, broadcast &amp; pop-culture lore, four-season episode guide, and DVD/syndication music replacement notes.</p>
       <nav aria-label="Page sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
         <a class="ds-btn-secondary" href="#cast-bios">1. Cast &amp; Bios ({{ wkrp.castBios.length }})</a>
         <a class="ds-btn-secondary" href="#lore">2. Lore ({{ wkrp.loreEntries.length }})</a>
@@ -18,7 +18,7 @@ permalink: /wkrp/lore/index.html
       </nav>
     </div>
     <section id="cast-bios" class="ds-card" style="margin-top:1.25rem;">
-      <h2 class="ds-display" style="margin:0 0 0.25rem;">1. Cast &amp; Bios</h2>
+      <h2 class="ds-display ds-h2-section" style="margin:0 0 0.25rem;">1. Cast &amp; Bios</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0.85rem;margin-top:0.85rem;">
         {% for member in wkrp.castBios %}
           <article class="ds-callout" style="margin:0;">
@@ -32,7 +32,7 @@ permalink: /wkrp/lore/index.html
       </div>
     </section>
     <section id="lore" class="ds-card" style="margin-top:1.25rem;">
-      <h2 class="ds-display" style="margin:0 0 0.25rem;">2. Lore</h2>
+      <h2 class="ds-display ds-h2-section" style="margin:0 0 0.25rem;">2. Lore</h2>
       <div style="display:grid;gap:0.85rem;margin-top:0.85rem;">
         {% for item in wkrp.loreEntries %}
           <article class="ds-callout" style="margin:0;">
@@ -46,7 +46,7 @@ permalink: /wkrp/lore/index.html
     </section>
     <section id="episode-guide" class="ds-card" style="margin-top:1.25rem;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:0.75rem;">
-        <div><h2 class="ds-display" style="margin:0;">3. Episode Guide</h2></div>
+        <div><h2 class="ds-display ds-h2-section" style="margin:0;">3. Episode Guide</h2></div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
           <input type="search" class="ds-input" id="lore-ep-search" placeholder="Filter title, synopsis, cast..." aria-label="Filter episodes by title, synopsis, or cast">
           <select class="ds-input" id="lore-ep-season" aria-label="Filter episodes by season"><option value="all">All Seasons</option><option value="1">Season 1</option><option value="2">Season 2</option><option value="3">Season 3</option><option value="4">Season 4</option></select>
@@ -73,7 +73,7 @@ permalink: /wkrp/lore/index.html
       </div>
     </section>
     <section id="syndication-notes" class="ds-card" style="margin-top:1.25rem;overflow-x:auto;">
-      <h2 class="ds-display" style="margin:0 0 0.25rem;">4. Syndication Notes</h2>
+      <h2 class="ds-display ds-h2-section" style="margin:0 0 0.25rem;">4. Syndication Notes</h2>
       <table class="ds-table ds-table--cards" style="margin-top:0.85rem;">
         <thead><tr><th>Episode</th><th>Track &amp; Artist</th><th>Flag</th><th>Syndication / Licensing Note</th></tr></thead>
         <tbody>

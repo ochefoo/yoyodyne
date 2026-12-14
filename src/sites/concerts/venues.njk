@@ -8,10 +8,10 @@ description: Venues and cities attended across 1986–2026 in the Ochenas Concer
     <div class="ds-card concerts-hero-card" style="padding:1.5rem; margin-bottom:1.25rem;">
       <div class="concerts-stage-bar" aria-hidden="true"></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0;">Venues &amp; Cities</h1>
+        <h1 class="ds-display ds-h1-page" style="margin:0;">Venues &amp; Cities</h1>
         <span class="ds-badge ds-badge-accent">{{ concerts.counts.uniqueVenues }} Venues · {{ concerts.counts.uniqueCities }} Cities</span>
       </div>
-      <p class="ds-muted" style="margin:0;">Filter rooms and cities across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
+      <p class="ds-muted ds-lead">Filter rooms and cities across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
       <input id="venue-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter venue or city/state..." aria-label="Filter venues or cities" />
     </div>
     <div id="venue-list" class="grid-3">
@@ -24,7 +24,7 @@ description: Venues and cities attended across 1986–2026 in the Ochenas Concer
             <span class="ds-badge ds-badge-accent">{{ vShows.length }} {% if vShows.length == 1 %}show{% else %}shows{% endif %}</span>
             <span class="ds-mono ds-muted" style="font-size:0.75rem;">{{ firstShow.cityState if firstShow else "" }}</span>
           </div>
-          <h2 class="ds-display" style="font-size:1.08rem; margin:0;">{{ v }}</h2>
+          <h2 class="ds-display ds-h3-card" style="margin:0;">{{ v }}</h2>
           <ul class="ds-muted" style="margin:0; padding-left:1.1rem; font-size:0.84rem;">
             {% for s in vShows %}
               <li><a href="/shows/?show={{ s.id }}" style="text-decoration:none;"><span class="ds-mono">{{ s.date }}</span> — {{ s.headliner }}</a></li>

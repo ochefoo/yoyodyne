@@ -144,8 +144,8 @@ permalink: /wkrp/index.html
         </div>
       </div>
 
-      <h1 class="ds-display" style="margin:0.15rem 0 0;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
-      <p class="ds-muted" style="margin:0.25rem 0 0;">50,000 watts of rock &amp; roll at 1530 AM · Seasons 1–4 (1978–1982) complete broadcast cue log, episode guide, and station lore.</p>
+      <h1 class="ds-display ds-h1-hero" style="margin:0.15rem 0 0;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
+      <p class="ds-muted ds-lead" style="margin-top:0.25rem;">50,000 watts of rock &amp; roll at 1530 AM · Seasons 1–4 (1978–1982) complete broadcast cue log, episode guide, and station lore.</p>
 
       <!-- Interactive On-the-Turntable Deck -->
       <div class="wkrp-turntable" aria-live="polite">
@@ -154,6 +154,7 @@ permalink: /wkrp/index.html
           <div class="wkrp-turntable__copy">
             <div class="wkrp-turntable__kicker">
               <span id="wkrp-deck-slot">1530 AM · WKRP FORMAT FLIP</span>
+              <span class="wkrp-turntable__sep" aria-hidden="true">/</span>
               <span id="wkrp-deck-ep" class="wkrp-turntable__ep">S01E01 · PILOT</span>
             </div>
             <div class="wkrp-turntable__title">
@@ -186,19 +187,19 @@ permalink: /wkrp/index.html
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1rem;margin-top:1.25rem;">
       <article class="ds-card">
-        <h2 class="ds-display" style="margin-top:0;">Songs ({{ wkrp.counts.totalSongRecords }})</h2>
+        <h2 class="ds-display ds-h3-card">Songs ({{ wkrp.counts.totalSongRecords }})</h2>
         <p>Filter every song cue by season, artist, entry type, scene role, DVD/syndication notes, and YouTube Music links.</p>
         <a class="ds-btn-primary" href="/music/">Browse Songs</a>
       </article>
 
       <article class="ds-card">
-        <h2 class="ds-display" style="margin-top:0;">Episodes ({{ wkrp.counts.originalEpisodes }})</h2>
+        <h2 class="ds-display ds-h3-card">Episodes ({{ wkrp.counts.originalEpisodes }})</h2>
         <p>Seasons 1–4 episode guide defaulting to original broadcasts with a toggle for all showings, Nielsen ratings, and synopses.</p>
         <a class="ds-btn-secondary" href="/episodes/">Browse Episodes</a>
       </article>
 
       <article class="ds-card">
-        <h2 class="ds-display" style="margin-top:0;">Artists, Cast &amp; Lore</h2>
+        <h2 class="ds-display ds-h3-card">Artists, Cast &amp; Lore</h2>
         <p>Explore repeat artists across the station log alongside DVD music replacements, cast bios, and broadcast lore.</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <a class="ds-btn-secondary" href="/artists/">Artists Index</a>

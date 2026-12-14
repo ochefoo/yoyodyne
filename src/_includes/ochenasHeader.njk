@@ -75,7 +75,9 @@
   line-height: 1;
   flex-shrink: 0;
 }
-.ochenas-header .ds-display {
+.ochenas-header .ds-display,
+.ochenas-mobile-drawer .brand-lockup .ds-display {
+  font-family: "Bitter", Georgia, serif;
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -374,7 +376,7 @@ html.d8-warp { animation: d8-warp 1.5s ease-in-out; }
   <div class="ochenas-mobile-drawer__head">
     <a href="https://ochenas.com/" class="brand-lockup" style="display:inline-flex;align-items:center;gap:10px;color:#f8fafc;text-decoration:none;">
       <span class="brand-mark" style="display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#1e293b;border:1px solid color-mix(in srgb,var(--och-ch,#EDE4D3) 55%,rgba(148,163,184,0.35));font-weight:700;font-size:14px;">JO</span>
-      <span style="font-weight:700;font-size:16px;">{{ siteTitle or "ochenas.com" }}</span>
+      <span class="ds-display" style="font-size:16px;">{{ siteTitle or "ochenas.com" }}</span>
     </a>
     <button type="button" class="ochenas-menu-btn" style="display:inline-flex;" data-ochenas-menu-close aria-label="Close navigation menu">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">

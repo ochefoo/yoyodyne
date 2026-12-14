@@ -8,10 +8,10 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
     <div class="ds-card concerts-hero-card" style="padding:1.5rem; margin-bottom:1.25rem;">
       <div class="concerts-stage-bar" aria-hidden="true"></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0;">Master Show &amp; Setlist Log</h1>
+        <h1 class="ds-display ds-h1-page" style="margin:0;">Master Show &amp; Setlist Log</h1>
         <span id="shows-count-badge" class="ds-badge ds-badge-accent" aria-live="polite">Showing {{ concerts.counts.totalShows }} of {{ concerts.counts.totalShows }} shows</span>
       </div>
-      <p class="ds-muted" style="margin:0;">Filter by artist, opener, venue, city, decade, tour, or crew — select any show to expand details and setlists.</p>
+      <p class="ds-muted ds-lead">Filter by artist, opener, venue, city, decade, tour, or crew — select any show to expand details and setlists.</p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr)); gap:0.65rem;">
         <input id="filter-query" type="search" class="ds-input" placeholder="Search band, venue, tour, crew..." aria-label="Search shows" />
         <select id="filter-decade" class="ds-input" aria-label="Filter by decade">
