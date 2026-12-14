@@ -10,7 +10,7 @@
   border-bottom: 2px solid var(--och-ch, #EDE4D3);
   box-shadow: 0 4px 18px color-mix(in srgb, var(--och-ch, #EDE4D3) 14%, transparent);
   color: #f8fafc;
-  padding: 14px 24px 10px;
+  padding: 15px 24px 13px;
   margin: 0;
   box-sizing: border-box;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -37,11 +37,11 @@
 }
 .ochenas-header__bar {
   margin-top: 10px;
-  padding-top: 9px;
-  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  padding-top: 2px;
+  border-top: 0;
   font-size: 12px;
   color: #94a3b8;
-  min-height: 28px;
+  min-height: 24px;
 }
 .ochenas-identity, .ochenas-right, .ochenas-header .nav-links.ochenas-switcher, .ochenas-crumb {
   display: flex;
@@ -87,13 +87,13 @@
 .ochenas-crumb__sub { color: #f8fafc; text-decoration: none; font-weight: 600; }
 .ochenas-crumb__sub:hover { text-decoration: underline; }
 .ochenas-crumb__page { color: #94a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 24ch; }
-.ochenas-right { gap: 12px; }
-.ochenas-header .nav-links.ochenas-switcher { gap: 6px; }
+.ochenas-right { gap: 16px; }
+.ochenas-header .nav-links.ochenas-switcher { gap: 10px; }
 .ochenas-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
+  gap: 7px;
+  padding: 7px 15px;
   border-radius: 999px;
   font-size: 13.5px;
   font-weight: 500;
@@ -115,8 +115,10 @@
 .ochenas-pill[data-ch="wkrp"] { --pill-ch: #FF7A1A; }
 .ochenas-pill[data-ch="concerts"] { --pill-ch: #A855F7; }
 .ochenas-pill[data-ch="werkstatt"] { --pill-ch: #3B82F6; }
-.ochenas-pill:hover { color: #fff; background: rgba(148, 163, 184, 0.14); }
+.ochenas-pill:hover { color: #fff; background: rgba(148, 163, 184, 0.14); text-decoration: none; }
 .ochenas-pill.is-active {
+  padding: 7px 16px;
+  margin-inline: 2px;
   background: var(--och-ch-soft, rgba(148, 163, 184, 0.26));
   color: var(--och-ch-text, #fff);
   border-color: color-mix(in srgb, var(--och-ch, #94a3b8) 50%, transparent);
@@ -230,7 +232,7 @@
 .ochenas-mobile-nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 .ochenas-mobile-nav a {
   display: flex;
@@ -238,7 +240,7 @@
   justify-content: space-between;
   gap: 10px;
   min-height: 44px;
-  padding: 10px 12px;
+  padding: 10px 14px;
   border-radius: 8px;
   color: #e2e8f0;
   text-decoration: none;
