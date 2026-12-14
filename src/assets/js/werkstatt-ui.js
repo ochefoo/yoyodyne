@@ -210,7 +210,7 @@
   }
   var startMobileClosed = window.innerWidth < 960;
   addEdgeTab(layerHud, 'LAYERS', startMobileClosed);
-  addEdgeTab(bomPanel, 'BOM', true);
+  addEdgeTab(bomPanel, 'BOM', startMobileClosed);
   syncDrawerState();
 
   if (drawerBackdrop) {
