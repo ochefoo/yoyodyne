@@ -1,7 +1,7 @@
 ---
 permalink: /concerts/shows/index.html
 title: Shows
-description: Searchable and filterable gigography of all 92 shows from 1986 to 2026 with slide-over show details.
+description: Searchable and filterable gigography of all 92 shows from 1986 to 2026 with expandable show details and setlists.
 ---
 <section class="page-section" style="padding-top:2rem; border-bottom:none;">
   <div class="container">
@@ -11,7 +11,7 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
         <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0;">Master Show &amp; Setlist Log</h1>
         <span id="shows-count-badge" class="ds-badge ds-badge-accent" aria-live="polite">Showing {{ concerts.counts.totalShows }} of {{ concerts.counts.totalShows }} shows</span>
       </div>
-      <p class="ds-muted" style="margin:0;">Filter by artist, opener, venue, city, decade, tour, or crew. Select any show to open its full setlist.</p>
+      <p class="ds-muted" style="margin:0;">Filter by artist, opener, venue, city, decade, tour, or crew — select any show to expand details and setlists.</p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr)); gap:0.65rem;">
         <input id="filter-query" type="search" class="ds-input" placeholder="Search band, venue, tour, crew..." aria-label="Search shows" />
         <select id="filter-decade" class="ds-input" aria-label="Filter by decade">
@@ -52,7 +52,6 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
               <th>Headliner &amp; Bill</th>
               <th>Venue &amp; Location</th>
               <th>Tour / Setlist</th>
-              <th>Details</th>
             </tr>
           </thead>
           <tbody>
@@ -73,14 +72,25 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
                 data-festival="{{ 'true' if show.festival else 'false' }}"
                 data-has-setlist="{{ 'true' if (show.setlist and show.setlist.length > 0) else 'false' }}"
                 data-search="{{ (show.date + " " + show.headliner + " " + show.openersRaw + " " + show.venue + " " + show.cityState + " " + show.tour + " " + show.festival + " " + show.companions) | lower | escape }}"
-                style="cursor:pointer;"
               >
                 <td class="ds-mono cell-kicker" data-label="Date" style="white-space:nowrap;">
                   <strong>{{ show.date }}</strong>
                 </td>
                 <td class="cell-title">
-                  <div><strong>{{ show.headliner }}</strong>{% if show.festival %} <span class="ds-badge concerts-badge-fest">{{ show.festival }}</span>{% endif %}</div>
-                  {% if show.openers.length > 0 %}<div class="ds-muted" style="font-size:0.8rem;">w/ {{ show.openers | join(", ") }}</div>{% endif %}
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                    <button
+                      type="button"
+                      class="concert-row-trigger"
+                      data-show-id="{{ show.id }}"
+                      aria-expanded="false"
+                      aria-controls="concert-drawer-{{ show.id }}"
+                    >
+                      <span class="concerts-chev" aria-hidden="true">▸</span>
+                      <strong>{{ show.headliner }}</strong>
+                    </button>
+                    {% if show.festival %}<span class="ds-badge concerts-badge-fest">{{ show.festival }}</span>{% endif %}
+                  </div>
+                  {% if show.openers.length > 0 %}<div class="ds-muted" style="font-size:0.8rem; margin-top:0.15rem;">w/ {{ show.openers | join(", ") }}</div>{% endif %}
                 </td>
                 <td class="cell-labeled" data-label="Venue">
                   <div>{{ show.venue }}</div>
@@ -92,17 +102,9 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
                     {% if show.songCount > 0 %}<span class="ds-badge concerts-badge-songs">{{ show.songCount }} songs</span>{% else %}<span class="ds-muted">—</span>{% endif %}
                   </div>
                 </td>
-                <td class="ds-mono cell-actions" style="font-size:0.78rem; white-space:nowrap;">
-                  <div>
-                    <button
-                      type="button"
-                      class="ds-btn-secondary concert-open-btn"
-                      data-show-id="{{ show.id }}"
-                      style="padding:0.35rem 0.7rem; font-size:0.78rem; color:#D8B4FE; border-color:rgba(168,85,247,0.48);"
-                      aria-label="Open setlist for {{ show.headliner | escape }} on {{ show.date }}"
-                    >Setlist →</button>
-                  </div>
-                </td>
+              </tr>
+              <tr id="concert-drawer-{{ show.id }}" class="concert-drawer-row" hidden>
+                <td colspan="4" class="concert-drawer-cell"></td>
               </tr>
             {% endfor %}
           </tbody>
@@ -112,27 +114,10 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
   </div>
 </section>
 
-<div id="show-drawer-backdrop" class="concerts-drawer-backdrop" aria-hidden="true"></div>
-<aside id="show-drawer" class="ds-card concerts-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-  <div class="concerts-stage-bar" aria-hidden="true"></div>
-  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; margin-bottom:0.75rem;">
-    <div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-bottom:0.35rem;">
-        <span id="drawer-date" class="ds-badge ds-badge-accent"></span>
-        <span id="drawer-festival" class="ds-badge concerts-badge-fest" hidden></span>
-      </div>
-      <h2 id="drawer-title" class="ds-display" style="font-size:1.45rem; margin:0;"></h2>
-      <p id="drawer-venue" class="ds-mono ds-muted" style="font-size:0.78rem; margin:0.25rem 0 0;"></p>
-    </div>
-    <button id="drawer-close" type="button" class="ds-btn-secondary">Close</button>
-  </div>
-  <div id="drawer-body" style="display:flex; flex-direction:column; gap:0.85rem; font-size:0.9rem;"></div>
-</aside>
-
 <script>
 (function () {
   const showsData = {{ concerts.shows | dump | safe }};
-  const byId = Object.fromEntries(showsData.map(s => [s.id, s]));
+  const byId = Object.fromEntries(showsData.map(s => [String(s.id), s]));
   const qEl = document.getElementById("filter-query");
   const dEl = document.getElementById("filter-decade");
   const yEl = document.getElementById("filter-year");
@@ -141,14 +126,15 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
   const resetBtn = document.getElementById("filter-reset");
   const badgeEl = document.getElementById("shows-count-badge");
   const rows = Array.from(document.querySelectorAll("#shows-table tbody tr.concert-row"));
-  const backdrop = document.getElementById("show-drawer-backdrop");
-  const drawer = document.getElementById("show-drawer");
-  const drawerDate = document.getElementById("drawer-date");
-  const drawerFest = document.getElementById("drawer-festival");
-  const drawerTitle = document.getElementById("drawer-title");
-  const drawerVenue = document.getElementById("drawer-venue");
-  const drawerBody = document.getElementById("drawer-body");
-  const drawerClose = document.getElementById("drawer-close");
+
+  const drawerMap = new Map();
+  rows.forEach(row => {
+    const id = row.dataset.showId;
+    const dr = document.getElementById("concert-drawer-" + id);
+    if (dr) drawerMap.set(row, dr);
+  });
+
+  let openState = null; // { row, drawerRow, btn }
 
   function escHtml(str) {
     return String(str || "")
@@ -156,6 +142,155 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function closeOpenDrawer(restoreFocus) {
+    if (!openState) return;
+    const st = openState;
+    openState = null;
+    const cell = st.drawerRow.querySelector(".concert-drawer-cell");
+    if (cell) cell.innerHTML = "";
+    st.drawerRow.hidden = true;
+    st.row.classList.remove("is-drawer-collapsed");
+    st.btn.setAttribute("aria-expanded", "false");
+    if (restoreFocus && st.btn && document.body.contains(st.btn)) {
+      st.btn.focus();
+    }
+  }
+
+  function buildDrawerHtml(s) {
+    const venueLine = [s.venue, s.cityState].filter(Boolean).join(" · ");
+    const hasSetlist = Array.isArray(s.setlist) && s.setlist.length > 0;
+    const hasOpenersList = Array.isArray(s.openerSetlists) && s.openerSetlists.some(op => op.songs && op.songs.length);
+
+    const badges = [
+      '<span class="ds-badge ds-badge-accent">' + escHtml(s.date) + '</span>'
+    ];
+    if (s.festival) badges.push('<span class="ds-badge concerts-badge-fest">' + escHtml(s.festival) + '</span>');
+    if (s.songCount > 0) badges.push('<span class="ds-badge concerts-badge-songs">' + s.songCount + ' songs</span>');
+
+    const metaItems = [];
+    if (venueLine) {
+      metaItems.push(
+        '<div class="concerts-drawer-meta__item">' +
+          '<div class="concerts-drawer-meta__label">Venue &amp; City</div>' +
+          '<div class="concerts-drawer-meta__val">' + escHtml(venueLine) + '</div>' +
+        '</div>'
+      );
+    }
+    if (s.openers && s.openers.length) {
+      metaItems.push(
+        '<div class="concerts-drawer-meta__item">' +
+          '<div class="concerts-drawer-meta__label">Supporting Bill</div>' +
+          '<div class="concerts-drawer-meta__val"><strong>' + escHtml(s.openers.join(", ")) + '</strong></div>' +
+        '</div>'
+      );
+    }
+    if (s.tour) {
+      metaItems.push(
+        '<div class="concerts-drawer-meta__item">' +
+          '<div class="concerts-drawer-meta__label">Tour</div>' +
+          '<div class="concerts-drawer-meta__val">' + escHtml(s.tour) + '</div>' +
+        '</div>'
+      );
+    }
+    if (s.companions) {
+      metaItems.push(
+        '<div class="concerts-drawer-meta__item">' +
+          '<div class="concerts-drawer-meta__label">Who Was There</div>' +
+          '<div class="concerts-drawer-meta__val">' + escHtml(s.companions) + '</div>' +
+        '</div>'
+      );
+    }
+
+    let openerBlocks = "";
+    if (hasOpenersList) {
+      openerBlocks = s.openerSetlists
+        .filter(op => op.songs && op.songs.length)
+        .map(op =>
+          '<details class="concerts-setlist-sheet concerts-setlist-sheet--opener" style="margin-top:0.65rem;">' +
+            '<summary style="cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; font-family:var(--ds-font-mono); font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#F9A8D4;">' +
+              '<span>Opener Setlist · ' + escHtml(op.artist) + ' (' + op.songs.length + ')</span>' +
+              '<span aria-hidden="true">▾</span>' +
+            '</summary>' +
+            '<ol class="concerts-setlist-ol">' +
+              op.songs.map(song => '<li><span>' + escHtml(song) + '</span></li>').join("") +
+            '</ol>' +
+          '</details>'
+        ).join("");
+    }
+
+    let setlistCol = "";
+    if (hasSetlist) {
+      const colClass = s.setlist.length >= 8 ? "concerts-setlist-ol concerts-setlist-ol--cols" : "concerts-setlist-ol";
+      setlistCol =
+        '<div class="concerts-setlist-sheet">' +
+          '<div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">' +
+            '<span class="ds-mono" style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#E9D5FF;">' + escHtml(s.headliner) + ' — Setlist</span>' +
+            '<span class="ds-badge concerts-badge-songs">' + s.setlist.length + ' songs</span>' +
+          '</div>' +
+          '<ol class="' + colClass + '">' +
+            s.setlist.map(song => '<li><span>' + escHtml(song) + '</span></li>').join("") +
+          '</ol>' +
+        '</div>';
+    }
+
+    const actions = [];
+    if (s.setlistfmUrl) {
+      actions.push('<a class="ds-btn-secondary concerts-btn-sm" href="' + escHtml(s.setlistfmUrl) + '" target="_blank" rel="noopener noreferrer">View on Setlist.fm ↗</a>');
+    }
+    if (s.archiveUrl) {
+      actions.push('<a class="ds-btn-secondary concerts-btn-sm" href="' + escHtml(s.archiveUrl) + '" target="_blank" rel="noopener noreferrer">View on Archive.org ↗</a>');
+    }
+
+    return (
+      '<div class="concerts-inline-drawer' + (s.festival ? ' concerts-inline-drawer--festival' : '') + '">' +
+        '<div class="concerts-inline-drawer__head">' +
+          '<div>' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">' + badges.join("") + '</div>' +
+            '<h3 class="ds-display" style="margin:0; font-size:1.3rem;">' + escHtml(s.headliner) + '</h3>' +
+            (venueLine ? '<p class="ds-mono ds-muted" style="margin:0.2rem 0 0; font-size:0.78rem;">' + escHtml(venueLine) + '</p>' : '') +
+          '</div>' +
+          '<button type="button" class="ds-btn-secondary concerts-btn-sm concerts-drawer-close" aria-label="Close show details">Close ✕</button>' +
+        '</div>' +
+        '<div class="concerts-drawer-grid' + (hasSetlist ? '' : ' concerts-drawer-grid--no-setlist') + '">' +
+          '<div>' +
+            (metaItems.length ? '<div class="concerts-drawer-meta">' + metaItems.join("") + '</div>' : '<p class="ds-muted" style="margin:0; font-size:0.86rem;">No additional metadata logged for this show yet.</p>') +
+            openerBlocks +
+          '</div>' +
+          setlistCol +
+        '</div>' +
+        (actions.length ? '<div class="concerts-drawer-actions">' + actions.join("") + '</div>' : '') +
+      '</div>'
+    );
+  }
+
+  function openDrawerForRow(row, moveFocus) {
+    const id = row.dataset.showId;
+    const s = byId[id];
+    const drawerRow = drawerMap.get(row);
+    const btn = row.querySelector(".concert-row-trigger");
+    if (!s || !drawerRow || !btn) return;
+
+    if (openState && openState.row === row) {
+      closeOpenDrawer(true);
+      return;
+    }
+
+    closeOpenDrawer(false);
+
+    const cell = drawerRow.querySelector(".concert-drawer-cell");
+    cell.innerHTML = buildDrawerHtml(s);
+    drawerRow.hidden = false;
+    row.classList.add("is-drawer-collapsed");
+    btn.setAttribute("aria-expanded", "true");
+    openState = { row, drawerRow, btn };
+
+    const closeBtn = cell.querySelector(".concerts-drawer-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => closeOpenDrawer(true));
+      if (moveFocus) closeBtn.focus();
+    }
   }
 
   function applyFilters() {
@@ -172,92 +307,13 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
       const matchC = !c || r.dataset.city === c;
       const matchSet = !onlySet || r.dataset.hasSetlist === "true";
       const ok = matchQ && matchD && matchY && matchC && matchSet;
-      r.style.display = ok ? "" : "none";
+      r.hidden = !ok;
+      if (!ok && openState && openState.row === r) {
+        closeOpenDrawer(false);
+      }
       if (ok) shown++;
     }
     if (badgeEl) badgeEl.textContent = "Showing " + shown + " of " + rows.length + " shows";
-  }
-
-  function closeDrawer() {
-    if (!drawer || drawer.style.display === "none") return;
-    drawer.style.display = "none";
-    if (backdrop) backdrop.style.display = "none";
-    if (window.YoyoDialog) {
-      window.YoyoDialog.close(drawer);
-    } else {
-      document.body.style.overflow = "";
-    }
-  }
-
-  function openDrawer(id) {
-    const s = byId[id];
-    if (!s || !drawer) return;
-    drawerDate.textContent = s.date;
-    if (drawerFest) {
-      if (s.festival) {
-        drawerFest.textContent = s.festival;
-        drawerFest.hidden = false;
-      } else {
-        drawerFest.hidden = true;
-      }
-    }
-    drawerTitle.textContent = s.headliner;
-    drawerVenue.textContent = [s.venue, s.cityState].filter(Boolean).join(" · ");
-
-    const lines = [];
-    const meta = [];
-    if (s.openers && s.openers.length) meta.push("<div><span class=\"ds-muted\">Openers:</span> <strong>" + escHtml(s.openers.join(", ")) + "</strong></div>");
-    if (s.tour) meta.push("<div><span class=\"ds-muted\">Tour:</span> " + escHtml(s.tour) + "</div>");
-    if (s.companions) meta.push("<div><span class=\"ds-muted\">Who Was There:</span> " + escHtml(s.companions) + "</div>");
-    if (meta.length) lines.push("<div style=\"display:flex; flex-direction:column; gap:0.3rem;\">" + meta.join("") + "</div>");
-
-    if (s.setlist && s.setlist.length) {
-      lines.push(
-        "<div class=\"concerts-setlist-sheet\">" +
-          "<div style=\"display:flex; align-items:center; justify-content:space-between; gap:0.5rem;\">" +
-            "<span class=\"ds-mono\" style=\"font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#E9D5FF;\">" + escHtml(s.headliner) + " — Setlist</span>" +
-            "<span class=\"ds-badge concerts-badge-songs\">" + s.setlist.length + " songs</span>" +
-          "</div>" +
-          "<ol class=\"concerts-setlist-ol\">" +
-            s.setlist.map(song => "<li><span>" + escHtml(song) + "</span></li>").join("") +
-          "</ol>" +
-        "</div>"
-      );
-    } else if (s.songCount > 0) {
-      lines.push("<div class=\"concerts-setlist-sheet ds-muted\" style=\"font-size:0.82rem;\">Logged Song Count: " + s.songCount + "</div>");
-    }
-
-    if (s.openerSetlists && s.openerSetlists.length) {
-      for (const op of s.openerSetlists) {
-        if (!op.songs || !op.songs.length) continue;
-        lines.push(
-          "<details class=\"concerts-setlist-sheet concerts-setlist-sheet--opener\">" +
-            "<summary style=\"cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; font-family:var(--ds-font-mono); font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#F9A8D4;\">" +
-              "<span>Opener Setlist · " + escHtml(op.artist) + " (" + op.songs.length + ")</span>" +
-              "<span>▾</span>" +
-            "</summary>" +
-            "<ol class=\"concerts-setlist-ol\">" +
-              op.songs.map(song => "<li><span>" + escHtml(song) + "</span></li>").join("") +
-            "</ol>" +
-          "</details>"
-        );
-      }
-    }
-
-    const ext = [];
-    if (s.setlistfmUrl) ext.push("<a class=\"ds-btn-primary\" href=\"" + escHtml(s.setlistfmUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\">View on Setlist.fm →</a>");
-    if (s.archiveUrl) ext.push("<a class=\"ds-btn-secondary\" href=\"" + escHtml(s.archiveUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\">View on Archive.org →</a>");
-    if (ext.length) lines.push("<div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.25rem;\">" + ext.join("") + "</div>");
-
-    drawerBody.innerHTML = lines.join("") || "<p class=\"ds-muted\">No additional metadata logged for this entry.</p>";
-    if (backdrop) backdrop.style.display = "block";
-    drawer.style.display = "block";
-    if (window.YoyoDialog) {
-      window.YoyoDialog.open(drawer, { onClose: closeDrawer, initialFocus: drawerClose });
-    } else {
-      document.body.style.overflow = "hidden";
-      if (drawerClose) drawerClose.focus();
-    }
   }
 
   qEl?.addEventListener("input", applyFilters);
@@ -273,14 +329,16 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
     if (setEl) setEl.checked = false;
     applyFilters();
   });
+
   rows.forEach(r => r.addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
-    openDrawer(r.dataset.showId);
+    openDrawerForRow(r, true);
   }));
-  drawerClose?.addEventListener("click", closeDrawer);
-  backdrop?.addEventListener("click", closeDrawer);
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer && drawer.style.display === "block" && !window.YoyoDialog) closeDrawer();
+    if (e.key === "Escape" && openState && openState.drawerRow.contains(document.activeElement)) {
+      closeOpenDrawer(true);
+    }
   });
 
   const params = new URLSearchParams(window.location.search);
@@ -291,7 +349,12 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
     applyFilters();
   }
   if (initShow && byId[initShow]) {
-    openDrawer(initShow);
+    const targetRow = rows.find(r => r.dataset.showId === String(initShow));
+    if (targetRow) {
+      openDrawerForRow(targetRow, false);
+      const dr = drawerMap.get(targetRow);
+      if (dr) dr.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   }
 })();
 </script>
