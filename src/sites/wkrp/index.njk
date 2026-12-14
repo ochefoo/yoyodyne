@@ -111,22 +111,41 @@ permalink: /wkrp/index.html
             </div>
           </div>
         </div>
+
+        <div class="wkrp-source-slot">
+          <button type="button" id="wkrp-drop-needle" class="wkrp-preset-key" aria-pressed="false">
+            <span class="wkrp-preset-key__freq">Drop the Needle ↻</span>
+            <span class="wkrp-preset-key__name">Random Crate Spin</span>
+          </button>
+        </div>
+
+        <!-- Ganged AM Push-Button Presets (Ordered Left-to-Right Matching the AM Scale) -->
+        <div class="wkrp-preset-bank" role="group" aria-label="Receiver AM station presets">
+          <button type="button" class="wkrp-preset-key" data-preset="0" aria-pressed="false">
+            <span class="wkrp-preset-key__freq">700</span>
+            <span class="wkrp-preset-key__name">Les News</span>
+          </button>
+          <button type="button" class="wkrp-preset-key" data-preset="1" aria-pressed="false">
+            <span class="wkrp-preset-key__freq">920</span>
+            <span class="wkrp-preset-key__name">Fever</span>
+          </button>
+          <button type="button" class="wkrp-preset-key" data-preset="2" aria-pressed="false">
+            <span class="wkrp-preset-key__freq">1150</span>
+            <span class="wkrp-preset-key__name">Venus</span>
+          </button>
+          <button type="button" class="wkrp-preset-key" data-preset="3" aria-pressed="false">
+            <span class="wkrp-preset-key__freq">1360</span>
+            <span class="wkrp-preset-key__name">DVD Vault</span>
+          </button>
+          <button type="button" class="wkrp-preset-key is-active" data-preset="4" aria-pressed="true">
+            <span class="wkrp-preset-key__freq">1530</span>
+            <span class="wkrp-preset-key__name">WKRP</span>
+          </button>
+        </div>
       </div>
 
       <h1 class="ds-display" style="margin:0.15rem 0 0;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
       <p class="ds-muted" style="margin:0.25rem 0 0;">50,000 watts of rock &amp; roll at 1530 AM · Seasons 1–4 (1978–1982) complete broadcast cue log, episode guide, and station lore.</p>
-
-      <!-- Station Presets & Drop the Needle Shuffle -->
-      <div class="wkrp-preset-bar" role="group" aria-label="Receiver AM station presets">
-        <div class="wkrp-preset-group">
-          <button type="button" class="wkrp-preset-btn is-active" data-preset="4" aria-pressed="true"><span class="wkrp-preset-led" aria-hidden="true"></span>1530 AM · WKRP</button>
-          <button type="button" class="wkrp-preset-btn" data-preset="1" aria-pressed="false"><span class="wkrp-preset-led" aria-hidden="true"></span>920 AM · Fever</button>
-          <button type="button" class="wkrp-preset-btn" data-preset="2" aria-pressed="false"><span class="wkrp-preset-led" aria-hidden="true"></span>1150 AM · Venus</button>
-          <button type="button" class="wkrp-preset-btn" data-preset="3" aria-pressed="false"><span class="wkrp-preset-led" aria-hidden="true"></span>1360 AM · DVD Vault</button>
-          <button type="button" class="wkrp-preset-btn" data-preset="0" aria-pressed="false"><span class="wkrp-preset-led" aria-hidden="true"></span>700 AM · Les News</button>
-        </div>
-        <button type="button" id="wkrp-drop-needle" class="wkrp-preset-btn wkrp-preset-shuffle">Drop the Needle ↻</button>
-      </div>
 
       <!-- Interactive On-the-Turntable Deck -->
       <div class="wkrp-turntable" aria-live="polite">
@@ -200,7 +219,7 @@ permalink: /wkrp/index.html
   var readout = document.getElementById('wkrp-dial-readout');
   var stereoLamp = document.getElementById('wkrp-stereo-lamp');
   var vuBay = document.getElementById('wkrp-vu-bay');
-  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.wkrp-preset-btn[data-preset]'));
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.wkrp-preset-key[data-preset]'));
   var shuffleBtn = document.getElementById('wkrp-drop-needle');
 
   var deckSlot = document.getElementById('wkrp-deck-slot');
@@ -327,6 +346,11 @@ permalink: /wkrp/index.html
       btn.classList.toggle('is-active', isMatch);
       btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
+    if (shuffleBtn) {
+      var isRandom = activeIdx === -1;
+      shuffleBtn.classList.toggle('is-active', isRandom);
+      shuffleBtn.setAttribute('aria-pressed', isRandom ? 'true' : 'false');
+    }
   }
 
   function tuneTo(idx, customPct) {
