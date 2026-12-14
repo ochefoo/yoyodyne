@@ -12,7 +12,7 @@ description: Venues and cities attended across 1986–2026 in the Ochenas Concer
         <span class="ds-badge ds-badge-accent">{{ concerts.counts.uniqueVenues }} Venues · {{ concerts.counts.uniqueCities }} Cities</span>
       </div>
       <p class="ds-muted" style="margin:0;">Filter rooms and cities across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
-      <input id="venue-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter venue or city/state..." />
+      <input id="venue-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter venue or city/state..." aria-label="Filter venues or cities" />
     </div>
     <div id="venue-list" class="grid-3">
       {% for v in concerts.facets.venues %}

@@ -89,20 +89,24 @@
         if (query && !(item.item + ' ' + item.cat).toLowerCase().includes(query)) return;
         (categories[item.cat] = categories[item.cat] || []).push({ item: item, index: items.indexOf(item) });
       });
+      function escAttr(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
       list.innerHTML = Object.keys(categories).map(function (category) {
-        return '<div class="space-y-1"><div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">' +
-          category + '</div>' + categories[category].map(function (row) {
+        return '<div class="wk-bom-cat"><div class="wk-bom-cat-title">' +
+          escAttr(category) + '</div>' + categories[category].map(function (row) {
             var item = row.item;
             var subtotal = (+item.qty || 0) * (+item.unitCost || 0);
-            return '<div class="p-2 rounded-lg bg-slate-900/60 border border-slate-700/60 space-y-1"><div class="flex justify-between gap-2"><span class="text-slate-200 font-medium">' +
-              item.item + '</span><span class="font-mono text-emerald-300 shrink-0">' + fmt(subtotal) +
-              '</span></div><div class="flex items-center gap-1.5 text-[10px] text-slate-400"><input data-i="' +
-              row.index + '" data-f="qty" type="number" step="any" value="' + item.qty +
-              '" class="w-14 px-1 py-0.5 rounded bg-slate-950 border border-slate-700 text-slate-200 font-mono"/><span>' +
-              item.unit + ' × $</span><input data-i="' + row.index + '" data-f="unitCost" type="number" step="any" value="' +
-              item.unitCost + '" class="w-20 px-1 py-0.5 rounded bg-slate-950 border border-slate-700 text-slate-200 font-mono"/></div></div>';
+            var safeName = escAttr(item.item);
+            return '<div class="wk-bom-item"><div class="wk-bom-item-top"><span class="wk-bom-item-name">' +
+              safeName + '</span><span class="wk-bom-item-sub">' + fmt(subtotal) +
+              '</span></div><div class="wk-bom-item-edit"><input data-i="' +
+              row.index + '" data-f="qty" type="number" step="any" aria-label="Quantity for ' + safeName + '" value="' + item.qty +
+              '" class="wk-input wk-input--sm"/><span>' +
+              escAttr(item.unit) + ' × $</span><input data-i="' + row.index + '" data-f="unitCost" type="number" step="any" aria-label="Unit cost in dollars for ' + safeName + '" value="' +
+              item.unitCost + '" class="wk-input wk-input--md"/></div></div>';
           }).join('') + '</div>';
-      }).join('') || '<div class="py-4 text-center text-[11px] text-slate-500">No BOM items in the active layer selection.</div>';
+      }).join('') || '<div class="wk-bom-empty">No BOM items in the active layer selection.</div>';
       list.querySelectorAll('input').forEach(function (input) {
         input.addEventListener('change', function () {
           items[+input.dataset.i][input.dataset.f] = parseFloat(input.value) || 0;
@@ -173,26 +177,63 @@
     return { badge: badge };
   }
 
+  var drawerBackdrop = document.getElementById('werkstatt-drawer-backdrop');
+  var drawerTabs = [];
+
+  function syncDrawerState() {
+    var anyOpenMobile = window.innerWidth < 960 && (!layerHud.classList.contains('drawer-closed') || !bomPanel.classList.contains('drawer-closed'));
+    if (drawerBackdrop) drawerBackdrop.hidden = !anyOpenMobile;
+    drawerTabs.forEach(function (item) {
+      var isOpen = !item.panel.classList.contains('drawer-closed');
+      item.tab.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
   function addEdgeTab(panel, label, startClosed) {
     var tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'drawer-edge-tab';
     tab.textContent = label;
+    tab.setAttribute('aria-controls', panel.id || '');
+    tab.setAttribute('aria-label', 'Toggle ' + label + ' panel');
     panel.appendChild(tab);
     if (startClosed) panel.classList.add('drawer-closed');
+    drawerTabs.push({ panel: panel, tab: tab });
     tab.addEventListener('click', function () {
       var opening = panel.classList.contains('drawer-closed');
       if (opening && window.innerWidth < 960) {
         (panel === layerHud ? bomPanel : layerHud).classList.add('drawer-closed');
       }
       panel.classList.toggle('drawer-closed');
+      syncDrawerState();
     });
   }
-  addEdgeTab(layerHud, 'LAYERS', false);
+  var startMobileClosed = window.innerWidth < 960;
+  addEdgeTab(layerHud, 'LAYERS', startMobileClosed);
   addEdgeTab(bomPanel, 'BOM', true);
+  syncDrawerState();
+
+  if (drawerBackdrop) {
+    drawerBackdrop.addEventListener('click', function () {
+      layerHud.classList.add('drawer-closed');
+      bomPanel.classList.add('drawer-closed');
+      syncDrawerState();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && window.innerWidth < 960) {
+      if (!layerHud.classList.contains('drawer-closed') || !bomPanel.classList.contains('drawer-closed')) {
+        layerHud.classList.add('drawer-closed');
+        bomPanel.classList.add('drawer-closed');
+        syncDrawerState();
+      }
+    }
+  });
 
   var oldBomBtn = document.getElementById('toggle-bom-btn');
   if (oldBomBtn) oldBomBtn.style.display = 'none';
+  var oldHudBtn = document.getElementById('toggle-hud-btn');
+  if (oldHudBtn) oldHudBtn.style.display = 'none';
 
   var tray = document.getElementById('werkstatt-footer-tray');
   var netBtn = document.getElementById('toggle-network-footer');
@@ -200,6 +241,7 @@
     netBtn.addEventListener('click', function () {
       var open = tray.classList.toggle('open');
       tray.setAttribute('aria-hidden', String(!open));
+      netBtn.setAttribute('aria-expanded', String(open));
       netBtn.textContent = open ? 'Yoyodyne Network ▼' : 'Yoyodyne Network ▲';
     });
   }
@@ -276,15 +318,20 @@
       var chevron = document.createElement('button');
       chevron.type = 'button';
       chevron.className = 'sys-chevron';
-      chevron.textContent = wrap.classList.contains('collapsed') ? '▸' : '▾';
+      var isCollapsed = wrap.classList.contains('collapsed');
+      chevron.textContent = isCollapsed ? '▸' : '▾';
+      chevron.setAttribute('aria-expanded', String(!isCollapsed));
+      chevron.setAttribute('aria-label', 'Toggle ' + system.label + ' sub-layers');
       chevron.addEventListener('click', function () {
         var collapsed = wrap.classList.toggle('collapsed');
         chevron.textContent = collapsed ? '▸' : '▾';
+        chevron.setAttribute('aria-expanded', String(!collapsed));
       });
 
       var masterCheckbox = document.createElement('input');
       masterCheckbox.type = 'checkbox';
-      masterCheckbox.className = 'accent-blue-500 w-3.5 h-3.5 rounded cursor-pointer';
+      masterCheckbox.className = 'wk-chk';
+      masterCheckbox.setAttribute('aria-label', 'Toggle all ' + system.label + ' layers');
       if (liveSubs.length === 0) masterCheckbox.disabled = true;
       else if (onCount === liveSubs.length) masterCheckbox.checked = true;
       else if (onCount > 0) masterCheckbox.indeterminate = true;
@@ -309,6 +356,7 @@
         soloButton.type = 'button';
         soloButton.className = 'sys-solo';
         soloButton.textContent = 'Solo';
+        soloButton.setAttribute('aria-label', 'Solo ' + system.label);
         soloButton.addEventListener('click', function () {
           soloTarget(liveSubs.map(function (sub) { return sub.ref; }));
         });
@@ -324,7 +372,7 @@
         row.className = 'sub-row' + (sub.ref ? '' : ' planned');
         var checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
-        checkbox.className = 'accent-blue-500 w-3 h-3 rounded cursor-pointer';
+        checkbox.className = 'wk-chk';
         if (sub.ref && sub.ref.group) {
           checkbox.checked = sub.ref.group.visible;
           checkbox.addEventListener('change', function () {
@@ -333,7 +381,8 @@
           });
         } else checkbox.disabled = true;
         var dot = document.createElement('span');
-        dot.className = 'w-2 h-2 rounded-sm shrink-0';
+        dot.className = 'wk-dot';
+        dot.setAttribute('aria-hidden', 'true');
         dot.style.background = sub.ref ? sub.ref.color : '#475569';
         var text = document.createElement('span');
         text.textContent = sub.label;
@@ -346,6 +395,7 @@
           soloSubButton.type = 'button';
           soloSubButton.className = 'sys-solo';
           soloSubButton.textContent = 'Solo';
+          soloSubButton.setAttribute('aria-label', 'Solo ' + sub.label);
           soloSubButton.addEventListener('click', function (event) {
             event.preventDefault();
             soloTarget([sub.ref]);
@@ -375,7 +425,10 @@
     if (brand) document.documentElement.style.setProperty('--hud-left', Math.round(brand.getBoundingClientRect().left) + 'px');
     if (d8) document.documentElement.style.setProperty('--hud-right', Math.round(window.innerWidth - d8.getBoundingClientRect().right) + 'px');
   }
-  window.addEventListener('resize', syncTop);
+  window.addEventListener('resize', function () {
+    syncTop();
+    syncDrawerState();
+  });
   syncTop();
   if (hdr && window.ResizeObserver) new ResizeObserver(syncTop).observe(hdr);
 })();

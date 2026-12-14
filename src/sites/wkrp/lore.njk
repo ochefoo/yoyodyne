@@ -17,9 +17,9 @@ permalink: /wkrp/lore/index.html
         <a class="ds-btn-secondary" href="#syndication-notes">4. Syndication Notes ({{ wkrp.counts.dvdNoteSongs }})</a>
       </nav>
     </div>
-    <section id="cast-bios" class="ds-card" style="margin-top:1.25rem;scroll-margin-top:1rem;">
+    <section id="cast-bios" class="ds-card" style="margin-top:1.25rem;">
       <h2 class="ds-display" style="margin:0 0 0.25rem;">1. Cast &amp; Bios</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0.85rem;margin-top:0.85rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0.85rem;margin-top:0.85rem;">
         {% for member in wkrp.castBios %}
           <article class="ds-callout" style="margin:0;">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;margin-bottom:0.35rem;">
@@ -31,7 +31,7 @@ permalink: /wkrp/lore/index.html
         {% endfor %}
       </div>
     </section>
-    <section id="lore" class="ds-card" style="margin-top:1.25rem;scroll-margin-top:1rem;">
+    <section id="lore" class="ds-card" style="margin-top:1.25rem;">
       <h2 class="ds-display" style="margin:0 0 0.25rem;">2. Lore</h2>
       <div style="display:grid;gap:0.85rem;margin-top:0.85rem;">
         {% for item in wkrp.loreEntries %}
@@ -44,45 +44,45 @@ permalink: /wkrp/lore/index.html
         {% endfor %}
       </div>
     </section>
-    <section id="episode-guide" class="ds-card" style="margin-top:1.25rem;scroll-margin-top:1rem;">
+    <section id="episode-guide" class="ds-card" style="margin-top:1.25rem;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:0.75rem;">
         <div><h2 class="ds-display" style="margin:0;">3. Episode Guide</h2></div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-          <input type="search" class="ds-input" id="lore-ep-search" placeholder="Filter title, synopsis, cast...">
-          <select class="ds-input" id="lore-ep-season"><option value="all">All Seasons</option><option value="1">Season 1</option><option value="2">Season 2</option><option value="3">Season 3</option><option value="4">Season 4</option></select>
+          <input type="search" class="ds-input" id="lore-ep-search" placeholder="Filter title, synopsis, cast..." aria-label="Filter episodes by title, synopsis, or cast">
+          <select class="ds-input" id="lore-ep-season" aria-label="Filter episodes by season"><option value="all">All Seasons</option><option value="1">Season 1</option><option value="2">Season 2</option><option value="3">Season 3</option><option value="4">Season 4</option></select>
           <label style="font-size:0.85rem;"><input type="checkbox" id="lore-ep-originals" checked> Originals Only (88)</label>
-          <span class="ds-badge" id="lore-ep-count">{{ wkrp.counts.originalEpisodes }} shown</span>
+          <span class="ds-badge" id="lore-ep-count" aria-live="polite">{{ wkrp.counts.originalEpisodes }} shown</span>
         </div>
       </div>
       <div style="overflow-x:auto;margin-top:0.85rem;">
-        <table class="ds-table">
+        <table class="ds-table ds-table--cards">
           <thead><tr><th>Code</th><th>Episode &amp; Air Date</th><th>Synopsis</th><th>Featured Cast</th><th>Ratings</th></tr></thead>
           <tbody>
             {% for ep in wkrp.episodes %}
               {% set is_rerun = ("rerun" in (ep.episode_id | lower)) or ("rerun" in (ep.episode_title | lower)) %}
               <tr class="lore-ep-row" data-season="{{ ep.season }}" data-rerun="{{ "true" if is_rerun else "false" }}" data-search="{{ (ep.season_episode + " " + ep.production_code + " " + ep.episode_title + " " + ep.synopsis + " " + (ep.featured_cast | join(" "))) | lower | escape }}">
-                <td><span class="ds-badge">{{ ep.season_episode }}</span></td>
-                <td><strong>{{ ep.episode_title }}</strong><div><small class="ds-muted">{{ ep.original_air_date }}</small></div></td>
-                <td style="max-width:440px;">{{ ep.synopsis }}</td>
-                <td><small>{{ ep.featured_cast | join(", ") if ep.featured_cast and ep.featured_cast.length else "—" }}</small></td>
-                <td><small class="ds-muted">{% if ep.nielsen_rank %}Rank #{{ ep.nielsen_rank }}{% endif %}{% if ep.nielsen_rank and ep.rating_share %}<br>{% endif %}{% if ep.rating_share %}{{ ep.rating_share }}{% endif %}{% if not ep.nielsen_rank and not ep.rating_share %}—{% endif %}</small></td>
+                <td class="cell-kicker" data-label="Episode"><span class="ds-badge">{{ ep.season_episode }}</span></td>
+                <td class="cell-title"><strong>{{ ep.episode_title }}</strong><div><small class="ds-muted">{{ ep.original_air_date }}</small></div></td>
+                <td class="cell-labeled" data-label="Synopsis" style="max-width:440px;">{{ ep.synopsis }}</td>
+                <td class="cell-labeled" data-label="Featured Cast"><small>{{ ep.featured_cast | join(", ") if ep.featured_cast and ep.featured_cast.length else "—" }}</small></td>
+                <td class="cell-inline-label" data-label="Ratings"><small class="ds-muted">{% if ep.nielsen_rank %}Rank #{{ ep.nielsen_rank }}{% endif %}{% if ep.nielsen_rank and ep.rating_share %} · {% endif %}{% if ep.rating_share %}{{ ep.rating_share }}{% endif %}{% if not ep.nielsen_rank and not ep.rating_share %}—{% endif %}</small></td>
               </tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
     </section>
-    <section id="syndication-notes" class="ds-card" style="margin-top:1.25rem;overflow-x:auto;scroll-margin-top:1rem;">
+    <section id="syndication-notes" class="ds-card" style="margin-top:1.25rem;overflow-x:auto;">
       <h2 class="ds-display" style="margin:0 0 0.25rem;">4. Syndication Notes</h2>
-      <table class="ds-table" style="margin-top:0.85rem;">
+      <table class="ds-table ds-table--cards" style="margin-top:0.85rem;">
         <thead><tr><th>Episode</th><th>Track &amp; Artist</th><th>Flag</th><th>Syndication / Licensing Note</th></tr></thead>
         <tbody>
           {% for song in wkrp.dvdNoteSongs %}
-            <tr>
-              <td><span class="ds-badge">{{ song.season_episode }}</span><div>{{ song.episode_title }}</div></td>
-              <td><strong>{{ song.title }}</strong>{% if song.artist %}<div>{{ song.artist }}</div>{% endif %}</td>
-              <td><span class="ds-badge wkrp-badge-dvd">{{ song.dvd_note_flag }}</span></td>
-              <td>{{ song.notes }}{% if song.scene_context %}<div><small class="ds-muted">Scene: {{ song.scene_context }}</small></div>{% endif %}</td>
+            <tr data-dvd="true">
+              <td class="cell-kicker" data-label="Episode"><span class="ds-badge">{{ song.season_episode }}</span><span style="font-family:var(--ds-font-body);font-size:0.84rem;">{{ song.episode_title }}</span></td>
+              <td class="cell-title"><strong>{{ song.title }}</strong>{% if song.artist %}<div>{{ song.artist }}</div>{% endif %}</td>
+              <td class="cell-inline-label" data-label="Flag"><span class="ds-badge wkrp-badge-dvd">{{ song.dvd_note_flag }}</span></td>
+              <td class="cell-labeled" data-label="Syndication / Licensing Note">{{ song.notes }}{% if song.scene_context %}<div><small class="ds-muted">Scene: {{ song.scene_context }}</small></div>{% endif %}</td>
             </tr>
           {% endfor %}
         </tbody>

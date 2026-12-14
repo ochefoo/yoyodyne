@@ -94,7 +94,7 @@
 }
 
 [data-site="ochenas"][data-subdomain="concerts"] {
-  --ds-accent: #A855F7;
+  --ds-accent: #9333EA;
   --ds-accent-contrast: #FFFFFF;
   --ds-secondary: #EC4899;
   --ds-surface: #0F0D15;
@@ -116,6 +116,35 @@
 
 /* Base Layout & Shared Components */
 *, *::before, *::after { box-sizing: border-box; }
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  background: var(--ds-accent);
+  color: var(--ds-accent-contrast);
+  font-family: var(--ds-font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.65rem 1rem;
+  border-radius: var(--ds-radius);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 0.75rem;
+  outline: 2px solid var(--ds-ink);
+  outline-offset: 2px;
+}
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+}
+main:focus { outline: none; }
+section[id], [id].ds-card, [id].page-section, [id].hub-project-hero {
+  scroll-margin-top: 6.75rem;
+}
 body {
   margin: 0;
   background-color: var(--ds-surface);
@@ -231,8 +260,8 @@ a { color: inherit; }
 /* Sections, Cards & Specs */
 .page-section { padding: 3rem 0; border-bottom: var(--ds-border-width) solid var(--ds-border); }
 .section-kicker { font-family: var(--ds-font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ds-ink-muted); margin-bottom: 1.25rem; }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.25rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1rem; }
 .ds-card {
   background-color: var(--ds-card);
   border: var(--ds-border-width) solid var(--ds-border);
@@ -266,6 +295,7 @@ a { color: inherit; }
   border: var(--ds-border-width) solid var(--ds-border);
   border-radius: var(--ds-radius);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .ds-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .ds-table th {
@@ -483,12 +513,124 @@ a { color: inherit; }
 [data-site="ochenas"][data-subdomain="wkrp"] .ds-table tbody tr:hover {
   background-color: rgba(255, 122, 26, 0.08);
 }
+[data-site="ochenas"][data-subdomain="wkrp"] .ds-table tbody tr.song-drawer-row:hover {
+  background-color: transparent;
+}
 [data-site="ochenas"][data-subdomain="wkrp"] .ds-table a:hover {
   color: var(--ds-accent);
 }
-[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-cue-drawer {
-  border-left: 2px solid var(--ds-accent);
-  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.52);
+[data-site="ochenas"][data-subdomain="wkrp"] .song-row {
+  cursor: pointer;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .song-row.is-drawer-collapsed {
+  display: none !important;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .song-row-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .song-row:hover .song-row-trigger,
+[data-site="ochenas"][data-subdomain="wkrp"] .song-row-trigger:hover {
+  color: #FFA057;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-chev {
+  display: inline-block;
+  font-size: 0.72em;
+  color: var(--ds-ink-muted);
+  transition: transform 0.18s ease, color 0.15s ease;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .song-row:hover .wkrp-chev {
+  color: #FFA057;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .song-drawer-row[hidden] {
+  display: none !important;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .song-drawer-cell {
+  padding: 0;
+  background: #14100C;
+  border-bottom: 1px solid #443629;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-inline-drawer {
+  padding: 1.15rem 1.25rem 1.25rem;
+  border-left: 3px solid var(--ds-accent);
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(255, 122, 26, 0.12), transparent 55%),
+    #14100C;
+  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-inline-drawer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(245, 235, 220, 0.1);
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-drawer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.95fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-drawer-grid--no-player {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 860px) {
+  [data-site="ochenas"][data-subdomain="wkrp"] .wkrp-drawer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-drawer-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 0.55rem;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-drawer-meta__item {
+  background: #1B1510;
+  border: 1px solid #3C3024;
+  border-radius: 5px;
+  padding: 0.55rem 0.7rem;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-drawer-meta__label {
+  font-family: var(--ds-font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ds-ink-muted);
+  margin-bottom: 0.18rem;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-drawer-meta__val {
+  font-size: 0.84rem;
+  color: var(--ds-ink);
+  line-height: 1.35;
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(245, 235, 220, 0.1);
+}
+[data-site="ochenas"][data-subdomain="wkrp"] .wkrp-btn-sm {
+  padding: 0.34rem 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  min-height: 34px;
 }
 [data-site="ochenas"][data-subdomain="wkrp"] .wkrp-player-box {
   position: relative;
@@ -572,7 +714,6 @@ a { color: inherit; }
   background-image:
     radial-gradient(ellipse at 12% 0%, rgba(168, 85, 247, 0.12), transparent 45%),
     radial-gradient(ellipse at 88% 8%, rgba(236, 72, 153, 0.08), transparent 42%);
-  background-attachment: fixed;
 }
 [data-site="ochenas"][data-subdomain="concerts"] .site-header.ochenas-header {
   border-bottom: 2px solid #A855F7 !important;
@@ -643,7 +784,7 @@ a { color: inherit; }
 }
 [data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
   gap: 0.5rem;
 }
 [data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-item {
@@ -687,7 +828,7 @@ a { color: inherit; }
 }
 [data-site="ochenas"][data-subdomain="concerts"] .concerts-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
   gap: 0.65rem;
 }
 [data-site="ochenas"][data-subdomain="concerts"] .concerts-kpi-tile {
@@ -727,6 +868,7 @@ a { color: inherit; }
   border-left: 3px solid var(--ds-accent);
   border-radius: var(--ds-radius);
   position: relative;
+  overflow: hidden;
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 [data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket--festival {
@@ -786,10 +928,11 @@ a { color: inherit; }
   top: 0;
   right: 0;
   bottom: 0;
+  height: 100dvh;
   width: min(470px, 94vw);
   z-index: 100;
   overflow-y: auto;
-  padding: 1.5rem;
+  padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
   border-radius: 0;
   border-left: 2px solid var(--ds-accent);
   background-color: var(--ds-card);
@@ -905,6 +1048,237 @@ a { color: inherit; }
   color: var(--ds-ink-muted);
 }
 
+/* Ochenas Home Hero (Pinned Left + Identity/Search Right) + 3-Col Subdomain Row */
+[data-site="ochenas"]:not([data-subdomain]) .hub-home-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.25fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-col {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-home-hero__main {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+@media (max-width: 860px) {
+  [data-site="ochenas"]:not([data-subdomain]) .hub-home-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-home-hero__main,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-workbench-col {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-omni-bar {
+  background: #141211;
+  border: 1px solid #4A443E;
+  border-radius: 6px;
+  padding: 0.52rem 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  width: 100%;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-omni-bar:focus-within {
+  border-color: #EDE4D3;
+  box-shadow: 0 0 0 2px rgba(237, 228, 211, 0.22), inset 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-spot {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  border-radius: var(--ds-radius);
+  border: 1px solid rgba(237, 228, 211, 0.26);
+  border-top: 3px solid #FF7A1A;
+  background: #191614;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-spot:hover {
+  transform: translateY(-2px);
+  border-color: #EDE4D3;
+  background: #1F1B18;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-spot__thumb {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  max-height: 126px;
+  width: 100%;
+  background: #12100F;
+  border-bottom: 1px solid var(--ds-border);
+  overflow: hidden;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-spot__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-spot__pill {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.52rem;
+  border-radius: 4px;
+  background: rgba(18, 16, 15, 0.88);
+  border: 1px solid rgba(237, 228, 211, 0.32);
+  color: #F4F0E8;
+  backdrop-filter: blur(6px);
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-spot__date {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.2rem 0.48rem;
+  border-radius: 4px;
+  background: rgba(18, 16, 15, 0.86);
+  border: 1px solid rgba(237, 228, 211, 0.22);
+  color: #EDE4D3;
+  backdrop-filter: blur(6px);
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-spot__body {
+  padding: 0.85rem 1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex: 1;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-spot__summary {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-spot__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--ds-border);
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-workbench-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #FF7A1A;
+  box-shadow: 0 0 0 2px rgba(255, 122, 26, 0.24);
+  flex-shrink: 0;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-dock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+@media (max-width: 780px) {
+  [data-site="ochenas"]:not([data-subdomain]) .hub-sub-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.78rem 0.95rem;
+  min-height: 54px;
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-border);
+  border-left: 3px solid var(--ch);
+  background-color: var(--ds-card);
+  background-image: radial-gradient(ellipse at 95% 0%, var(--ch-soft), transparent 65%);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--ds-shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--ch);
+  background-color: #26221F;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-link.hub-ch-werkstatt {
+  background-color: #0D1528;
+  border-color: rgba(96, 165, 250, 0.32);
+  border-left: 3px solid #3B82F6;
+  background-image: radial-gradient(ellipse at 95% 0%, rgba(59, 130, 246, 0.24), rgba(11, 17, 32, 0.4) 65%);
+  color: #F8FAFC;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-link.hub-ch-werkstatt:hover {
+  border-color: #60A5FA;
+  background-color: #111D36;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-link.hub-ch-werkstatt .ds-muted {
+  color: #CBD5E1;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-link__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-link__body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-link__title {
+  font-family: var(--ds-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+[data-site="ochenas"]:not([data-subdomain]) .hub-sub-link__arrow {
+  font-family: var(--ds-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ch-text);
+  flex-shrink: 0;
+}
+
 /* Omnisearch & Unified Compact Search/Filter Toolbar */
 [data-site="ochenas"]:not([data-subdomain]) .hub-omni-wrap {
   max-width: 40rem;
@@ -1013,7 +1387,6 @@ a { color: inherit; }
   font-weight: 600;
   line-height: 1.25;
   cursor: pointer;
-  outline: none;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-select:focus,
 [data-site="ochenas"]:not([data-subdomain]) .hub-select:hover {
@@ -1242,7 +1615,7 @@ a { color: inherit; }
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-arc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   gap: 0.6rem;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-arc-step {
@@ -1257,7 +1630,7 @@ a { color: inherit; }
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-cv-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
   gap: 0.6rem;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-cv-kpi {
@@ -1283,13 +1656,17 @@ a { color: inherit; }
 /* Career Portfolio (/work/) & About v2 Visual Components */
 [data-site="ochenas"]:not([data-subdomain]) .hub-about-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 230px;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+  gap: 1.75rem;
   align-items: center;
 }
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   [data-site="ochenas"]:not([data-subdomain]) .hub-about-hero-grid {
     grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-portrait-frame {
+    max-width: 210px;
   }
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-portrait-frame {
@@ -1318,7 +1695,7 @@ a { color: inherit; }
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-logo-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
   gap: 0.65rem;
   align-items: center;
 }
@@ -1350,13 +1727,17 @@ a { color: inherit; }
   opacity: 1;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-motto-bar {
-  padding: 0.9rem 1.1rem;
+  margin: 0;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid rgba(237, 228, 211, 0.18);
   border-left: 3px solid #EDE4D3;
-  background: rgba(237, 228, 211, 0.06);
-  border-radius: 0 var(--ds-radius) var(--ds-radius) 0;
+  background: rgba(237, 228, 211, 0.05);
+  border-radius: var(--ds-radius);
+  font-family: var(--ds-font-display);
   font-style: italic;
   color: #F4F0E8;
-  font-size: 0.95rem;
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  line-height: 1.55;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-belief-card {
   background: #1A1715;
@@ -1469,7 +1850,7 @@ a { color: inherit; }
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-case-hero-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   gap: 0.6rem;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-case-kpi {
@@ -1509,12 +1890,12 @@ a { color: inherit; }
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-figure-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1.15rem;
   margin: 1.85rem 0 2.5rem;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-figure-grid--3 {
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-figure {
   margin: 1.85rem 0 2.5rem;
@@ -1954,7 +2335,7 @@ a { color: inherit; }
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-spec-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
   gap: 0.55rem;
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-spec-cell {
@@ -2275,25 +2656,40 @@ a { color: inherit; }
   margin-right: 0.35rem;
 }
 .fh-hero__dot {
-  width: 22px;
-  height: 5px;
+  position: relative;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   border: 0;
   padding: 0;
-  background: rgba(255, 255, 255, 0.38);
+  background: transparent;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fh-hero__dot::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
   transition: background 0.2s, width 0.2s;
 }
 .fh-hero__dot.is-active {
+  width: 38px;
+}
+.fh-hero__dot.is-active::before {
   width: 36px;
   background: #FFFFFF;
 }
 .fh-hero__arrow {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.36);
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(0, 0, 0, 0.38);
   backdrop-filter: blur(6px);
   color: #FFFFFF;
   display: inline-grid;
@@ -2305,4 +2701,527 @@ a { color: inherit; }
 .fh-hero__arrow:hover {
   background: var(--ds-accent);
   border-color: var(--ds-accent);
+}
+
+/* Foothills Mobile Hamburger Toggle & Drawer */
+.fh-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--ds-surface-alt);
+  border: 1px solid var(--ds-border);
+  color: var(--ds-ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+.fh-menu-btn:hover { border-color: var(--ds-accent); color: var(--ds-accent); }
+.fh-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(20, 18, 16, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.fh-menu-backdrop[hidden] { display: none; }
+.fh-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 88vw);
+  height: 100dvh;
+  z-index: 130;
+  background: var(--ds-card);
+  border-left: 2px solid var(--ds-accent);
+  color: var(--ds-ink);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  gap: 16px;
+  overflow-y: auto;
+  box-shadow: -14px 0 40px rgba(0, 0, 0, 0.25);
+}
+.fh-mobile-drawer[hidden] { display: none; }
+.fh-mobile-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ds-border);
+}
+.fh-mobile-drawer__label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-ink-muted);
+  margin: 0 0 8px;
+}
+.fh-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fh-mobile-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ds-ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+.fh-mobile-nav a:hover { background: var(--ds-surface-alt); }
+.fh-mobile-nav a.is-active {
+  background: color-mix(in srgb, var(--ds-accent) 12%, var(--ds-card));
+  border-color: color-mix(in srgb, var(--ds-accent) 40%, transparent);
+  color: var(--ds-accent);
+  font-weight: 700;
+}
+.fh-mobile-drawer__foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--ds-border);
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+}
+
+/* Accessible Zoomable Figure Button & Clean CV Summary */
+.hub-figure-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+.hub-cv-summary {
+  list-style: none;
+}
+.hub-cv-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ==========================================================================
+   GLOBAL MOBILE & TOUCH USABILITY OVERRIDES (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  section[id], [id].ds-card, [id].page-section, [id].hub-project-hero {
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* Compact Foothills Header -> Hamburger */
+  .site-header.fh-header {
+    padding: 8px 14px;
+  }
+  .fh-header .header-inner.fh-header__top {
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .fh-crumb,
+  .fh-right,
+  .fh-header__bar {
+    display: none;
+  }
+  .fh-menu-btn {
+    display: inline-flex;
+  }
+
+  /* Stronger Mobile Hero Scrim & Safe Spacing Above Controls */
+  .fh-hero {
+    min-height: 460px;
+  }
+  .fh-hero__scrim {
+    background:
+      linear-gradient(180deg, rgba(var(--fh-scrim-rgb, 20, 20, 20), 0.72) 0%, rgba(var(--fh-scrim-rgb, 20, 20, 20), 0.78) 65%, rgba(var(--fh-scrim-rgb, 20, 20, 20), 0.88) 100%);
+  }
+  .fh-hero__content {
+    padding: 2.25rem 1rem 7.25rem;
+  }
+  .fh-hero__controls {
+    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+  }
+  .fh-hero__arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .fh-hero__dot {
+    height: 36px;
+  }
+
+  /* Prevent iOS Safari Auto-Zoom on Inputs (< 16px triggers zoom) */
+  .ds-input,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-search__input,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-omni-input,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-select,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-vault-input {
+    font-size: 16px;
+  }
+
+  /* Comfortable Touch Targets on Mobile */
+  .ds-btn-primary,
+  .ds-btn-secondary,
+  .fh-hero__btn-ghost {
+    min-height: 44px;
+    padding: 0.65rem 1.05rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-seg__btn {
+    min-height: 38px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.78rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-select {
+    min-height: 42px;
+    padding: 0.45rem 0.75rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-search {
+    max-width: none;
+    width: 100%;
+    flex: 1 1 100%;
+    min-height: 44px;
+    padding: 0.35rem 0.75rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-search__clear {
+    min-width: 36px;
+    min-height: 36px;
+    display: inline-grid;
+    place-items: center;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-vault-close {
+    width: 44px;
+    height: 44px;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-vault-toggle {
+    min-height: 40px;
+    padding: 0.4rem 0.65rem;
+  }
+  .footer-network a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.25rem 0.15rem;
+  }
+  .yoyo-trigger {
+    min-height: 36px;
+    padding: 0.2rem 0;
+  }
+
+  /* Responsive Mobile Card Tables (<= 767px for 5-6 col tables) */
+  .table-wrap:has(.ds-table--cards) {
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+  .ds-table--cards,
+  .ds-table--cards tbody {
+    display: block;
+    width: 100%;
+  }
+  .ds-table--cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .ds-table--cards tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.95rem 1rem;
+    margin-bottom: 0.75rem;
+    background-color: var(--ds-surface-alt);
+    border: 1px solid var(--ds-border);
+    border-left: 3px solid var(--ds-accent);
+    border-radius: var(--ds-radius);
+  }
+  .ds-table--cards tbody tr:last-child {
+    margin-bottom: 0;
+  }
+  .ds-table--cards tbody tr[hidden] {
+    display: none !important;
+  }
+  .ds-table--cards tbody td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    max-width: none !important;
+    white-space: normal !important;
+  }
+  .ds-table--cards tbody td.cell-title {
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+  .ds-table--cards tbody td.cell-labeled::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--ds-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ds-ink-muted);
+    margin-bottom: 0.18rem;
+  }
+  .ds-table--cards tbody td.cell-inline-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.45rem;
+    border-top: 1px dashed color-mix(in srgb, var(--ds-border) 75%, transparent);
+  }
+  .ds-table--cards tbody td.cell-inline-label::before {
+    content: attr(data-label);
+    font-family: var(--ds-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ds-ink-muted);
+    flex-shrink: 0;
+  }
+  .ds-table--cards tbody td.cell-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    font-family: var(--ds-font-mono);
+    font-size: 0.78rem;
+  }
+  .ds-table--cards tbody td.cell-kicker::before {
+    content: attr(data-label);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ds-ink-muted);
+  }
+  .ds-table--cards tbody td.cell-actions {
+    padding-top: 0.65rem;
+    margin-top: 0.15rem;
+    border-top: 1px solid var(--ds-border);
+  }
+  .ds-table--cards tbody td.cell-actions > div {
+    display: flex !important;
+    gap: 0.5rem !important;
+    width: 100%;
+  }
+  .ds-table--cards tbody td.cell-actions .ds-btn-secondary,
+  .ds-table--cards tbody td.cell-actions .ds-btn-primary {
+    flex: 1 1 auto;
+    justify-content: center;
+    width: 100%;
+  }
+  .ds-table--cards tbody td.cell-clamp .cell-clamp-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  /* Site-specific card polish for Concerts & WKRP */
+  [data-site="ochenas"][data-subdomain="concerts"] .ds-table--cards tbody tr {
+    background: linear-gradient(165deg, #211B2E 0%, #171321 100%);
+    border-color: #3E3359;
+    border-left-color: #A855F7;
+  }
+  [data-site="ochenas"][data-subdomain="concerts"] .ds-table--cards tbody tr[data-festival="true"] {
+    border-left-color: #EC4899;
+  }
+  [data-site="ochenas"][data-subdomain="wkrp"] .ds-table--cards tbody tr {
+    background: linear-gradient(180deg, rgba(255, 122, 26, 0.06) 0%, #1B1510 100%);
+    border-color: #443629;
+  }
+  [data-site="ochenas"][data-subdomain="wkrp"] .ds-table--cards tbody tr[data-dvd="true"] {
+    border-left-color: #C94A2E;
+  }
+  [data-site="ochenas"][data-subdomain="wkrp"] .ds-table--cards tbody tr.song-row.is-drawer-collapsed {
+    display: none !important;
+  }
+  [data-site="ochenas"][data-subdomain="wkrp"] .ds-table--cards tbody tr.song-drawer-row {
+    padding: 0;
+    margin-bottom: 0.75rem;
+    border: 1px solid rgba(255, 122, 26, 0.52);
+    border-left: 3px solid var(--ds-accent);
+    border-radius: var(--ds-radius);
+    overflow: hidden;
+    background: #14100C;
+  }
+  [data-site="ochenas"][data-subdomain="wkrp"] .ds-table--cards tbody tr.song-drawer-row .song-drawer-cell {
+    border-bottom: 0;
+  }
+  [data-site="ochenas"][data-subdomain="wkrp"] .ds-table--cards tbody tr.song-drawer-row .wkrp-inline-drawer {
+    border-left: 0;
+    padding: 0.95rem;
+  }
+  [data-site="ochenas"][data-subdomain="wkrp"] .wkrp-btn-sm {
+    min-height: 40px;
+    padding: 0.42rem 0.78rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Full-width filter controls on small phones */
+  .ds-callout select.ds-input,
+  .ds-callout input.ds-input {
+    max-width: none !important;
+    width: 100%;
+  }
+
+  /* Responsive Mobile Card Tables (<= 640px for compact 4-col tables) */
+  .table-wrap:has(.ds-table--cards-sm) {
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+  .ds-table--cards-sm,
+  .ds-table--cards-sm tbody {
+    display: block;
+    width: 100%;
+  }
+  .ds-table--cards-sm thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .ds-table--cards-sm tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.7rem;
+    background-color: var(--ds-card);
+    border: 1px solid var(--ds-border);
+    border-left: 3px solid var(--ds-accent);
+    border-radius: var(--ds-radius);
+    box-shadow: var(--ds-shadow);
+  }
+  .ds-table--cards-sm tbody tr:last-child {
+    margin-bottom: 0;
+  }
+  .ds-table--cards-sm tbody tr[hidden] {
+    display: none !important;
+  }
+  .ds-table--cards-sm tbody td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    white-space: normal !important;
+  }
+  .ds-table--cards-sm tbody td.cell-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .ds-table--cards-sm tbody td.cell-inline-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.4rem;
+    border-top: 1px dashed color-mix(in srgb, var(--ds-border) 80%, transparent);
+    font-size: 0.86rem;
+  }
+  .ds-table--cards-sm tbody td.cell-inline-label::before {
+    content: attr(data-label);
+    font-family: var(--ds-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ds-ink-muted);
+    flex-shrink: 0;
+  }
+  .ds-table--cards-sm tbody td.cell-labeled::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--ds-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ds-ink-muted);
+    margin-bottom: 0.15rem;
+  }
+  .container { padding: 0 0.9rem; }
+  .page-section { padding: 1.75rem 0; }
+  .ds-card { padding: 1rem; }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-page,
+  [data-site="ochenas"][data-subdomain="wkrp"] .wkrp-page {
+    padding: 1.25rem 0 2.25rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-hero-card {
+    padding: 1.15rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-hero-card.hub-page-hero {
+    padding: 1rem 1.05rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-ribbon {
+    margin: -1.15rem -1.15rem 0.25rem -1.15rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-hero-card.hub-page-hero .hub-ribbon {
+    margin: -1rem -1.05rem 0 -1.05rem;
+  }
+  [data-site="ochenas"][data-subdomain="wkrp"] .wkrp-ribbon {
+    margin: -1rem -1rem 0 -1rem;
+  }
+  [data-site="ochenas"][data-subdomain="concerts"] .concerts-hero-card--lg .concerts-stage-bar,
+  [data-site="ochenas"][data-subdomain="concerts"] .concerts-stage-bar {
+    margin: -1rem -1rem 0.25rem -1rem;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-omni-kbd {
+    display: none;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-lightbox__bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (hover: none) {
+  [data-site="ochenas"]:not([data-subdomain]) .hub-omni-kbd {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+  [data-site="ochenas"]:not([data-subdomain]) .hub-portal,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-work-card,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-pinned-card,
+  [data-site="ochenas"]:not([data-subdomain]) .hub-journal-card,
+  [data-site="ochenas"][data-subdomain="concerts"] .concerts-ticket,
+  [data-site="ochenas"][data-subdomain="concerts"] .concerts-decade-item,
+  [data-site="ochenas"][data-subdomain="concerts"] .concerts-rollup-card,
+  [data-site="ochenas"][data-subdomain="wkrp"] .wkrp-dial__needle {
+    transition: none !important;
+  }
 }

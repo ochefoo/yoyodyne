@@ -12,13 +12,20 @@ description: Headliners and supporting bills logged in the Ochenas Concert Archi
         <span class="ds-badge ds-badge-accent">{{ concerts.counts.uniqueHeadliners }} Unique Headliners</span>
       </div>
       <p class="ds-muted" style="margin:0;">Search headliners across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
-      <input id="artist-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter artist or venue..." />
+      <input id="artist-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter artist or venue..." aria-label="Filter artists or venues" />
     </div>
     <div id="artist-list" class="grid-3">
       {% for a in concerts.facets.headliners %}
         {% set aShows = [] %}
-        {% for s in concerts.shows %}{% if s.headliner == a %}{% set _ = aShows.push(s) %}{% endif %}{% endfor %}
-        <article class="ds-card concerts-rollup-card artist-card" data-search="{{ a | lower }}" style="padding:1.15rem;">
+        {% set aSearchParts = [a] %}
+        {% for s in concerts.shows %}
+          {% if s.headliner == a %}
+            {% set _ = aShows.push(s) %}
+            {% if s.venue %}{% set _ = aSearchParts.push(s.venue) %}{% endif %}
+            {% if s.cityState %}{% set _ = aSearchParts.push(s.cityState) %}{% endif %}
+          {% endif %}
+        {% endfor %}
+        <article class="ds-card concerts-rollup-card artist-card" data-search="{{ aSearchParts | join(' ') | lower | escape }}" style="padding:1.15rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
             <span class="ds-badge ds-badge-accent">{{ aShows.length }} {% if aShows.length == 1 %}show{% else %}shows{% endif %}</span>
           </div>

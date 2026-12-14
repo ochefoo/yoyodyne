@@ -1,21 +1,510 @@
-<style id="ochenas-unified-header-css">.site-header.ochenas-header{position:sticky;top:0;z-index:50;width:100%;background:rgba(15,15,17,0.95)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid var(--och-ch,#EDE4D3)!important;box-shadow:0 4px 18px color-mix(in srgb,var(--och-ch,#EDE4D3) 14%,transparent);color:#f8fafc!important;padding:14px 24px 10px!important;margin:0!important;box-sizing:border-box;font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif!important;font-size:16px!important;line-height:1.35!important;}.ochenas-header[data-channel="hub"]{--och-ch:#EDE4D3;--och-ch-soft:rgba(237,228,211,0.14);--och-ch-text:#F4F0E8;}.ochenas-header[data-channel="wkrp"]{--och-ch:#FF7A1A;--och-ch-soft:rgba(255,122,26,0.2);--och-ch-text:#FFA057;}.ochenas-header[data-channel="concerts"]{--och-ch:#A855F7;--och-ch-soft:rgba(168,85,247,0.22);--och-ch-text:#E9D5FF;}.ochenas-header[data-channel="werkstatt"]{--och-ch:#3B82F6;--och-ch-soft:rgba(59,130,246,0.22);--och-ch-text:#93C5FD;background:rgba(11,17,32,0.95)!important;}.ochenas-header *{box-sizing:border-box;}.ochenas-header .ds-mono{font-family:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,monospace!important;}.ochenas-header .header-inner{max-width:1400px!important;width:100%!important;margin:0 auto!important;padding:0!important;display:flex!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between!important;gap:10px 20px!important;min-height:38px!important;}.ochenas-header__bar{margin-top:10px!important;padding-top:9px!important;border-top:1px solid rgba(148,163,184,0.16)!important;font-size:12px!important;color:#94a3b8!important;min-height:28px!important;}.ochenas-identity,.ochenas-right,.ochenas-header .nav-links.ochenas-switcher,.ochenas-crumb{display:flex!important;flex-wrap:wrap;align-items:center!important;margin:0!important;padding:0!important;}.ochenas-identity{gap:10px!important;}.ochenas-header .brand-lockup{display:inline-flex!important;align-items:center!important;gap:10px!important;color:#f8fafc!important;text-decoration:none!important;margin:0!important;padding:0!important;}.ochenas-header .brand-mark{display:inline-grid!important;place-items:center!important;width:34px!important;height:34px!important;border-radius:8px!important;background:#1e293b!important;border:1px solid color-mix(in srgb,var(--och-ch,#FF7A1A) 55%,rgba(148,163,184,0.35))!important;color:#f8fafc!important;font-weight:700!important;font-size:15px!important;line-height:1!important;flex-shrink:0;}.ochenas-header .ds-display{font-size:17px!important;font-weight:700!important;letter-spacing:-0.01em!important;color:#f8fafc!important;line-height:1.2!important;}.ochenas-crumb{font-size:13px!important;color:#cbd5e1!important;gap:7px!important;}.ochenas-sep{opacity:0.45;}.ochenas-crumb__sub{color:#f8fafc!important;text-decoration:none!important;font-weight:600;}.ochenas-crumb__sub:hover{text-decoration:underline!important;}.ochenas-crumb__page{color:#94a3b8!important;}.ochenas-right{gap:12px!important;}.ochenas-header .nav-links.ochenas-switcher{gap:6px!important;}.ochenas-pill{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:6px 13px!important;border-radius:999px!important;font-size:13.5px!important;font-weight:500!important;line-height:1.2!important;color:#cbd5e1!important;text-decoration:none!important;border:1px solid transparent!important;transition:background 0.15s,color 0.15s,border-color 0.15s;}.ochenas-pill__dot{width:6px!important;height:6px!important;border-radius:999px!important;display:inline-block!important;flex-shrink:0;background:var(--pill-ch,#94a3b8)!important;}.ochenas-pill[data-ch="hub"]{--pill-ch:#EDE4D3;}.ochenas-pill[data-ch="wkrp"]{--pill-ch:#FF7A1A;}.ochenas-pill[data-ch="concerts"]{--pill-ch:#A855F7;}.ochenas-pill[data-ch="werkstatt"]{--pill-ch:#3B82F6;}.ochenas-pill:hover{color:#fff!important;background:rgba(148,163,184,0.14)!important;}.ochenas-pill.is-active{background:var(--och-ch-soft,rgba(148,163,184,0.26))!important;color:var(--och-ch-text,#fff)!important;border-color:color-mix(in srgb,var(--och-ch,#94a3b8) 50%,transparent)!important;font-weight:700!important;}.d8-btn{background:none!important;border:1px solid rgba(148,163,184,0.5)!important;border-radius:6px!important;padding:5px 10px!important;font-size:12px!important;font-weight:600!important;line-height:1.2!important;color:#cbd5e1!important;cursor:pointer;transition:color 0.15s,border-color 0.15s;}.d8-btn:hover{color:#fff!important;border-color:#fff!important;}.banzai-badge{background:none!important;border:0!important;padding:2px 0!important;margin:0!important;font-size:12px!important;line-height:1.3!important;color:#94a3b8!important;cursor:pointer;text-align:left;}.ochenas-subnav{display:flex!important;flex-wrap:wrap;gap:18px!important;font-size:12.5px!important;}.ochenas-subnav a{color:#cbd5e1!important;text-decoration:none!important;padding:2px 0!important;}.ochenas-subnav a:hover,.ochenas-subnav a.is-active{color:var(--och-ch-text,#fff)!important;font-weight:700!important;text-decoration:underline!important;text-underline-offset:4px;}.ochenas-melon{font-size:16px!important;line-height:1!important;cursor:help;}.banzai-toast{position:fixed;bottom:20px;right:20px;z-index:9999;background:#111827;color:#34d399;border:1px solid #34d399;padding:10px 16px;border-radius:8px;font-size:13px;max-width:380px;box-shadow:0 10px 25px rgba(0,0,0,0.35);}@keyframes d8-warp{0%{filter:none;transform:none;}25%{filter:hue-rotate(120deg) saturate(1.8);transform:skewX(2deg) scale(0.99);}60%{filter:hue-rotate(260deg) contrast(1.2);transform:skewX(-2deg) scale(1.01);}100%{filter:none;transform:none;}}html.d8-warp{animation:d8-warp 1.5s ease-in-out;}</style>
+<style id="ochenas-unified-header-css">
+.site-header.ochenas-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: rgba(15, 15, 17, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--och-ch, #EDE4D3);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--och-ch, #EDE4D3) 14%, transparent);
+  color: #f8fafc;
+  padding: 14px 24px 10px;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.ochenas-header[data-channel="hub"] { --och-ch: #EDE4D3; --och-ch-soft: rgba(237, 228, 211, 0.14); --och-ch-text: #F4F0E8; }
+.ochenas-header[data-channel="wkrp"] { --och-ch: #FF7A1A; --och-ch-soft: rgba(255, 122, 26, 0.2); --och-ch-text: #FFA057; }
+.ochenas-header[data-channel="concerts"] { --och-ch: #A855F7; --och-ch-soft: rgba(168, 85, 247, 0.22); --och-ch-text: #E9D5FF; }
+.ochenas-header[data-channel="werkstatt"] { --och-ch: #3B82F6; --och-ch-soft: rgba(59, 130, 246, 0.22); --och-ch-text: #93C5FD; background: rgba(11, 17, 32, 0.95); }
+.ochenas-header *, .ochenas-mobile-drawer * { box-sizing: border-box; }
+.ochenas-header .ds-mono, .ochenas-mobile-drawer .ds-mono { font-family: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+.ochenas-header .header-inner {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  min-height: 38px;
+}
+.ochenas-header__bar {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 12px;
+  color: #94a3b8;
+  min-height: 28px;
+}
+.ochenas-identity, .ochenas-right, .ochenas-header .nav-links.ochenas-switcher, .ochenas-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+.ochenas-identity { gap: 10px; min-width: 0; }
+.ochenas-header .brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f8fafc;
+  text-decoration: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+.ochenas-header .brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #1e293b;
+  border: 1px solid color-mix(in srgb, var(--och-ch, #FF7A1A) 55%, rgba(148, 163, 184, 0.35));
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.ochenas-header .ds-display {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+.ochenas-crumb { font-size: 13px; color: #cbd5e1; gap: 7px; min-width: 0; }
+.ochenas-sep { opacity: 0.45; }
+.ochenas-crumb__sub { color: #f8fafc; text-decoration: none; font-weight: 600; }
+.ochenas-crumb__sub:hover { text-decoration: underline; }
+.ochenas-crumb__page { color: #94a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 24ch; }
+.ochenas-right { gap: 12px; }
+.ochenas-header .nav-links.ochenas-switcher { gap: 6px; }
+.ochenas-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #cbd5e1;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.ochenas-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+  background: var(--pill-ch, #94a3b8);
+}
+.ochenas-pill[data-ch="hub"] { --pill-ch: #EDE4D3; }
+.ochenas-pill[data-ch="wkrp"] { --pill-ch: #FF7A1A; }
+.ochenas-pill[data-ch="concerts"] { --pill-ch: #A855F7; }
+.ochenas-pill[data-ch="werkstatt"] { --pill-ch: #3B82F6; }
+.ochenas-pill:hover { color: #fff; background: rgba(148, 163, 184, 0.14); }
+.ochenas-pill.is-active {
+  background: var(--och-ch-soft, rgba(148, 163, 184, 0.26));
+  color: var(--och-ch-text, #fff);
+  border-color: color-mix(in srgb, var(--och-ch, #94a3b8) 50%, transparent);
+  font-weight: 700;
+}
+.d8-btn {
+  background: none;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.d8-btn:hover { color: #fff; border-color: #fff; }
+.banzai-badge {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #94a3b8;
+  cursor: pointer;
+  text-align: left;
+}
+.ochenas-subnav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; }
+.ochenas-subnav a { color: #cbd5e1; text-decoration: none; padding: 2px 0; }
+.ochenas-subnav a:hover, .ochenas-subnav a.is-active {
+  color: var(--och-ch-text, #fff);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ochenas-melon { font-size: 16px; line-height: 1; cursor: help; }
+.ochenas-header a:focus-visible,
+.ochenas-header button:focus-visible,
+.ochenas-mobile-drawer a:focus-visible,
+.ochenas-mobile-drawer button:focus-visible {
+  outline: 2px solid var(--och-ch, #EDE4D3);
+  outline-offset: 2px;
+}
+
+/* Mobile Hamburger Toggle & Drawer (< 768px) */
+.ochenas-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: #f8fafc;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+.ochenas-menu-btn:hover { background: rgba(148, 163, 184, 0.22); }
+.ochenas-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(4, 6, 12, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.ochenas-menu-backdrop[hidden] { display: none; }
+.ochenas-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(330px, 88vw);
+  height: 100dvh;
+  z-index: 130;
+  background: #121216;
+  border-left: 2px solid var(--och-ch, #EDE4D3);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  gap: 16px;
+  overflow-y: auto;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: -16px 0 44px rgba(0, 0, 0, 0.65);
+}
+.ochenas-mobile-drawer[hidden] { display: none; }
+.ochenas-mobile-drawer[data-channel="hub"] { --och-ch: #EDE4D3; --och-ch-soft: rgba(237, 228, 211, 0.14); --och-ch-text: #F4F0E8; }
+.ochenas-mobile-drawer[data-channel="wkrp"] { --och-ch: #FF7A1A; --och-ch-soft: rgba(255, 122, 26, 0.2); --och-ch-text: #FFA057; }
+.ochenas-mobile-drawer[data-channel="concerts"] { --och-ch: #A855F7; --och-ch-soft: rgba(168, 85, 247, 0.22); --och-ch-text: #E9D5FF; }
+.ochenas-mobile-drawer[data-channel="werkstatt"] { --och-ch: #3B82F6; --och-ch-soft: rgba(59, 130, 246, 0.22); --och-ch-text: #93C5FD; background: #0B1120; }
+.ochenas-mobile-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+.ochenas-mobile-drawer__label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin: 0 0 8px;
+}
+.ochenas-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ochenas-mobile-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+.ochenas-mobile-nav a:hover { background: rgba(148, 163, 184, 0.12); color: #fff; }
+.ochenas-mobile-nav a.is-active {
+  background: var(--och-ch-soft, rgba(148, 163, 184, 0.2));
+  border-color: color-mix(in srgb, var(--och-ch, #EDE4D3) 48%, transparent);
+  color: var(--och-ch-text, #fff);
+  font-weight: 700;
+}
+.ochenas-mobile-drawer__foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ochenas-mobile-drawer__foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (max-width: 767px) {
+  .site-header.ochenas-header {
+    padding: 8px 14px;
+  }
+  .ochenas-header .header-inner.ochenas-header__top {
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .ochenas-identity {
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .ochenas-crumb {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .ochenas-crumb__page {
+    max-width: 15ch;
+  }
+  .ochenas-right,
+  .ochenas-header__bar {
+    display: none;
+  }
+  .ochenas-menu-btn {
+    display: inline-flex;
+  }
+}
+
+.banzai-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  left: auto;
+  z-index: 9999;
+  background: #111827;
+  color: #34d399;
+  border: 1px solid #34d399;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  max-width: min(380px, calc(100vw - 32px));
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+@keyframes d8-warp {
+  0% { filter: none; transform: none; }
+  25% { filter: hue-rotate(120deg) saturate(1.8); transform: skewX(2deg) scale(0.99); }
+  60% { filter: hue-rotate(260deg) contrast(1.2); transform: skewX(-2deg) scale(1.01); }
+  100% { filter: none; transform: none; }
+}
+html.d8-warp { animation: d8-warp 1.5s ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  html.d8-warp { animation: none; }
+}
+</style>
 {%- set activeChannel = subdomainKey or subdomain or "hub" -%}
+{%- set currentFlavor = "" -%}
+{%- for s in ochenasSubdomains -%}{%- if s.domain == domain -%}{%- set currentFlavor = s.flavor -%}{%- endif -%}{%- endfor -%}
 <header class="site-header ochenas-header" data-channel="{{ activeChannel }}">
   <div class="header-inner ochenas-header__top">
     <div class="ochenas-identity">
       <a href="https://ochenas.com/" class="brand-lockup ochenas-hub-link" title="ochenas.com Home" aria-label="ochenas.com Home"><span class="brand-mark">JO</span><span class="ds-display" style="font-weight:700;font-size:1rem;">ochenas.com</span></a>
-      <nav class="ochenas-crumb ds-mono" aria-label="Current location">{%- for s in ochenasSubdomains -%}{%- if s.domain == domain and s.domain != "ochenas.com" -%}<span class="ochenas-sep">/</span><a href="/" class="ochenas-crumb__sub">{{ s.short }}</a>{%- endif -%}{%- endfor -%}{%- if title and title != siteTitle -%}<span class="ochenas-sep">/</span><span class="ochenas-crumb__page" aria-current="location">{{ title }}</span>{%- endif -%}</nav>
-      <a href="https://ochenas.com/dimension-8/#watermelon" class="ochenas-melon" data-melon hidden title="Don't ask. I'll tell you later." style="text-decoration:none;">🍉</a>
+      <nav class="ochenas-crumb ds-mono" aria-label="Current location">{%- for s in ochenasSubdomains -%}{%- if s.domain == domain and s.domain != "ochenas.com" -%}<span class="ochenas-sep" aria-hidden="true">/</span><a href="/" class="ochenas-crumb__sub">{{ s.short }}</a>{%- endif -%}{%- endfor -%}{%- if title and title != siteTitle -%}<span class="ochenas-sep" aria-hidden="true">/</span><span class="ochenas-crumb__page" aria-current="location">{{ title }}</span>{%- endif -%}</nav>
+      <a href="https://ochenas.com/dimension-8/#watermelon" class="ochenas-melon" data-melon hidden title="Don't ask. I'll tell you later." aria-label="Dimension 8 watermelon note" style="text-decoration:none;"><span aria-hidden="true">🍉</span></a>
     </div>
     <div class="ochenas-right">
       <nav class="nav-links ochenas-switcher" aria-label="Ochenas Subdomains">{%- for s in ochenasSubdomains -%}{%- if s.short != "hub" -%}<a href="{{ s.url }}" data-ch="{{ s.short }}" class="ochenas-pill{% if s.domain == domain %} is-active{% endif %}"{% if s.domain == domain %} aria-current="page"{% endif %}><span class="ochenas-pill__dot" aria-hidden="true"></span>{{ s.label }}</a>{%- endif -%}{%- endfor -%}</nav>
-      <button type="button" class="d8-btn ds-mono" data-d8-trigger title="Engage Oscillation Overthruster (or type 8th)">D8</button>
+      <button type="button" class="d8-btn ds-mono" data-d8-trigger title="Engage Oscillation Overthruster (or type 8th)" aria-label="Engage Oscillation Overthruster">D8</button>
     </div>
+    <button
+      type="button"
+      class="ochenas-menu-btn"
+      data-ochenas-menu-open
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="ochenas-mobile-drawer"
+    >
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
   </div>
   <div class="header-inner ochenas-header__bar">
-    <button type="button" class="banzai-badge ds-mono ds-muted" data-banzai-badge title="Banzai Institute Network Status">{%- for s in ochenasSubdomains -%}{%- if s.domain == domain -%}{{ s.flavor }}{%- endif -%}{%- endfor -%}</button>
+    <button type="button" class="banzai-badge ds-mono ds-muted" data-banzai-badge title="Banzai Institute Network Status">{{ currentFlavor }}</button>
     {%- if nav and nav.length -%}<nav class="ochenas-subnav" aria-label="Section Navigation">{%- for item in nav -%}{%- set normPageUrl = page.url | replace('/ochenas/', '/') | replace('/wkrp/', '/') | replace('/concerts/', '/') -%}<a href="{{ item.href }}"{% if normPageUrl == item.href or page.url == item.href or (item.href != '/' and normPageUrl.startsWith(item.href)) %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a>{%- endfor -%}</nav>{%- endif -%}
   </div>
 </header>
+
+<div class="ochenas-menu-backdrop" data-ochenas-menu-backdrop hidden></div>
+<aside
+  id="ochenas-mobile-drawer"
+  class="ochenas-mobile-drawer"
+  data-channel="{{ activeChannel }}"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation"
+  hidden
+>
+  <div class="ochenas-mobile-drawer__head">
+    <a href="https://ochenas.com/" class="brand-lockup" style="display:inline-flex;align-items:center;gap:10px;color:#f8fafc;text-decoration:none;">
+      <span class="brand-mark" style="display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#1e293b;border:1px solid color-mix(in srgb,var(--och-ch,#EDE4D3) 55%,rgba(148,163,184,0.35));font-weight:700;font-size:14px;">JO</span>
+      <span style="font-weight:700;font-size:16px;">{{ siteTitle or "ochenas.com" }}</span>
+    </a>
+    <button type="button" class="ochenas-menu-btn" style="display:inline-flex;" data-ochenas-menu-close aria-label="Close navigation menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  {%- if nav and nav.length -%}
+    <div>
+      <div class="ochenas-mobile-drawer__label ds-mono">This Site</div>
+      <nav class="ochenas-mobile-nav" aria-label="Mobile Section Navigation">
+        {%- for item in nav -%}
+          {%- set normPageUrl = page.url | replace('/ochenas/', '/') | replace('/wkrp/', '/') | replace('/concerts/', '/') -%}
+          <a href="{{ item.href }}"{% if normPageUrl == item.href or page.url == item.href or (item.href != '/' and normPageUrl.startsWith(item.href)) %} class="is-active" aria-current="page"{% endif %}>
+            <span>{{ item.label }}</span>
+            <span aria-hidden="true" style="opacity:0.55;">→</span>
+          </a>
+        {%- endfor -%}
+      </nav>
+    </div>
+  {%- endif -%}
+
+  <div>
+    <div class="ochenas-mobile-drawer__label ds-mono">Ochenas Network</div>
+    <nav class="ochenas-mobile-nav" aria-label="Mobile Ochenas Subdomains">
+      {%- for s in ochenasSubdomains -%}
+        <a href="{{ s.url }}" data-ch="{{ s.short }}"{% if s.domain == domain %} class="is-active" aria-current="page"{% endif %}>
+          <span style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="ochenas-pill__dot" style="width:8px;height:8px;background:{% if s.short == 'wkrp' %}#FF7A1A{% elif s.short == 'concerts' %}#A855F7{% elif s.short == 'werkstatt' %}#3B82F6{% else %}#EDE4D3{% endif %};" aria-hidden="true"></span>
+            <span>{{ s.label }}</span>
+          </span>
+          <span class="ds-mono" style="font-size:11px;color:#94a3b8;">{{ s.domain }}</span>
+        </a>
+      {%- endfor -%}
+    </nav>
+  </div>
+
+  <div class="ochenas-mobile-drawer__foot">
+    <div class="ochenas-mobile-drawer__foot-row">
+      <button type="button" class="banzai-badge ds-mono" data-banzai-badge style="min-height:36px;">{{ currentFlavor }}</button>
+      <button type="button" class="d8-btn ds-mono" data-d8-trigger style="min-height:36px;padding:6px 12px;" aria-label="Engage Oscillation Overthruster">D8</button>
+    </div>
+  </div>
+</aside>
+
 <div class="banzai-toast ds-mono" data-banzai-toast aria-live="polite" hidden></div>
-<script>(function(){var toast=document.querySelector("[data-banzai-toast]"),badge=document.querySelector("[data-banzai-badge]"),d8=document.querySelector("[data-d8-trigger]"),melon=document.querySelector("[data-melon]"),timer;function say(m,href,cta){if(!toast)return;toast.textContent=m;if(href&&cta){var a=document.createElement("a");a.href=href;a.textContent=" "+cta;a.style.color="#EDE4D3";a.style.marginLeft="6px";a.style.textDecoration="underline";a.style.textUnderlineOffset="3px";toast.appendChild(a);}toast.hidden=false;clearTimeout(timer);timer=setTimeout(function(){toast.hidden=true;},5200);}function warp(){document.documentElement.classList.remove("d8-warp");void document.documentElement.offsetWidth;document.documentElement.classList.add("d8-warp");say("Passed through solid matter. Welcome to Dimension 8.","https://ochenas.com/dimension-8/","Enter D8 →");setTimeout(function(){document.documentElement.classList.remove("d8-warp");},1600);}if(d8)d8.addEventListener("click",warp);var clicks=0,lec=["John Smallberries","John Ya Ya","John Whorfin","John Gomez","John Emdall","John Parker"];if(badge)badge.addEventListener("click",function(){clicks++;if(clicks===3){say("IT'S BIG-BOO-TAY! (TAY! TAY!)");}else if(clicks>3){say("Access logged for "+lec[Math.floor(Math.random()*lec.length)]+". Proceed to Planet 10.","https://ochenas.com/dimension-8/#lectroids","Dossier →");}});var buf="";document.addEventListener("keydown",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key&&e.key.length===1){buf=(buf+e.key.toLowerCase()).slice(-4);if(buf.endsWith("8th")){buf="";warp();}else if(buf.endsWith("wm")){buf="";if(melon)melon.hidden=false;say("Why is there a watermelon there? I'll tell you later.","https://ochenas.com/dimension-8/#watermelon","Lab Note →");}}});})();</script>
+<script>(function(){
+  var toast=document.querySelector("[data-banzai-toast]"),
+      badges=document.querySelectorAll("[data-banzai-badge]"),
+      d8Btns=document.querySelectorAll("[data-d8-trigger]"),
+      melon=document.querySelector("[data-melon]"),
+      openBtn=document.querySelector("[data-ochenas-menu-open]"),
+      closeBtn=document.querySelector("[data-ochenas-menu-close]"),
+      drawer=document.getElementById("ochenas-mobile-drawer"),
+      backdrop=document.querySelector("[data-ochenas-menu-backdrop]"),
+      timer;
+
+  function openMenu(){
+    if(!drawer||!backdrop)return;
+    drawer.hidden=false;
+    backdrop.hidden=false;
+    if(openBtn)openBtn.setAttribute("aria-expanded","true");
+    if(window.YoyoDialog){
+      window.YoyoDialog.open(drawer,{onClose:closeMenu,initialFocus:closeBtn});
+    }else{
+      document.body.style.overflow="hidden";
+      if(closeBtn)closeBtn.focus();
+    }
+  }
+  function closeMenu(){
+    if(!drawer||!backdrop||drawer.hidden)return;
+    drawer.hidden=true;
+    backdrop.hidden=true;
+    if(openBtn)openBtn.setAttribute("aria-expanded","false");
+    if(window.YoyoDialog){
+      window.YoyoDialog.close(drawer);
+    }else{
+      document.body.style.overflow="";
+      if(openBtn)openBtn.focus();
+    }
+  }
+  if(openBtn)openBtn.addEventListener("click",openMenu);
+  if(closeBtn)closeBtn.addEventListener("click",closeMenu);
+  if(backdrop)backdrop.addEventListener("click",closeMenu);
+  if(drawer){
+    drawer.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMenu);});
+  }
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&drawer&&!drawer.hidden&&!window.YoyoDialog)closeMenu();
+  });
+
+  function say(m,href,cta){
+    if(!toast)return;
+    toast.textContent=m;
+    if(href&&cta){
+      var a=document.createElement("a");
+      a.href=href;a.textContent=" "+cta;a.style.color="#EDE4D3";a.style.marginLeft="6px";a.style.textDecoration="underline";a.style.textUnderlineOffset="3px";
+      toast.appendChild(a);
+    }
+    toast.hidden=false;
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.hidden=true;},5200);
+  }
+  function warp(){
+    closeMenu();
+    var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!reduced){
+      document.documentElement.classList.remove("d8-warp");
+      void document.documentElement.offsetWidth;
+      document.documentElement.classList.add("d8-warp");
+      setTimeout(function(){document.documentElement.classList.remove("d8-warp");},1600);
+    }
+    say("Passed through solid matter. Welcome to Dimension 8.","https://ochenas.com/dimension-8/","Enter D8 →");
+  }
+  d8Btns.forEach(function(b){b.addEventListener("click",warp);});
+  var clicks=0,lec=["John Smallberries","John Ya Ya","John Whorfin","John Gomez","John Emdall","John Parker"];
+  badges.forEach(function(badge){
+    badge.addEventListener("click",function(){
+      clicks++;
+      if(clicks===3){say("IT'S BIG-BOO-TAY! (TAY! TAY!)");}
+      else if(clicks>3){say("Access logged for "+lec[Math.floor(Math.random()*lec.length)]+". Proceed to Planet 10.","https://ochenas.com/dimension-8/#lectroids","Dossier →");}
+    });
+  });
+  var buf="";
+  document.addEventListener("keydown",function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.target&&(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable))return;
+    if(e.key&&e.key.length===1){
+      buf=(buf+e.key.toLowerCase()).slice(-4);
+      if(buf.endsWith("8th")){buf="";warp();}
+      else if(buf.endsWith("wm")){buf="";if(melon)melon.hidden=false;say("Why is there a watermelon there? I'll tell you later.","https://ochenas.com/dimension-8/#watermelon","Lab Note →");}
+    }
+  });
+})();</script>

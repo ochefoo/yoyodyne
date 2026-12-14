@@ -61,7 +61,7 @@ permalink: /ochenas/journal/index.html
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
         <span class="hub-stamp">UPDATED: DEC 2026 · ELLENBORO, NC</span>
-        <span class="hub-stamp" id="journal-count-stamp">{{ allPosts.length }} JOURNAL ENTRIES · 4 PILLARS</span>
+        <span class="hub-stamp" id="journal-count-stamp" aria-live="polite">{{ allPosts.length }} JOURNAL ENTRIES · 4 PILLARS</span>
       </div>
       <div>
         <h1 class="ds-display hub-page-hero__title">Journal &amp; Workbench</h1>
@@ -72,11 +72,11 @@ permalink: /ochenas/journal/index.html
       <!-- Unified Compact Search & Filter Toolbar (Aligned with Overview, Work, and Projects) -->
       <div class="hub-toolbar">
         <div id="journal-filters" class="hub-seg" role="group" aria-label="Filter journal by pillar">
-          <button type="button" data-cat="All" class="hub-seg__btn is-active">All ({{ allPosts.length }})</button>
-          <button type="button" data-cat="Property" class="hub-seg__btn">Property</button>
-          <button type="button" data-cat="Physical" class="hub-seg__btn">Physical</button>
-          <button type="button" data-cat="Digital" class="hub-seg__btn">Digital</button>
-          <button type="button" data-cat="Human" class="hub-seg__btn">Human</button>
+          <button type="button" data-cat="All" class="hub-seg__btn is-active" aria-pressed="true">All ({{ allPosts.length }})</button>
+          <button type="button" data-cat="Property" class="hub-seg__btn" aria-pressed="false">Property</button>
+          <button type="button" data-cat="Physical" class="hub-seg__btn" aria-pressed="false">Physical</button>
+          <button type="button" data-cat="Digital" class="hub-seg__btn" aria-pressed="false">Digital</button>
+          <button type="button" data-cat="Human" class="hub-seg__btn" aria-pressed="false">Human</button>
         </div>
         <div class="hub-search">
           <span class="ds-mono ds-muted" style="font-size:0.82rem;" aria-hidden="true">&#8981;</span>
@@ -307,7 +307,9 @@ permalink: /ochenas/journal/index.html
       quad.classList.toggle('is-solo', visibleQuads.length === 1 && quad === visibleQuads[0]);
     });
     buttons.forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-cat') === activeCat);
+      var on = b.getAttribute('data-cat') === activeCat;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
     });
 
     var uniqueCount = Object.keys(uniqueSlugs).length;

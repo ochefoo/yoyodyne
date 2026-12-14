@@ -2,7 +2,7 @@
 <div id="hub-vault-modal" class="hub-vault-modal" role="dialog" aria-modal="true" aria-labelledby="hub-vault-modal-title" hidden>
   <div class="hub-vault-dialog">
     <div class="hub-vault-dialog__top">
-      <span class="ds-mono hub-vault-kicker">🔒 PRIVATE CASE STUDY · PASSPHRASE REQUIRED</span>
+      <span class="ds-mono hub-vault-kicker"><span aria-hidden="true">🔒 </span>PRIVATE CASE STUDY · PASSPHRASE REQUIRED</span>
       <button type="button" id="hub-vault-close" class="hub-vault-close" aria-label="Close passphrase dialog">&times;</button>
     </div>
 
@@ -29,7 +29,7 @@
       <button type="submit" id="hub-vault-submit" class="ds-btn-primary">Unlock →</button>
     </form>
 
-    <div id="hub-vault-error" class="hub-vault-error" hidden></div>
+    <div id="hub-vault-error" class="hub-vault-error" role="alert" hidden></div>
 
     <div class="hub-vault-dialog__foot ds-mono ds-muted">
       <span>UNLOCKS ALL 8 STUDIES FOR THIS SESSION</span>

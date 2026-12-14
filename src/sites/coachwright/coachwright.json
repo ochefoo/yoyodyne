@@ -7,7 +7,7 @@
   "flavor": "Western NC Mobile RV · NRVTA Certified · Ellenboro, NC",
   "nav": [
     { "label": "Diagnostics", "href": "#services" },
-    { "label": "Lithium & Solar", "href": "#services" },
+    { "label": "Lithium & Solar", "href": "#power-systems" },
     { "label": "Dispatch Zones", "href": "#zones" },
     { "label": "Intake", "href": "#intake" }
   ]

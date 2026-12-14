@@ -12,8 +12,8 @@ permalink: /wkrp/episodes/index.html
       <p class="ds-muted">Seasons 1–4 · Defaults to {{ wkrp.counts.originalEpisodes }} original broadcasts; toggle all showings to include rerun blocks.</p>
 
       <div class="ds-callout" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:1rem;">
-        <button type="button" class="ds-btn-primary" id="ep-mode-originals">Showing: 88 Original Broadcasts</button>
-        <button type="button" class="ds-btn-secondary" id="ep-mode-all">All Showings ({{ wkrp.counts.totalEpisodeRecords }})</button>
+        <button type="button" class="ds-btn-primary" id="ep-mode-originals" aria-pressed="true">Showing: 88 Original Broadcasts</button>
+        <button type="button" class="ds-btn-secondary" id="ep-mode-all" aria-pressed="false">All Showings ({{ wkrp.counts.totalEpisodeRecords }})</button>
         <select class="ds-input" id="ep-season-filter" aria-label="Filter by season" style="max-width:160px;">
           <option value="all">All Seasons</option>
           <option value="1">Season 1</option>
@@ -33,13 +33,13 @@ permalink: /wkrp/episodes/index.html
           <option value="Herb Tarlek">Herb Tarlek</option>
           <option value="Mama Carlson">Mama Carlson</option>
         </select>
-        <input type="search" class="ds-input" id="ep-search" placeholder="Search title, cast, synopsis, notes..." aria-label="Search episodes" style="flex:1;min-width:220px;">
+        <input type="search" class="ds-input" id="ep-search" placeholder="Search title, cast, synopsis, notes..." aria-label="Search episodes" style="flex:1;min-width:min(220px,100%);">
         <select class="ds-input" id="ep-sort-order" aria-label="Sort episodes" style="max-width:190px;">
           <option value="asc">Chronological Order</option>
           <option value="desc">Reverse Order</option>
         </select>
         <button type="button" class="ds-btn-secondary" id="ep-clear-filters">Clear Filters</button>
-        <span class="ds-badge ds-badge-accent" id="ep-visible-count">{{ wkrp.counts.originalEpisodes }} shown</span>
+        <span class="ds-badge ds-badge-accent" id="ep-visible-count" aria-live="polite">{{ wkrp.counts.originalEpisodes }} shown</span>
       </div>
     </div>
 
@@ -101,26 +101,28 @@ permalink: /wkrp/episodes/index.html
           {% if ep.airings and ep.airings.length > 1 %}
             <details style="margin-top:0.75rem;">
               <summary><strong>Broadcast Airings ({{ ep.airings.length }})</strong></summary>
-              <table class="ds-table" style="margin-top:0.5rem;">
-                <thead>
-                  <tr>
-                    <th>Air Date</th>
-                    <th>Type</th>
-                    <th>Nielsen Rank</th>
-                    <th>Rating / Share</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {% for a in ep.airings %}
+              <div class="table-wrap" style="margin-top:0.5rem;">
+                <table class="ds-table ds-table--cards-sm">
+                  <thead>
                     <tr>
-                      <td>{{ a.air_date }}</td>
-                      <td>{{ a.air_type }}</td>
-                      <td>{{ a.nielsen_rank }}</td>
-                      <td>{{ a.rating_share }}</td>
+                      <th>Air Date</th>
+                      <th>Type</th>
+                      <th>Nielsen Rank</th>
+                      <th>Rating / Share</th>
                     </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {% for a in ep.airings %}
+                      <tr>
+                        <td class="cell-title">{{ a.air_date }}</td>
+                        <td class="cell-inline-label" data-label="Type">{{ a.air_type }}</td>
+                        <td class="cell-inline-label" data-label="Nielsen Rank">{{ a.nielsen_rank }}</td>
+                        <td class="cell-inline-label" data-label="Rating / Share">{{ a.rating_share }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
             </details>
           {% endif %}
 
@@ -185,6 +187,8 @@ permalink: /wkrp/episodes/index.html
     countEl.textContent = shown + ' shown';
     btnOrig.className = originalsOnly ? 'ds-btn-primary' : 'ds-btn-secondary';
     btnAll.className = originalsOnly ? 'ds-btn-secondary' : 'ds-btn-primary';
+    btnOrig.setAttribute('aria-pressed', String(originalsOnly));
+    btnAll.setAttribute('aria-pressed', String(!originalsOnly));
   }
 
   document.querySelectorAll('.ep-inspect-btn').forEach(function (btn) {

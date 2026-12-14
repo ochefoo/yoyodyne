@@ -6,169 +6,129 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Werkstatt 3D Structural &amp; Plumbing Viewer — Ellenboro, NC</title>
   <meta name="description" content="Interactive 3D structural, thermal, hydronic, and plumbing model with Bill of Materials for the Ellenboro, NC workshop." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/werkstatt.css" />
+  <script src="/assets/js/yoyo-a11y.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #0b1120;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #f8fafc;
-    }
-    #canvas-container {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      outline: none;
-    }
-    .glass-panel {
-      background: rgba(15, 23, 42, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
-  </style>
-<style>.site-header.ochenas-header{position:fixed;left:0;right:0;}</style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to 3D viewer and controls</a>
 {% endraw %}
 {% include "ochenasHeader.njk" %}
 <script>window.WERKSTATT_BOM={{ werkstattBom | dump | safe }};</script>
 {% raw %}
+  <main id="main-content" tabindex="-1">
+  <p class="sr-only">
+    Interactive 3D structural, thermal, hydronic, and plumbing viewer for the 40-by-50-foot steel workshop and integrated 12-foot ADU in Ellenboro, North Carolina. Use the Layers drawer to toggle structural systems and camera views, and the BOM drawer to inspect or export the Bill of Materials.
+  </p>
+
   <!-- 3D WebGL Viewport -->
-  <div id="canvas-container"></div>
-  <div id="bom-panel" class="fixed z-20 w-80 max-w-[calc(100vw-1.5rem)] glass-panel rounded-2xl p-3.5 text-xs select-none" style="top:calc(var(--hud-top,92px) + 12px);right:var(--hud-right,max(24px,calc((100vw - 1400px)/2)));">
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="font-semibold text-slate-100 truncate">BOM &amp; Cost</span>
-        <span id="bom-total-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px]">$0</span>
+  <div id="canvas-container" role="img" aria-label="Interactive 3D model of the 40 by 50 foot steel workshop, ADU framing, XPS thermal break, hydronic slab, and under-grade plumbing"></div>
+  <div id="werkstatt-drawer-backdrop" hidden></div>
+
+  <!-- Right BOM & Cost Drawer -->
+  <aside id="bom-panel" class="glass-panel" aria-label="Bill of Materials and Cost Estimator">
+    <div class="wk-head">
+      <div class="wk-bom-title-row">
+        <span class="wk-bom-title">BOM &amp; Cost</span>
+        <span id="bom-total-badge" class="wk-badge-emerald">$0</span>
       </div>
-      <button id="toggle-bom-btn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-medium transition">Show</button>
+      <button type="button" id="toggle-bom-btn" class="wk-btn">Show</button>
     </div>
-    <div id="bom-body" class="hidden mt-2.5 space-y-2.5 max-h-[calc(100vh-var(--hud-top,76px)-6rem)] overflow-y-auto pr-1">
-      <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
-        <label for="bom-sync-visible" class="flex items-center gap-1.5 cursor-pointer">
-          <input id="bom-sync-visible" type="checkbox" class="accent-blue-500 w-3.5 h-3.5 rounded cursor-pointer" checked />
+    <div id="bom-body">
+      <div class="wk-bom-meta">
+        <label for="bom-sync-visible" class="wk-bom-sync">
+          <input id="bom-sync-visible" type="checkbox" class="wk-chk" checked />
           <span>Sync to visible layers</span>
         </label>
-        <span id="bom-project-total" class="font-mono shrink-0">Project: $0</span>
+        <span id="bom-project-total" class="font-mono">Project: $0</span>
       </div>
-      <div class="flex items-center gap-1.5">
-        <label for="bom-adjust-percent" class="text-[10px] text-slate-400 shrink-0">% adjust selected</label>
-        <input id="bom-adjust-percent" type="number" step="any" value="0" aria-label="Percentage adjustment for selected layers" class="w-16 px-1.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-100 text-[11px] font-mono" />
-        <span class="text-[10px] text-slate-500">%</span>
-        <button id="bom-adjust-apply" class="ml-auto px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[10px] shrink-0">Apply</button>
+      <div class="wk-bom-row">
+        <label for="bom-adjust-percent" style="font-size:11px;color:#cbd5e1;flex-shrink:0;">% adjust selected</label>
+        <input id="bom-adjust-percent" type="number" step="any" value="0" aria-label="Percentage adjustment for selected layers" class="wk-input wk-input--sm" />
+        <span style="font-size:11px;color:#94a3b8;">%</span>
+        <button type="button" id="bom-adjust-apply" class="wk-btn" style="margin-left:auto;">Apply</button>
       </div>
-      <div id="bom-adjust-status" class="hidden text-[10px] text-amber-300" role="status"></div>
-      <div class="flex gap-1.5">
-        <input id="bom-search" type="search" placeholder="Filter items..." class="w-full px-2 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-100 text-[11px] focus:outline-none focus:border-blue-500" />
-        <button id="bom-export" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] shrink-0" title="Export CSV">CSV</button>
+      <div id="bom-adjust-status" class="hidden wk-bom-status" role="status"></div>
+      <div class="wk-bom-row">
+        <input id="bom-search" type="search" placeholder="Filter items..." aria-label="Filter Bill of Materials items" class="wk-input wk-input--full" />
+        <button type="button" id="bom-export" class="wk-btn" title="Export CSV">CSV</button>
       </div>
-      <div id="bom-list" class="space-y-2"></div>
-      <div class="flex items-center justify-between pt-1.5 border-t border-slate-700/60 text-[10px] text-slate-400">
+      <div id="bom-list" class="wk-bom-list"></div>
+      <div class="wk-bom-foot">
         <span>Edits save locally</span>
-        <button id="bom-reset" class="text-slate-400 hover:text-rose-300 underline">Reset defaults</button>
+        <button type="button" id="bom-reset" class="wk-link-btn">Reset defaults</button>
       </div>
     </div>
-  </div>
+  </aside>
 
-
-  <!-- Top-Left Title & Layer Toggle HUD -->
-  <div data-layer-hud="1" style="top:calc(var(--hud-top,92px) + 12px);left:var(--hud-left,max(24px,calc((100vw - 1400px)/2)));" class="fixed z-20 w-80 max-w-[calc(100vw-1.5rem)] glass-panel rounded-2xl p-3.5 text-xs select-none">
-    <div class="flex items-center justify-between gap-2 mb-1">
+  <!-- Left Title, Projection, Layer Tree & Camera HUD -->
+  <aside data-layer-hud="1" id="layer-hud-panel" class="glass-panel" aria-label="3D Layers and Camera Views">
+    <div class="wk-head">
       <div>
-        <div class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">Ochenas Workshop &bull; Ellenboro, NC</div>
-        <h1 class="text-sm font-bold text-slate-100 leading-tight">40'&times;50' Steel + ADU + XPS &amp; Plumbing</h1>
+        <div class="wk-kicker">Ochenas Workshop &bull; Ellenboro, NC</div>
+        <h1 class="wk-title">40'&times;50' Steel + ADU + XPS &amp; Plumbing</h1>
       </div>
-      <button id="toggle-hud-btn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-medium transition">
-        Hide
-      </button>
+      <button type="button" id="toggle-hud-btn" class="wk-btn">Hide</button>
     </div>
 
-    <div id="hud-body" class="mt-2.5 space-y-2.5 max-h-[calc(100vh-var(--hud-top,76px)-6rem)] overflow-y-auto pr-1">
+    <div id="hud-body">
       <!-- Projection Mode Toggle -->
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2 flex items-center justify-between gap-1.5">
-        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 pl-1">Projection</span>
-        <div class="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
-          <button id="btn-persp" class="proj-btn px-2.5 py-1 rounded-md bg-blue-600 text-white font-semibold text-[11px] transition">
+      <div class="wk-box wk-box-row">
+        <span class="wk-section-label">Projection</span>
+        <div class="wk-seg" role="group" aria-label="Camera projection mode">
+          <button type="button" id="btn-persp" class="proj-btn is-active" aria-pressed="true">
             3D Persp
           </button>
-          <button id="btn-ortho" class="proj-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition">
+          <button type="button" id="btn-ortho" class="proj-btn" aria-pressed="false">
             Ortho (Plan/Elev)
           </button>
         </div>
       </div>
 
       <!-- Layer Controls -->
-      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
-        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Structural, XPS &amp; MEP Layers</div>
-        <div id="layer-toggles" class="space-y-1.5"></div>
+      <div class="wk-box">
+        <div class="wk-section-label" style="margin-bottom:6px;">Structural, XPS &amp; MEP Layers</div>
+        <div id="layer-toggles"></div>
       </div>
 
       <!-- Camera Presets -->
-      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Camera Views</span>
-          <span id="proj-badge" class="text-[10px] text-blue-400 font-medium">Perspective</span>
+      <div class="wk-box">
+        <div class="wk-box-row">
+          <span class="wk-section-label">Camera Views</span>
+          <span id="proj-badge" style="font-size:10.5px;color:#60a5fa;font-weight:600;">Perspective</span>
         </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button data-cam="iso" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
-            SE Isometric
-          </button>
-          <button data-cam="plumbing" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/30 hover:border-emerald-500/50 border border-slate-700 text-emerald-300 font-medium transition text-left">
-            ADU &amp; XPS Detail
-          </button>
-          <button data-cam="plan" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
-            Plan (Top)
-          </button>
-          <button data-cam="south" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
-            South (Entry)
-          </button>
-          <button data-cam="north" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
-            North (Back)
-          </button>
-          <button data-cam="west" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left">
-            West (Gable)
-          </button>
-          <button data-cam="east" class="cam-btn px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-700 text-slate-200 font-medium transition text-left col-span-2">
-            East (Gable Elevation)
-          </button>
+        <div class="wk-cam-grid">
+          <button type="button" data-cam="iso" class="cam-btn">SE Isometric</button>
+          <button type="button" data-cam="plumbing" class="cam-btn cam-btn--accent">ADU &amp; XPS Detail</button>
+          <button type="button" data-cam="plan" class="cam-btn">Plan (Top)</button>
+          <button type="button" data-cam="south" class="cam-btn">South (Entry)</button>
+          <button type="button" data-cam="north" class="cam-btn">North (Back)</button>
+          <button type="button" data-cam="west" class="cam-btn">West (Gable)</button>
+          <button type="button" data-cam="east" class="cam-btn cam-btn--full">East (Gable Elevation)</button>
         </div>
       </div>
 
       <!-- Coordinate Legend -->
-      <div class="bg-slate-900/70 border border-slate-800/80 rounded-xl p-2.5 text-[11px] text-slate-300 space-y-1">
-        <div class="font-semibold text-slate-200">Envelope &amp; Plumbing Specs:</div>
-        <div>&bull; <span class="text-blue-400">12ga Steel &amp; Footers:</span> 2-1/4" tubes, 2'-0" main / 1'-0" lean-to footers</div>
-        <div>&bull; <span class="text-amber-400">Code ADU Frame:</span> 12'-0" 2x6 walls, 9-1/2" TJI + LVL, 60" Fire-Rated Door</div>
-        <div>&bull; <span class="text-pink-400">2" XPS + Drywall:</span> 12'-0" &rarr; 9'-3" N rake, 1/2" Int + 5/8" Type X Shop</div>
-        <div>&bull; <span class="text-rose-400">ADU Floor (+3-3/8"):</span> 1.5" XPS + 3/4" T&amp;G + 1/2" PEX + DITRA + Tile</div>
+      <div class="wk-box wk-specs">
+        <div class="wk-specs-title">Envelope &amp; Plumbing Specs:</div>
+        <div>&bull; <span class="wk-c-blue">12ga Steel &amp; Footers:</span> 2-1/4" tubes, 2'-0" main / 1'-0" lean-to footers</div>
+        <div>&bull; <span class="wk-c-amber">Code ADU Frame:</span> 12'-0" 2x6 walls, 9-1/2" TJI + LVL, 60" Fire-Rated Door</div>
+        <div>&bull; <span class="wk-c-pink">2" XPS + Drywall:</span> 12'-0" &rarr; 9'-3" N rake, 1/2" Int + 5/8" Type X Shop</div>
+        <div>&bull; <span class="wk-c-rose">ADU Floor (+3-3/8"):</span> 1.5" XPS + 3/4" T&amp;G + 1/2" PEX + DITRA + Tile</div>
       </div>
     </div>
-  </div>
+  </aside>
 
-  <!-- Bottom-Center Hover / Click Inspection Pill -->
-  <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-1.5rem)] glass-panel rounded-full px-4 py-2 text-xs flex items-center gap-2.5 pointer-events-none">
-    <span id="inspect-dot" class="w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0"></span>
-    <span id="inspect-label" class="font-medium text-slate-100 truncate">Hover or tap any member, pipe, XPS panel, or footer to inspect</span>
+  <!-- Bottom-Center Hover / Tap Inspection Pill (Clear of Status Bar) -->
+  <div id="inspect-pill" class="glass-panel">
+    <span id="inspect-dot" aria-hidden="true"></span>
+    <span id="inspect-label" aria-live="polite">Hover or tap any member, pipe, XPS panel, or footer to inspect</span>
   </div>
+  </main>
 
   <script>
     // ========================================================================
@@ -1477,12 +1437,16 @@
       controls.target.copy(oldTarget);
       controls.update();
 
-      document.getElementById('btn-persp').className = isOrtho
-        ? 'proj-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition'
-        : 'proj-btn px-2.5 py-1 rounded-md bg-blue-600 text-white font-semibold text-[11px] transition';
-      document.getElementById('btn-ortho').className = isOrtho
-        ? 'proj-btn px-2.5 py-1 rounded-md bg-blue-600 text-white font-semibold text-[11px] transition'
-        : 'proj-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition';
+      var btnPersp = document.getElementById('btn-persp');
+      var btnOrtho = document.getElementById('btn-ortho');
+      if (btnPersp) {
+        btnPersp.classList.toggle('is-active', !isOrtho);
+        btnPersp.setAttribute('aria-pressed', String(!isOrtho));
+      }
+      if (btnOrtho) {
+        btnOrtho.classList.toggle('is-active', isOrtho);
+        btnOrtho.setAttribute('aria-pressed', String(isOrtho));
+      }
 
       updateBadgeText();
     }
@@ -1554,10 +1518,10 @@
       var hits = raycaster.intersectObjects(visibleTargets, false);
       if (hits.length > 0 && hits[0].object.userData.label) {
         inspectLabel.textContent = hits[0].object.userData.label;
-        inspectDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+        inspectDot.classList.add('is-hit');
       } else {
         inspectLabel.textContent = 'Hover or tap any member, pipe, XPS panel, or footer to inspect';
-        inspectDot.className = 'w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0';
+        inspectDot.classList.remove('is-hit');
       }
     }
 
@@ -1589,75 +1553,6 @@
   </script>
 
 <!-- WERKSTATT_DRAWERS_START -->
-<style>
-  :root { --footer-bar-h: 34px; }
-  [data-layer-hud="1"], #bom-panel {
-    position: fixed !important;
-    top: var(--hud-top, 76px) !important;
-    bottom: var(--footer-bar-h, 34px) !important;
-    width: 320px !important;
-    max-width: calc(100vw - 44px) !important;
-    border-radius: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1) !important;
-    z-index: 30 !important;
-    overflow: visible !important;
-  }
-  [data-layer-hud="1"] { left: 0 !important; right: auto !important; border-right: 1px solid rgba(148, 163, 184, 0.2); }
-  [data-layer-hud="1"].drawer-closed { transform: translateX(-100%); }
-  #bom-panel { right: 0 !important; left: auto !important; border-left: 1px solid rgba(148, 163, 184, 0.2); }
-  #bom-panel.drawer-closed { transform: translateX(100%); }
-  #layer-toggles { overflow-y: auto; flex: 1; padding-right: 4px; }
-  #bom-body { display: block !important; flex: 1; max-height: none !important; overflow-y: auto; }
-  .drawer-edge-tab {
-    position: absolute; top: 16px; width: 32px; padding: 12px 4px;
-    background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px);
-    border: 1px solid rgba(148, 163, 184, 0.25); color: #e2e8f0;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
-    writing-mode: vertical-rl; text-orientation: mixed; cursor: pointer;
-    display: flex; align-items: center; gap: 6px; z-index: 31;
-  }
-  .drawer-edge-tab:hover { background: rgba(30, 41, 59, 0.98); color: #60a5fa; }
-  [data-layer-hud="1"] .drawer-edge-tab { right: -32px; border-left: none; border-radius: 0 8px 8px 0; }
-  #bom-panel .drawer-edge-tab { left: -32px; border-right: none; border-radius: 8px 0 0 8px; }
-  .sys-group { border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 8px; background: rgba(15, 23, 42, 0.45); margin-bottom: 6px; overflow: hidden; }
-  .sys-header { display: flex; align-items: center; gap: 6px; padding: 6px 8px; font-weight: 600; color: #f1f5f9; }
-  .sys-chevron { background: none; border: none; color: #94a3b8; cursor: pointer; width: 16px; padding: 0; font-size: 11px; }
-  .sys-count { margin-left: auto; font-family: monospace; font-size: 10px; color: #94a3b8; }
-  .sys-solo { opacity: 0; font-size: 10px; padding: 1px 5px; border-radius: 4px; background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.38); cursor: pointer; transition: opacity 120ms; }
-  .sys-header:hover .sys-solo, .sub-row:hover .sys-solo { opacity: 1; }
-  .sys-children { padding: 2px 8px 6px 24px; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(148, 163, 184, 0.08); }
-  .sys-group.collapsed .sys-children { display: none; }
-  .sub-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #cbd5e1; }
-  .sub-row.planned { opacity: 0.5; }
-  #werkstatt-status-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; height: var(--footer-bar-h, 34px);
-    background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(148, 163, 184, 0.2);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 14px; font-size: 11px; color: #94a3b8; z-index: 40;
-  }
-  #werkstatt-footer-tray {
-    position: fixed; left: 0; right: 0; bottom: var(--footer-bar-h, 34px);
-    max-height: 70vh; overflow-y: auto; background: rgba(15, 23, 42, 0.98);
-    border-top: 1px solid rgba(148, 163, 184, 0.25);
-    transform: translateY(100%); opacity: 0; pointer-events: none;
-    transition: transform 220ms ease, opacity 180ms ease; z-index: 39;
-  }
-  #werkstatt-footer-tray.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
-  #werkstatt-footer-tray .site-footer { padding: 14px 24px; font-size: 12.5px; color: #e2e8f0; }
-  #werkstatt-footer-tray .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
-  #werkstatt-footer-tray .yoyo-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  #werkstatt-footer-tray .yoyo-dot { width: 8px; height: 8px; border-radius: 999px; background: #22c55e; box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2); flex-shrink: 0; cursor: help; }
-  #werkstatt-footer-tray .yoyo-trigger { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: #f8fafc; cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
-  #werkstatt-footer-tray .yoyo-whisper { font-style: italic; color: #94a3b8; }
-  #werkstatt-footer-tray .footer-network { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #94a3b8; }
-  #werkstatt-footer-tray .footer-network a { color: #cbd5e1; text-decoration: none; }
-  #werkstatt-footer-tray .footer-network a:hover { color: #93c5fd; text-decoration: underline; text-underline-offset: 3px; }
-  #werkstatt-footer-tray .footer-network a.is-active { color: #60a5fa; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-</style>
-
 <div id="werkstatt-footer-tray" aria-hidden="true">
 {% endraw %}
   {% include "footer.njk" %}
@@ -1665,11 +1560,10 @@
 </div>
 <div id="werkstatt-status-bar">
   <div id="werkstatt-telemetry" class="font-mono">Visible: -- layers | Active BOM: --</div>
-  <button id="toggle-network-footer" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-medium cursor-pointer">
+  <button id="toggle-network-footer" type="button" aria-expanded="false" aria-controls="werkstatt-footer-tray">
     Yoyodyne Network ▲
   </button>
 </div>
-
 <!-- WERKSTATT_DRAWERS_END -->
 
 <script src="/assets/js/werkstatt-ui.js" defer></script>

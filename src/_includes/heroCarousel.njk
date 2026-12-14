@@ -1,13 +1,22 @@
 <section class="fh-hero" data-fh-carousel aria-roledescription="carousel" aria-label="{{ heroCarouselLabel or 'Featured Gallery' }}">
   <div class="fh-hero__slides">
     {%- for slide in heroSlides -%}
-      <div class="fh-hero__slide{% if loop.first %} is-active{% endif %}" data-fh-slide data-caption="{{ slide.caption | escape }}">
+      <div class="fh-hero__slide{% if loop.first %} is-active{% endif %}" data-fh-slide data-caption="{{ slide.caption | escape }}" aria-hidden="{{ 'false' if loop.first else 'true' }}">
+        {% if loop.first %}
         <img
           src="{{ slide.src }}"
           alt="{{ slide.alt | escape }}"
-          {% if not loop.first %}loading="lazy"{% else %}fetchpriority="high"{% endif %}
+          fetchpriority="high"
           decoding="async"
         />
+        {% else %}
+        <img
+          data-src="{{ slide.src }}"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt="{{ slide.alt | escape }}"
+          decoding="async"
+        />
+        {% endif %}
       </div>
     {%- endfor -%}
   </div>
@@ -26,23 +35,24 @@
   </div>
 
   <div class="fh-hero__controls">
-    <div class="fh-hero__meta">
+    <div class="fh-hero__meta" data-fh-live aria-live="off">
       <span data-fh-counter style="font-weight:700;">01 / 0{{ heroSlides.length }}</span>
       <span aria-hidden="true" style="opacity:0.45;">·</span>
       <span data-fh-caption>{{ heroSlides[0].caption }}</span>
     </div>
     <div class="fh-hero__nav">
-      <div class="fh-hero__dots" role="tablist" aria-label="Choose hero slide">
+      <div class="fh-hero__dots" role="group" aria-label="Choose hero slide">
         {%- for slide in heroSlides -%}
           <button
             type="button"
             class="fh-hero__dot{% if loop.first %} is-active{% endif %}"
             data-fh-dot="{{ loop.index0 }}"
             aria-label="Slide {{ loop.index }}: {{ slide.caption | escape }}"
-            aria-selected="{{ 'true' if loop.first else 'false' }}"
+            {% if loop.first %}aria-current="true"{% endif %}
           ></button>
         {%- endfor -%}
       </div>
+      <button type="button" class="fh-hero__arrow" data-fh-pause aria-label="Pause slide rotation" aria-pressed="false" title="Pause rotation">&#10074;&#10074;</button>
       <button type="button" class="fh-hero__arrow" data-fh-prev aria-label="Previous hero image">&#8249;</button>
       <button type="button" class="fh-hero__arrow" data-fh-next aria-label="Next hero image">&#8250;</button>
     </div>
@@ -54,8 +64,10 @@
   if (!root) return;
   var slides = Array.prototype.slice.call(root.querySelectorAll('[data-fh-slide]'));
   var dots = Array.prototype.slice.call(root.querySelectorAll('[data-fh-dot]'));
+  var live = root.querySelector('[data-fh-live]');
   var counter = root.querySelector('[data-fh-counter]');
   var caption = root.querySelector('[data-fh-caption]');
+  var pauseBtn = root.querySelector('[data-fh-pause]');
   var prevBtn = root.querySelector('[data-fh-prev]');
   var nextBtn = root.querySelector('[data-fh-next]');
   if (slides.length < 2) return;
@@ -63,14 +75,41 @@
   var index = 0;
   var timer = null;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var userPaused = reduced;
 
-  function show(i) {
+  function hydrateSlide(idx) {
+    var s = slides[(idx + slides.length) % slides.length];
+    if (!s) return;
+    var img = s.querySelector('img[data-src]');
+    if (img) {
+      img.src = img.getAttribute('data-src');
+      img.removeAttribute('data-src');
+    }
+  }
+
+  function syncPauseBtn() {
+    if (!pauseBtn) return;
+    pauseBtn.setAttribute('aria-pressed', String(userPaused));
+    pauseBtn.setAttribute('aria-label', userPaused ? 'Play slide rotation' : 'Pause slide rotation');
+    pauseBtn.title = userPaused ? 'Play rotation' : 'Pause rotation';
+    pauseBtn.innerHTML = userPaused ? '&#9654;' : '&#10074;&#10074;';
+  }
+
+  function show(i, announce) {
     index = (i + slides.length) % slides.length;
-    slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === index); });
+    hydrateSlide(index);
+    hydrateSlide(index + 1);
+    if (live) live.setAttribute('aria-live', announce ? 'polite' : 'off');
+    slides.forEach(function (s, idx) {
+      var active = idx === index;
+      s.classList.toggle('is-active', active);
+      s.setAttribute('aria-hidden', String(!active));
+    });
     dots.forEach(function (d, idx) {
       var active = idx === index;
       d.classList.toggle('is-active', active);
-      d.setAttribute('aria-selected', String(active));
+      if (active) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
     });
     if (counter) counter.textContent = '0' + (index + 1) + ' / 0' + slides.length;
     if (caption) caption.textContent = slides[index].getAttribute('data-caption') || '';
@@ -81,29 +120,57 @@
   }
 
   function start() {
-    if (reduced) return;
+    if (userPaused || reduced) return;
     stop();
-    timer = setInterval(function () { show(index + 1); }, 6000);
+    timer = setInterval(function () { show(index + 1, false); }, 6000);
   }
 
-  if (prevBtn) prevBtn.addEventListener('click', function () { show(index - 1); start(); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { show(index + 1); start(); });
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      syncPauseBtn();
+      if (userPaused) stop();
+      else start();
+    });
+  }
+  if (prevBtn) prevBtn.addEventListener('click', function () { show(index - 1, true); start(); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { show(index + 1, true); start(); });
   dots.forEach(function (dot) {
     dot.addEventListener('click', function () {
-      show(Number(dot.getAttribute('data-fh-dot')) || 0);
+      show(Number(dot.getAttribute('data-fh-dot')) || 0, true);
       start();
     });
   });
+
+  // Touch swipe support
+  var touchX = 0, touchY = 0;
+  root.addEventListener('touchstart', function (e) {
+    if (!e.touches || !e.touches.length) return;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      show(dx < 0 ? index + 1 : index - 1, true);
+      start();
+    }
+  }, { passive: true });
 
   root.addEventListener('mouseenter', stop);
   root.addEventListener('mouseleave', start);
   root.addEventListener('focusin', stop);
   root.addEventListener('focusout', start);
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') { show(index - 1); start(); }
-    if (e.key === 'ArrowRight') { show(index + 1); start(); }
+    if (e.key === 'ArrowLeft') { show(index - 1, true); start(); }
+    if (e.key === 'ArrowRight') { show(index + 1, true); start(); }
   });
 
+  // Preload next slide after initial paint settles
+  window.setTimeout(function () { hydrateSlide(1); }, 2500);
+  syncPauseBtn();
   start();
 })();
 </script>

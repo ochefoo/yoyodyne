@@ -3,100 +3,155 @@ title: Overview
 description: Personal hub for Jon Ochenas — cross-archive search, WKRP, Concerts, Werkstatt, and journal.
 permalink: /ochenas/index.html
 ---
+{% set allJournalPosts = collections.ochenasJournal | reverse %}
+{% set workbenchPost = null %}
+{% for p in allJournalPosts %}
+  {% if p.data.pinned and not workbenchPost %}
+    {% set workbenchPost = p %}
+  {% endif %}
+{% endfor %}
+{% if not workbenchPost and allJournalPosts.length %}
+  {% set workbenchPost = allJournalPosts[0] %}
+{% endif %}
+{% set otherLatestPosts = [] %}
+{% for p in allJournalPosts %}
+  {% if (not workbenchPost or p.fileSlug != workbenchPost.fileSlug) and otherLatestPosts.length < 3 %}
+    {% set otherLatestPosts = (otherLatestPosts.push(p), otherLatestPosts) %}
+  {% endif %}
+{% endfor %}
+
 <section class="hub-page">
-  <div class="container" style="display:flex; flex-direction:column; gap:1.75rem;">
-    <!-- Unified Compact Hero + Cross-Archive Omnisearch -->
-    <div class="ds-card hub-hero-card hub-page-hero">
+  <div class="container" style="display:flex; flex-direction:column; gap:1.5rem;">
+    <!-- Unified Architectural Hero (Pinned Workbench Left + Identity & Bottom-Right Search) -->
+    <div class="ds-card hub-hero-card">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <span class="hub-stamp">ELLENBORO, NC · 6 CUSTOM DOMAINS</span>
-      </div>
-      <div>
-        <h1 class="ds-display hub-page-hero__title">Jon Ochenas</h1>
-        <p class="ds-muted hub-page-hero__lead">
-          Builder, archivist, and former design executive with 32 U.S. patents — journal, 40 years of concert stubs, WKRP radio history, and a 40'&times;50' workshop under one roof.
-        </p>
-      </div>
 
-      <!-- Unified Compact Search & Filter Toolbar (Identical to Work, Projects, and Journal) -->
-      <div class="hub-toolbar">
-        <div id="hub-omni-scopes" class="hub-seg" role="group" aria-label="Filter search archive">
-          <button type="button" class="hub-seg__btn is-active" data-omni-scope="all">All</button>
-          <button type="button" class="hub-seg__btn" data-omni-scope="work">Work</button>
-          <button type="button" class="hub-seg__btn" data-omni-scope="projects">Projects</button>
-          <button type="button" class="hub-seg__btn" data-omni-scope="journal">Journal</button>
-          <button type="button" class="hub-seg__btn" data-omni-scope="concerts">Concerts</button>
-          <button type="button" class="hub-seg__btn" data-omni-scope="wkrp">WKRP</button>
-          <button type="button" class="hub-seg__btn" data-omni-scope="werkstatt">Werkstatt</button>
+      <div class="hub-home-hero-grid">
+        <div class="hub-home-hero__main">
+          <div style="display:flex; flex-direction:column; gap:0.65rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+              <span class="hub-stamp">ELLENBORO, NC · 6 CUSTOM DOMAINS</span>
+              <a href="/about/" class="ds-mono ds-muted" style="font-size:0.74rem; text-underline-offset:3px;">About &amp; CV →</a>
+            </div>
+            <div>
+              <h1 class="ds-display hub-page-hero__title">Jon Ochenas</h1>
+              <p class="ds-muted hub-page-hero__lead">
+                Builder, archivist, and former design executive with 32 U.S. patents — journal, 40 years of concert stubs, WKRP radio history, and a 40'&times;50' workshop under one roof.
+              </p>
+            </div>
+          </div>
+
+          <div role="search" aria-label="Cross-archive search">
+            <div class="hub-omni-bar">
+              <span class="ds-mono ds-muted" style="font-size:0.88rem;" aria-hidden="true">&#8981;</span>
+              <input
+                id="hub-omni-input"
+                type="search"
+                class="hub-search__input"
+                placeholder="Search work, projects, journal, concerts, WKRP, Werkstatt..."
+                aria-label="Search across all ochenas.com archives"
+                autocomplete="off"
+              />
+              <button type="button" id="hub-omni-clear" class="hub-search__clear" aria-label="Clear search" hidden>&times;</button>
+              <span class="hub-omni-kbd" aria-hidden="true">Ctrl K</span>
+            </div>
+            <div id="hub-omni-results" class="hub-omni-results" aria-live="polite" hidden></div>
+          </div>
         </div>
-        <div class="hub-search">
-          <span class="ds-mono ds-muted" style="font-size:0.82rem;" aria-hidden="true">&#8981;</span>
-          <input
-            id="hub-omni-input"
-            type="search"
-            class="hub-search__input"
-            placeholder="Search all archives..."
-            aria-label="Search across all ochenas.com archives"
-            autocomplete="off"
-          />
-          <button type="button" id="hub-omni-clear" class="hub-search__clear" aria-label="Clear search" hidden>&times;</button>
-          <span class="hub-omni-kbd">Ctrl K</span>
-        </div>
+
+        {% if workbenchPost %}
+          {% set wbPillars = workbenchPost | getPillars %}
+          <div class="hub-workbench-col">
+            <a href="/journal/{{ workbenchPost.fileSlug }}/" class="hub-workbench-spot">
+              {% if workbenchPost.data.thumb %}
+                <div class="hub-workbench-spot__thumb">
+                  <img src="{{ workbenchPost.data.thumb }}" alt="{{ workbenchPost.data.title }}" loading="eager" decoding="async" />
+                  <span class="hub-workbench-spot__pill">
+                    <span class="hub-workbench-dot" aria-hidden="true"></span>
+                    {% if workbenchPost.data.pinned %}Pinned Focus{% else %}On the Workbench{% endif %}
+                  </span>
+                  {% if workbenchPost.data.dateString %}
+                    <span class="hub-workbench-spot__date">{{ workbenchPost.data.dateString }}</span>
+                  {% endif %}
+                </div>
+              {% endif %}
+              <div class="hub-workbench-spot__body">
+                <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                  {% if not workbenchPost.data.thumb %}
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+                      <span class="hub-stamp" style="display:inline-flex; align-items:center; gap:0.4rem;">
+                        <span class="hub-workbench-dot" aria-hidden="true"></span>
+                        {% if workbenchPost.data.pinned %}Pinned Focus{% else %}On the Workbench{% endif %}
+                      </span>
+                      {% if workbenchPost.data.dateString %}<span class="ds-mono ds-muted" style="font-size:0.72rem;">{{ workbenchPost.data.dateString }}</span>{% endif %}
+                    </div>
+                  {% endif %}
+                  <h2 class="ds-display" style="font-size:1.06rem; margin:0; line-height:1.25;">{{ workbenchPost.data.title }}</h2>
+                  {% if workbenchPost.data.summary %}
+                    <p class="ds-muted hub-workbench-spot__summary">{{ workbenchPost.data.summary }}</p>
+                  {% endif %}
+                </div>
+                <div class="hub-workbench-spot__foot">
+                  <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+                    {% for wp in wbPillars %}
+                      <span class="ds-badge hub-cat-{{ wp | lower }}" style="font-size:0.64rem; padding:0.14rem 0.45rem;">{{ wp }}</span>
+                    {% endfor %}
+                  </div>
+                  <span class="ds-mono" style="font-size:0.74rem; color:#EDE4D3; font-weight:700;">Read dispatch →</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        {% endif %}
       </div>
-      <div id="hub-omni-results" class="hub-omni-results" hidden></div>
     </div>
 
-    <!-- Channel-Matched Subdomain Portals -->
-    <div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.85rem;">
+    <!-- Compact 3-Column Subdomain Strip -->
+    <section aria-label="Subdomain Portals" style="display:flex; flex-direction:column; gap:0.65rem;">
+      <div class="hub-sub-dock__head">
         <span class="hub-stamp">SUBDOMAINS</span>
-        <a href="/projects/" class="ds-mono ds-muted" style="font-size:0.75rem; text-underline-offset:3px;">View all projects →</a>
+        <a href="/projects/" class="ds-mono ds-muted" style="font-size:0.74rem; text-underline-offset:3px;">View all projects →</a>
       </div>
-      <div class="grid-3">
-        <article class="hub-portal hub-ch-wkrp">
-          <div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem;">
-              <span class="hub-portal-tag">wkrp.ochenas.com</span>
-              <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ wkrp.counts.totalSongRecords }} cues</span>
-            </div>
-            <h2 class="ds-display" style="font-size:1.35rem; margin:0 0 0.4rem;">WKRP Music Archive</h2>
-            <p class="ds-muted" style="font-size:0.9rem; margin:0;">Broadcast song log — {{ wkrp.counts.originalEpisodes }} original episodes, chronological cues, cast bios, and DVD licensing history.</p>
+      <nav class="hub-sub-row" aria-label="Ochenas Subdomain Portals">
+        <a href="https://wkrp.ochenas.com/" class="hub-sub-link hub-ch-wkrp">
+          <div class="hub-sub-link__top">
+            <span class="hub-portal-tag">wkrp.ochenas.com</span>
+            <span class="ds-mono ds-muted" style="font-size:0.72rem;">{{ wkrp.counts.totalSongRecords }} cues</span>
           </div>
-          <div style="display:flex; align-items:center; justify-content:flex-end; padding-top:0.75rem; border-top:1px solid var(--ds-border); font-size:0.76rem;" class="ds-mono">
-            <a href="https://wkrp.ochenas.com/" style="text-decoration:none; font-weight:700; color:var(--ch-text);">Open WKRP →</a>
+          <div class="hub-sub-link__body">
+            <span class="hub-sub-link__title">WKRP Music Archive</span>
+            <span class="hub-sub-link__arrow" aria-hidden="true">→</span>
           </div>
-        </article>
+          <span class="ds-muted" style="font-size:0.8rem; line-height:1.35;">{{ wkrp.counts.originalEpisodes }} original episodes, chronological cues &amp; DVD lore.</span>
+        </a>
 
-        <article class="hub-portal hub-ch-concerts">
-          <div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem;">
-              <span class="hub-portal-tag">concerts.ochenas.com</span>
-              <span class="ds-mono ds-muted" style="font-size:0.74rem;">{{ concerts.counts.totalShows }} shows</span>
-            </div>
-            <h2 class="ds-display" style="font-size:1.35rem; margin:0 0 0.4rem;">Concert Archive</h2>
-            <p class="ds-muted" style="font-size:0.9rem; margin:0;">40-year personal gigography ({{ concerts.counts.firstYear }}–{{ concerts.counts.lastYear }}) with venues, openers, and {{ concerts.counts.totalLoggedSongs }} logged setlist songs.</p>
+        <a href="https://concerts.ochenas.com/" class="hub-sub-link hub-ch-concerts">
+          <div class="hub-sub-link__top">
+            <span class="hub-portal-tag">concerts.ochenas.com</span>
+            <span class="ds-mono ds-muted" style="font-size:0.72rem;">{{ concerts.counts.totalShows }} shows</span>
           </div>
-          <div style="display:flex; align-items:center; justify-content:flex-end; padding-top:0.75rem; border-top:1px solid var(--ds-border); font-size:0.76rem;" class="ds-mono">
-            <a href="https://concerts.ochenas.com/" style="text-decoration:none; font-weight:700; color:var(--ch-text);">Open Concerts →</a>
+          <div class="hub-sub-link__body">
+            <span class="hub-sub-link__title">Concert Archive</span>
+            <span class="hub-sub-link__arrow" aria-hidden="true">→</span>
           </div>
-        </article>
+          <span class="ds-muted" style="font-size:0.8rem; line-height:1.35;">{{ concerts.counts.firstYear }}–{{ concerts.counts.lastYear }} gigography &amp; {{ concerts.counts.totalLoggedSongs }} logged setlist songs.</span>
+        </a>
 
-        <article class="hub-portal hub-ch-werkstatt">
-          <div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem;">
-              <span class="hub-portal-tag">werkstatt.ochenas.com</span>
-            </div>
-            <h2 class="ds-display" style="font-size:1.35rem; margin:0 0 0.4rem; color:#F8FAFC;">Werkstatt 3D</h2>
-            <p class="ds-muted" style="font-size:0.9rem; margin:0;">Interactive 3D structural, thermal, hydronic, and plumbing model with Bill of Materials for our workshop in Ellenboro, NC.</p>
+        <a href="https://werkstatt.ochenas.com/" class="hub-sub-link hub-ch-werkstatt">
+          <div class="hub-sub-link__top">
+            <span class="hub-portal-tag">werkstatt.ochenas.com</span>
+            <span class="ds-mono ds-muted" style="font-size:0.72rem;">40'&times;50' 3D</span>
           </div>
-          <div style="display:flex; align-items:center; justify-content:flex-end; padding-top:0.75rem; border-top:1px solid rgba(148,163,184,0.22); font-size:0.76rem;" class="ds-mono">
-            <a href="https://werkstatt.ochenas.com/" style="text-decoration:none; font-weight:700; color:#93C5FD;">Launch Viewer →</a>
+          <div class="hub-sub-link__body">
+            <span class="hub-sub-link__title" style="color:#F8FAFC;">Werkstatt 3D</span>
+            <span class="hub-sub-link__arrow" aria-hidden="true">→</span>
           </div>
-        </article>
-      </div>
-    </div>
+          <span class="ds-muted" style="font-size:0.8rem; line-height:1.35;">Interactive steel, XPS, hydronic &amp; plumbing model + BOM.</span>
+        </a>
+      </nav>
+    </section>
 
-    <!-- Latest Journal Entries (Directly under Subdomains) -->
+    <!-- Latest Journal Entries (Next 3 distinct entries after Workbench Spotlight) -->
     <div class="ds-card" style="padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
         <div>
@@ -106,8 +161,7 @@ permalink: /ochenas/index.html
         <a href="/journal/" class="ds-btn-secondary">All Journal Entries →</a>
       </div>
       <div class="grid-3">
-        {% set latestPosts = collections.ochenasJournal | reverse %}
-        {% for post in latestPosts.slice(0, 3) %}
+        {% for post in otherLatestPosts %}
           {% set postPillars = post | getPillars %}
           <a href="/journal/{{ post.fileSlug }}/" class="ds-card ds-surface-alt hub-journal-card" style="padding:1rem;">
             <div>
@@ -193,7 +247,7 @@ permalink: /ochenas/index.html
                     <h3 class="ds-display" style="font-size:1.05rem; margin:0 0 0.35rem;">{{ w.data.title }}</h3>
                     <p class="ds-muted" style="font-size:0.83rem; margin:0;">{{ w.data.summary }}</p>
                   </div>
-                  <span class="ds-mono" style="font-size:0.74rem; color:#EDE4D3; font-weight:600;">🔒 Unlock case study →</span>
+                  <span class="ds-mono" style="font-size:0.74rem; color:#EDE4D3; font-weight:600;"><span aria-hidden="true">🔒 </span>Unlock case study →</span>
                 </div>
               </a>
             {% endif %}
@@ -204,107 +258,108 @@ permalink: /ochenas/index.html
   </div>
 </section>
 
-<script id="hub-search-wkrp" type="application/json">[{% for s in wkrp.songs %}{"t":{{ (s.title or "(Unidentified Track)") | dump | safe }},"a":{{ (s.artist or "") | dump | safe }},"e":{{ (s.season_episode or "") | dump | safe }},"ep":{{ (s.episode_title or "") | dump | safe }},"sc":{{ (s.scene_context or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
-<script id="hub-search-concerts" type="application/json">[{% for s in concerts.shows %}{"id":{{ s.id | dump | safe }},"d":{{ s.date | dump | safe }},"h":{{ s.headliner | dump | safe }},"o":{{ (s.openersRaw or "") | dump | safe }},"v":{{ (s.venue or "") | dump | safe }},"c":{{ (s.cityState or "") | dump | safe }},"f":{{ (s.festival or "") | dump | safe }},"tr":{{ (s.tour or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
-<script id="hub-search-werkstatt" type="application/json">{{ werkstattBom | dump | safe }}</script>
-<script id="hub-search-journal" type="application/json">[{% for p in collections.ochenasJournal %}{"slug":{{ p.fileSlug | dump | safe }},"t":{{ (p.data.title or "") | dump | safe }},"cat":{{ ((p | getPillars) | join(" · ")) | dump | safe }},"d":{{ (p.data.dateString or "") | dump | safe }},"s":{{ (p.data.summary or "") | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
-<script id="hub-search-projects" type="application/json">[{% for pr in collections.ochenasProjects %}{"slug":{{ pr.fileSlug | dump | safe }},"t":{{ (pr.data.title or "") | dump | safe }},"dom":{{ (pr.data.domainLabel or "Project") | dump | safe }},"ch":{{ ("hub-ch-" + (pr.data.channel or "hub")) | dump | safe }},"s":{{ (pr.data.summary or "") | dump | safe }},"p":{{ ((pr.data.pillars or []) | join(' ')) | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
-<script id="hub-search-work" type="application/json">[{% for w in collections.ochenasWork %}{"slug":{{ w.fileSlug | dump | safe }},"t":{{ (w.data.title or "") | dump | safe }},"co":{{ (w.data.company or "") | dump | safe }},"era":{{ (w.data.era or "") | dump | safe }},"m":{{ (w.data.metricBadge or "") | dump | safe }},"s":{{ (w.data.summary or "") | dump | safe }},"p":{{ ((w.data.pillars or []) | join(' ')) | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
-
 <script>
 (function () {
   var inp = document.getElementById('hub-omni-input');
   var box = document.getElementById('hub-omni-results');
   var clearBtn = document.getElementById('hub-omni-clear');
-  var scopeBtns = Array.prototype.slice.call(document.querySelectorAll('#hub-omni-scopes button'));
   if (!inp || !box) return;
-  var activeScope = 'all';
+  var allItems = null;
+  var loadPromise = null;
 
-  function loadJson(id) {
-    var el = document.getElementById(id);
-    if (!el) return [];
-    try { return JSON.parse(el.textContent || '[]'); } catch (e) { return []; }
+  function buildIndex(raw) {
+    var wkrp = (raw.wkrp || []).map(function (s) {
+      return {
+        scope: 'wkrp',
+        ch: 'hub-ch-wkrp',
+        source: 'WKRP · ' + s.e,
+        title: s.t + (s.a ? ' — ' + s.a : ''),
+        sub: [s.ep, s.sc].filter(Boolean).join(' · '),
+        url: 'https://wkrp.ochenas.com/music/',
+        external: true,
+        hay: (s.t + ' ' + s.a + ' ' + s.e + ' ' + s.ep + ' ' + s.sc + ' wkrp').toLowerCase()
+      };
+    });
+    var concerts = (raw.concerts || []).map(function (s) {
+      return {
+        scope: 'concerts',
+        ch: 'hub-ch-concerts',
+        source: 'Concerts · ' + s.d,
+        title: s.h + (s.f ? ' (' + s.f + ')' : ''),
+        sub: [s.v, s.c, s.o ? 'w/ ' + s.o : '', s.tr].filter(Boolean).join(' · '),
+        url: 'https://concerts.ochenas.com/shows/?show=' + encodeURIComponent(s.id),
+        external: true,
+        hay: (s.d + ' ' + s.h + ' ' + s.o + ' ' + s.v + ' ' + s.c + ' ' + s.f + ' ' + s.tr + ' concerts').toLowerCase()
+      };
+    });
+    var werkstatt = (raw.werkstatt || []).map(function (b) {
+      return {
+        scope: 'werkstatt',
+        ch: 'hub-ch-werkstatt',
+        source: 'Werkstatt · ' + (b.cat || 'BOM'),
+        title: b.item || b.id,
+        sub: [b.qty ? (b.qty + ' ' + (b.unit || '')) : '', b.status || '', b.systemId || ''].filter(Boolean).join(' · '),
+        url: 'https://werkstatt.ochenas.com/',
+        external: true,
+        hay: ((b.item || '') + ' ' + (b.cat || '') + ' ' + (b.systemId || '') + ' ' + (b.subLayerId || '') + ' werkstatt bom').toLowerCase()
+      };
+    });
+    var journal = (raw.journal || []).map(function (p) {
+      return {
+        scope: 'journal',
+        ch: 'hub-ch-hub',
+        source: 'Journal · ' + p.cat,
+        title: p.t,
+        sub: [p.d, p.s].filter(Boolean).join(' · '),
+        url: '/journal/' + p.slug + '/',
+        external: false,
+        hay: (p.t + ' ' + p.cat + ' ' + p.s + ' ' + p.d + ' journal').toLowerCase()
+      };
+    });
+    var projects = (raw.projects || []).map(function (pr) {
+      return {
+        scope: 'projects',
+        ch: pr.ch || 'hub-ch-hub',
+        source: 'Project · ' + pr.dom,
+        title: pr.t,
+        sub: pr.s,
+        url: '/projects/' + pr.slug + '/',
+        external: false,
+        hay: (pr.t + ' ' + pr.dom + ' ' + pr.s + ' ' + pr.p + ' project build').toLowerCase()
+      };
+    });
+    var work = (raw.work || []).map(function (w) {
+      return {
+        scope: 'work',
+        ch: 'hub-ch-hub',
+        source: 'Work · ' + w.co,
+        title: w.t,
+        sub: [w.era, w.m, w.s].filter(Boolean).join(' · '),
+        url: '/work/' + w.slug + '/',
+        external: false,
+        hay: (w.t + ' ' + w.co + ' ' + w.era + ' ' + w.m + ' ' + w.s + ' ' + w.p + ' work portfolio case study').toLowerCase()
+      };
+    });
+    allItems = work.concat(projects, journal, concerts, wkrp, werkstatt);
+    return allItems;
   }
 
-  var wkrp = loadJson('hub-search-wkrp').map(function (s) {
-    return {
-      scope: 'wkrp',
-      ch: 'hub-ch-wkrp',
-      source: 'WKRP · ' + s.e,
-      title: s.t + (s.a ? ' — ' + s.a : ''),
-      sub: [s.ep, s.sc].filter(Boolean).join(' · '),
-      url: 'https://wkrp.ochenas.com/music/',
-      external: true,
-      hay: (s.t + ' ' + s.a + ' ' + s.e + ' ' + s.ep + ' ' + s.sc + ' wkrp').toLowerCase()
-    };
-  });
-
-  var concerts = loadJson('hub-search-concerts').map(function (s) {
-    return {
-      scope: 'concerts',
-      ch: 'hub-ch-concerts',
-      source: 'Concerts · ' + s.d,
-      title: s.h + (s.f ? ' (' + s.f + ')' : ''),
-      sub: [s.v, s.c, s.o ? 'w/ ' + s.o : '', s.tr].filter(Boolean).join(' · '),
-      url: 'https://concerts.ochenas.com/shows/?show=' + encodeURIComponent(s.id),
-      external: true,
-      hay: (s.d + ' ' + s.h + ' ' + s.o + ' ' + s.v + ' ' + s.c + ' ' + s.f + ' ' + s.tr + ' concerts').toLowerCase()
-    };
-  });
-
-  var werkstatt = loadJson('hub-search-werkstatt').map(function (b) {
-    return {
-      scope: 'werkstatt',
-      ch: 'hub-ch-werkstatt',
-      source: 'Werkstatt · ' + (b.cat || 'BOM'),
-      title: b.item || b.id,
-      sub: [b.qty ? (b.qty + ' ' + (b.unit || '')) : '', b.status || '', b.systemId || ''].filter(Boolean).join(' · '),
-      url: 'https://werkstatt.ochenas.com/',
-      external: true,
-      hay: ((b.item || '') + ' ' + (b.cat || '') + ' ' + (b.systemId || '') + ' ' + (b.subLayerId || '') + ' werkstatt bom').toLowerCase()
-    };
-  });
-
-  var journal = loadJson('hub-search-journal').map(function (p) {
-    return {
-      scope: 'journal',
-      ch: 'hub-ch-hub',
-      source: 'Journal · ' + p.cat,
-      title: p.t,
-      sub: [p.d, p.s].filter(Boolean).join(' · '),
-      url: '/journal/' + p.slug + '/',
-      external: false,
-      hay: (p.t + ' ' + p.cat + ' ' + p.s + ' ' + p.d + ' journal').toLowerCase()
-    };
-  });
-
-  var projects = loadJson('hub-search-projects').map(function (pr) {
-    return {
-      scope: 'projects',
-      ch: pr.ch || 'hub-ch-hub',
-      source: 'Project · ' + pr.dom,
-      title: pr.t,
-      sub: pr.s,
-      url: '/projects/' + pr.slug + '/',
-      external: false,
-      hay: (pr.t + ' ' + pr.dom + ' ' + pr.s + ' ' + pr.p + ' project build').toLowerCase()
-    };
-  });
-
-  var work = loadJson('hub-search-work').map(function (w) {
-    return {
-      scope: 'work',
-      ch: 'hub-ch-hub',
-      source: 'Work · ' + w.co,
-      title: w.t,
-      sub: [w.era, w.m, w.s].filter(Boolean).join(' · '),
-      url: '/work/' + w.slug + '/',
-      external: false,
-      hay: (w.t + ' ' + w.co + ' ' + w.era + ' ' + w.m + ' ' + w.s + ' ' + w.p + ' work portfolio case study').toLowerCase()
-    };
-  });
-
-  var allItems = work.concat(projects, journal, concerts, wkrp, werkstatt);
+  function ensureIndex() {
+    if (allItems) return Promise.resolve(allItems);
+    if (!loadPromise) {
+      loadPromise = fetch('/assets/data/ochenas-search-index.json')
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(buildIndex)
+        .catch(function () {
+          allItems = [];
+          return allItems;
+        });
+    }
+    return loadPromise;
+  }
 
   // Hidden Buckaroo Banzai easter egg search hits (invisible unless deliberately searched)
   var secretItems = [
@@ -363,7 +418,7 @@ permalink: /ochenas/index.html
       .replace(/"/g, '&quot;');
   }
 
-  function runSearch(raw) {
+  function renderResults(raw) {
     var q = (raw || '').trim().toLowerCase();
     if (clearBtn) clearBtn.hidden = !q;
     if (!q) {
@@ -371,9 +426,8 @@ permalink: /ochenas/index.html
       box.innerHTML = '';
       return;
     }
-    var hits = allItems.filter(function (item) {
-      var okScope = activeScope === 'all' || item.scope === activeScope;
-      return okScope && item.hay.indexOf(q) !== -1;
+    var hits = (allItems || []).filter(function (item) {
+      return item.hay.indexOf(q) !== -1;
     });
     if (q.length >= 4) {
       var secretHits = secretItems.filter(function (s) {
@@ -383,11 +437,11 @@ permalink: /ochenas/index.html
     }
     box.hidden = false;
     if (!hits.length) {
-      box.innerHTML = '<div class="ds-mono ds-muted" style="font-size:0.78rem;">No matches' + (activeScope !== 'all' ? ' in ' + esc(activeScope) : '') + ' for &ldquo;' + esc(raw.trim()) + '&rdquo;.</div>';
+      box.innerHTML = '<div class="ds-mono ds-muted" style="font-size:0.78rem;">No matches for &ldquo;' + esc(raw.trim()) + '&rdquo;.</div>';
       return;
     }
     var shown = hits.slice(0, 10);
-    var header = '<div class="ds-mono ds-muted" style="font-size:0.74rem;">Showing ' + shown.length + ' of ' + hits.length + ' match' + (hits.length === 1 ? '' : 'es') + (activeScope !== 'all' ? ' in ' + esc(activeScope) : ' across the network') + '</div>';
+    var header = '<div class="ds-mono ds-muted" style="font-size:0.74rem;">Showing ' + shown.length + ' of ' + hits.length + ' match' + (hits.length === 1 ? '' : 'es') + ' across the network</div>';
     var listHtml = shown.map(function (h) {
       var attrs = h.external ? ' target="_blank" rel="noopener noreferrer"' : '';
       return '<a class="hub-omni-hit" href="' + esc(h.url) + '"' + attrs + '>' +
@@ -402,6 +456,24 @@ permalink: /ochenas/index.html
     box.innerHTML = header + listHtml;
   }
 
+  function runSearch(raw) {
+    var q = (raw || '').trim();
+    if (clearBtn) clearBtn.hidden = !q;
+    if (!q) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    if (!allItems) {
+      box.hidden = false;
+      box.innerHTML = '<div class="ds-mono ds-muted" style="font-size:0.78rem;">Loading archive index…</div>';
+      ensureIndex().then(function () { renderResults(inp.value); });
+      return;
+    }
+    renderResults(raw);
+  }
+
+  inp.addEventListener('focus', function () { ensureIndex(); }, { once: true });
   inp.addEventListener('input', function () { runSearch(inp.value); });
   if (clearBtn) {
     clearBtn.addEventListener('click', function () {
@@ -410,13 +482,6 @@ permalink: /ochenas/index.html
       inp.focus();
     });
   }
-  scopeBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      activeScope = b.getAttribute('data-omni-scope') || 'all';
-      scopeBtns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
-      runSearch(inp.value);
-    });
-  });
   document.querySelectorAll('[data-omni-q]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       inp.value = btn.getAttribute('data-omni-q') || '';
@@ -427,6 +492,7 @@ permalink: /ochenas/index.html
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key && e.key.toLowerCase() === 'k') {
       e.preventDefault();
+      ensureIndex();
       inp.focus();
       inp.select();
     }

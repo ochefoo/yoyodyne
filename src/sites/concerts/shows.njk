@@ -9,10 +9,10 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
       <div class="concerts-stage-bar" aria-hidden="true"></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
         <h1 class="ds-display" style="font-size:clamp(1.5rem,2.8vw,2.1rem); margin:0;">Master Show &amp; Setlist Log</h1>
-        <span id="shows-count-badge" class="ds-badge ds-badge-accent">Showing {{ concerts.counts.totalShows }} of {{ concerts.counts.totalShows }} shows</span>
+        <span id="shows-count-badge" class="ds-badge ds-badge-accent" aria-live="polite">Showing {{ concerts.counts.totalShows }} of {{ concerts.counts.totalShows }} shows</span>
       </div>
-      <p class="ds-muted" style="margin:0;">Filter by artist, opener, venue, city, decade, tour, or crew. Click any row to open the full setlist.</p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.65rem;">
+      <p class="ds-muted" style="margin:0;">Filter by artist, opener, venue, city, decade, tour, or crew. Click any row or Setlist button to open the full setlist.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr)); gap:0.65rem;">
         <input id="filter-query" type="search" class="ds-input" placeholder="Search band, venue, tour, crew..." aria-label="Search shows" />
         <select id="filter-decade" class="ds-input" aria-label="Filter by decade">
           <option value="">All Decades</option>
@@ -45,7 +45,7 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
 
     <div class="ds-card" style="padding:1.25rem;">
       <div class="table-wrap">
-        <table class="ds-table" id="shows-table">
+        <table class="ds-table ds-table--cards" id="shows-table">
           <thead>
             <tr>
               <th>Date</th>
@@ -70,27 +70,38 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
                 data-year="{{ show.year }}"
                 data-decade="{{ showDecade }}"
                 data-city="{{ show.cityState }}"
+                data-festival="{{ 'true' if show.festival else 'false' }}"
                 data-has-setlist="{{ 'true' if (show.setlist and show.setlist.length > 0) else 'false' }}"
                 data-search="{{ (show.date + " " + show.headliner + " " + show.openersRaw + " " + show.venue + " " + show.cityState + " " + show.tour + " " + show.festival + " " + show.companions) | lower | escape }}"
                 style="cursor:pointer;"
               >
-                <td class="ds-mono" style="white-space:nowrap;">
+                <td class="ds-mono cell-kicker" data-label="Date" style="white-space:nowrap;">
                   <strong>{{ show.date }}</strong>
                 </td>
-                <td>
+                <td class="cell-title">
                   <div><strong>{{ show.headliner }}</strong>{% if show.festival %} <span class="ds-badge concerts-badge-fest">{{ show.festival }}</span>{% endif %}</div>
                   {% if show.openers.length > 0 %}<div class="ds-muted" style="font-size:0.8rem;">w/ {{ show.openers | join(", ") }}</div>{% endif %}
                 </td>
-                <td>
+                <td class="cell-labeled" data-label="Venue">
                   <div>{{ show.venue }}</div>
                   <div class="ds-muted" style="font-size:0.8rem;">{{ show.cityState }}</div>
                 </td>
-                <td class="ds-mono" style="font-size:0.8rem;">
-                  {% if show.tour %}<div style="margin-bottom:0.2rem;">{{ show.tour }}</div>{% endif %}
-                  {% if show.songCount > 0 %}<span class="ds-badge concerts-badge-songs">{{ show.songCount }} songs</span>{% else %}<span class="ds-muted">—</span>{% endif %}
+                <td class="ds-mono cell-inline-label" data-label="Tour / Setlist" style="font-size:0.8rem;">
+                  <div>
+                    {% if show.tour %}<div style="margin-bottom:0.2rem;">{{ show.tour }}</div>{% endif %}
+                    {% if show.songCount > 0 %}<span class="ds-badge concerts-badge-songs">{{ show.songCount }} songs</span>{% else %}<span class="ds-muted">—</span>{% endif %}
+                  </div>
                 </td>
-                <td class="ds-mono" style="font-size:0.78rem; white-space:nowrap;">
-                  <span style="color:#C084FC; font-weight:600;">Setlist →</span>
+                <td class="ds-mono cell-actions" style="font-size:0.78rem; white-space:nowrap;">
+                  <div>
+                    <button
+                      type="button"
+                      class="ds-btn-secondary concert-open-btn"
+                      data-show-id="{{ show.id }}"
+                      style="padding:0.35rem 0.7rem; font-size:0.78rem; color:#D8B4FE; border-color:rgba(168,85,247,0.48);"
+                      aria-label="Open setlist for {{ show.headliner | escape }} on {{ show.date }}"
+                    >Setlist →</button>
+                  </div>
                 </td>
               </tr>
             {% endfor %}
@@ -168,8 +179,14 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
   }
 
   function closeDrawer() {
-    if (drawer) drawer.style.display = "none";
+    if (!drawer || drawer.style.display === "none") return;
+    drawer.style.display = "none";
     if (backdrop) backdrop.style.display = "none";
+    if (window.YoyoDialog) {
+      window.YoyoDialog.close(drawer);
+    } else {
+      document.body.style.overflow = "";
+    }
   }
 
   function openDrawer(id) {
@@ -235,6 +252,12 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
     drawerBody.innerHTML = lines.join("") || "<p class=\"ds-muted\">No additional metadata logged for this entry.</p>";
     if (backdrop) backdrop.style.display = "block";
     drawer.style.display = "block";
+    if (window.YoyoDialog) {
+      window.YoyoDialog.open(drawer, { onClose: closeDrawer, initialFocus: drawerClose });
+    } else {
+      document.body.style.overflow = "hidden";
+      if (drawerClose) drawerClose.focus();
+    }
   }
 
   qEl?.addEventListener("input", applyFilters);
@@ -250,11 +273,14 @@ description: Searchable and filterable gigography of all 92 shows from 1986 to 2
     if (setEl) setEl.checked = false;
     applyFilters();
   });
-  rows.forEach(r => r.addEventListener("click", () => openDrawer(r.dataset.showId)));
+  rows.forEach(r => r.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    openDrawer(r.dataset.showId);
+  }));
   drawerClose?.addEventListener("click", closeDrawer);
   backdrop?.addEventListener("click", closeDrawer);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer && drawer.style.display === "block") closeDrawer();
+    if (e.key === "Escape" && drawer && drawer.style.display === "block" && !window.YoyoDialog) closeDrawer();
   });
 
   const params = new URLSearchParams(window.location.search);

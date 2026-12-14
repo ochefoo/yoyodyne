@@ -6,7 +6,7 @@
         <span class="ds-display fh-brand-title">{{ siteTitle }}</span>
       </a>
       <nav class="fh-crumb ds-mono" aria-label="Current domain">
-        <span class="fh-sep">/</span>
+        <span class="fh-sep" aria-hidden="true">/</span>
         <span class="fh-crumb__domain">{{ domain }}</span>
       </nav>
     </div>
@@ -20,6 +20,18 @@
         </a>
       </nav>
     </div>
+    <button
+      type="button"
+      class="fh-menu-btn"
+      data-fh-menu-open
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="fh-mobile-drawer"
+    >
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
   </div>
   <div class="header-inner fh-header__bar">
     <span class="fh-flavor ds-mono">{{ flavor or domain }}</span>
@@ -32,3 +44,97 @@
     {%- endif -%}
   </div>
 </header>
+
+<div class="fh-menu-backdrop" data-fh-menu-backdrop hidden></div>
+<aside
+  id="fh-mobile-drawer"
+  class="fh-mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation"
+  hidden
+>
+  <div class="fh-mobile-drawer__head">
+    <a href="/" class="brand-lockup">
+      <span class="brand-mark">{{ brandMonogram }}</span>
+      <span class="ds-display fh-brand-title">{{ siteTitle }}</span>
+    </a>
+    <button type="button" class="fh-menu-btn" style="display:inline-flex;" data-fh-menu-close aria-label="Close navigation menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  {%- if nav and nav.length -%}
+    <div>
+      <div class="fh-mobile-drawer__label ds-mono">On This Page</div>
+      <nav class="fh-mobile-nav" aria-label="Mobile Section Navigation">
+        {%- for item in nav -%}
+          <a href="{{ item.href }}">
+            <span>{{ item.label }}</span>
+            <span aria-hidden="true" style="opacity:0.55;">→</span>
+          </a>
+        {%- endfor -%}
+      </nav>
+    </div>
+  {%- endif -%}
+
+  <div>
+    <div class="fh-mobile-drawer__label ds-mono">Foothills Sister Properties</div>
+    <nav class="fh-mobile-nav" aria-label="Mobile Sister Properties">
+      <a href="https://coachwrightrv.com/" data-pair="coachwright" class="{% if siteKey == 'coachwright' %}is-active{% endif %}"{% if siteKey == 'coachwright' %} aria-current="page"{% endif %}>
+        <span style="display:inline-flex;align-items:center;gap:10px;">
+          <span class="fh-pill__dot" style="width:8px;height:8px;background:#422C1F;" aria-hidden="true"></span>
+          <span>Coachwright RV</span>
+        </span>
+        <span class="ds-mono" style="font-size:11px;color:var(--ds-ink-muted);">{% if siteKey == 'coachwright' %}Current{% else %}↗{% endif %}</span>
+      </a>
+      <a href="https://campsilvia.com/" data-pair="campsilvia" class="{% if siteKey == 'campsilvia' %}is-active{% endif %}"{% if siteKey == 'campsilvia' %} aria-current="page"{% endif %}>
+        <span style="display:inline-flex;align-items:center;gap:10px;">
+          <span class="fh-pill__dot" style="width:8px;height:8px;background:#245946;" aria-hidden="true"></span>
+          <span>Camp Silvia</span>
+        </span>
+        <span class="ds-mono" style="font-size:11px;color:var(--ds-ink-muted);">{% if siteKey == 'campsilvia' %}Current{% else %}↗{% endif %}</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="fh-mobile-drawer__foot ds-mono">
+    {{ flavor or domain }}
+  </div>
+</aside>
+<script>(function(){
+  var openBtn=document.querySelector("[data-fh-menu-open]"),
+      closeBtn=document.querySelector("[data-fh-menu-close]"),
+      drawer=document.getElementById("fh-mobile-drawer"),
+      backdrop=document.querySelector("[data-fh-menu-backdrop]");
+  if(!openBtn||!drawer||!backdrop)return;
+  function openMenu(){
+    drawer.hidden=false;
+    backdrop.hidden=false;
+    openBtn.setAttribute("aria-expanded","true");
+    if(window.YoyoDialog){
+      window.YoyoDialog.open(drawer,{onClose:closeMenu,initialFocus:closeBtn});
+    }else{
+      document.body.style.overflow="hidden";
+      if(closeBtn)closeBtn.focus();
+    }
+  }
+  function closeMenu(){
+    if(drawer.hidden)return;
+    drawer.hidden=true;
+    backdrop.hidden=true;
+    openBtn.setAttribute("aria-expanded","false");
+    if(window.YoyoDialog){
+      window.YoyoDialog.close(drawer);
+    }else{
+      document.body.style.overflow="";
+      openBtn.focus();
+    }
+  }
+  openBtn.addEventListener("click",openMenu);
+  if(closeBtn)closeBtn.addEventListener("click",closeMenu);
+  backdrop.addEventListener("click",closeMenu);
+  drawer.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMenu);});
+})();</script>

@@ -9,7 +9,7 @@ permalink: /ochenas/projects/index.html
     <div class="ds-card hub-hero-card hub-page-hero">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <span class="hub-stamp" id="proj-count-stamp">{{ allProjects.length }} PROJECTS · ALL PILLARS</span>
+        <span class="hub-stamp" id="proj-count-stamp" aria-live="polite">{{ allProjects.length }} PROJECTS · ALL PILLARS</span>
         <a href="/journal/" class="ds-mono ds-muted" style="font-size:0.74rem; text-underline-offset:3px;">Journal &amp; workbench →</a>
       </div>
       <div>
@@ -20,11 +20,11 @@ permalink: /ochenas/projects/index.html
       </div>
       <div class="hub-toolbar">
         <div id="proj-filters" class="hub-seg" role="group" aria-label="Filter projects by pillar">
-          <button type="button" data-pcat="All" class="hub-seg__btn is-active">All ({{ allProjects.length }})</button>
-          <button type="button" data-pcat="Human" class="hub-seg__btn">Human</button>
-          <button type="button" data-pcat="Physical" class="hub-seg__btn">Physical</button>
-          <button type="button" data-pcat="Digital" class="hub-seg__btn">Digital</button>
-          <button type="button" data-pcat="Property" class="hub-seg__btn">Property</button>
+          <button type="button" data-pcat="All" class="hub-seg__btn is-active" aria-pressed="true">All ({{ allProjects.length }})</button>
+          <button type="button" data-pcat="Human" class="hub-seg__btn" aria-pressed="false">Human</button>
+          <button type="button" data-pcat="Physical" class="hub-seg__btn" aria-pressed="false">Physical</button>
+          <button type="button" data-pcat="Digital" class="hub-seg__btn" aria-pressed="false">Digital</button>
+          <button type="button" data-pcat="Property" class="hub-seg__btn" aria-pressed="false">Property</button>
         </div>
         <div class="hub-search">
           <span class="ds-mono ds-muted" style="font-size:0.82rem;" aria-hidden="true">&#8981;</span>
@@ -108,7 +108,11 @@ permalink: /ochenas/projects/index.html
       c.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
-    btns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-pcat') === activeCat); });
+    btns.forEach(function (b) {
+      var on = b.getAttribute('data-pcat') === activeCat;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
     if (emptyEl) emptyEl.hidden = shown > 0;
     if (stamp) {
       var parts = [shown + (shown === 1 ? ' PROJECT' : ' PROJECTS')];

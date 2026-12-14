@@ -99,11 +99,11 @@ layout: base.njk
 {% include "workVaultModal.njk" %}
 <script id="hub-locked-payload" type="application/json">{{ content | encryptHtml | safe }}</script>
 
-<div id="hub-lightbox" class="hub-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed portfolio artifact">
+<div id="hub-lightbox" class="hub-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed portfolio artifact" hidden>
   <img id="hub-lightbox-img" src="" alt="" />
   <div class="hub-lightbox__bar">
     <span id="hub-lightbox-cap"></span>
-    <button type="button" id="hub-lightbox-close" class="ds-btn-secondary">Close (Esc)</button>
+    <button type="button" id="hub-lightbox-close" class="ds-btn-secondary" aria-label="Close zoomed image">Close</button>
   </div>
 </div>
 
@@ -129,28 +129,51 @@ layout: base.njk
   var lbCap = document.getElementById('hub-lightbox-cap');
   var lbClose = document.getElementById('hub-lightbox-close');
 
+  function enhanceZoomableImages() {
+    if (!contentEl) return;
+    contentEl.querySelectorAll('.hub-figure img').forEach(function (img) {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Zoom image: ' + (img.getAttribute('alt') || 'Portfolio artifact'));
+    });
+  }
+
+  function openLb(img) {
+    if (!lb || !lbImg || !img) return;
+    lbImg.src = img.getAttribute('src') || '';
+    lbImg.alt = img.getAttribute('alt') || '';
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    if (lbCap) lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.hidden = false;
+    lb.classList.add('is-open');
+    if (window.YoyoDialog) {
+      window.YoyoDialog.open(lb, { onClose: closeLb, initialFocus: lbClose });
+    } else if (lbClose) {
+      lbClose.focus();
+    }
+  }
+
   function closeLb() {
-    if (!lb || !lbImg) return;
+    if (!lb || !lbImg || !lb.classList.contains('is-open')) return;
     lb.classList.remove('is-open');
+    lb.hidden = true;
     lbImg.src = '';
+    if (window.YoyoDialog) window.YoyoDialog.close(lb);
   }
 
   if (contentEl && lb && lbImg) {
     contentEl.addEventListener('click', function (e) {
       var img = e.target.closest('.hub-figure img');
-      if (!img) return;
-      lbImg.src = img.getAttribute('src') || '';
-      lbImg.alt = img.getAttribute('alt') || '';
-      var fig = img.closest('figure');
-      var cap = fig ? fig.querySelector('figcaption') : null;
-      if (lbCap) lbCap.textContent = cap ? cap.textContent : (img.alt || '');
-      lb.classList.add('is-open');
+      if (img) openLb(img);
+    });
+    contentEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var img = e.target.closest('.hub-figure img');
+      if (img) { e.preventDefault(); openLb(img); }
     });
     lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
     if (lbClose) lbClose.addEventListener('click', closeLb);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb();
-    });
   }
 
   if (!payloadEl || !modalEl || !contentEl) return;
@@ -165,15 +188,22 @@ layout: base.njk
   function openModal() {
     showError('');
     modalEl.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if (inputEl) {
-      setTimeout(function () { inputEl.focus(); }, 30);
+    if (window.YoyoDialog) {
+      window.YoyoDialog.open(modalEl, { onClose: closeModal, initialFocus: inputEl });
+    } else {
+      document.body.style.overflow = 'hidden';
+      if (inputEl) setTimeout(function () { inputEl.focus(); }, 30);
     }
   }
 
   function closeModal() {
+    if (modalEl.hidden) return;
     modalEl.hidden = true;
-    document.body.style.overflow = '';
+    if (window.YoyoDialog) {
+      window.YoyoDialog.close(modalEl);
+    } else {
+      document.body.style.overflow = '';
+    }
     if (contentEl.hidden && lockedBarEl) {
       lockedBarEl.hidden = false;
     }
@@ -238,9 +268,9 @@ layout: base.njk
     try {
       var html = await decryptHtml(pass);
       contentEl.innerHTML = applyAssetPrefix(html);
+      enhanceZoomableImages();
       contentEl.hidden = false;
-      modalEl.hidden = true;
-      document.body.style.overflow = '';
+      closeModal();
       if (lockedBarEl) lockedBarEl.hidden = true;
       if (relockEl) relockEl.hidden = false;
       try { sessionStorage.setItem(STORAGE_KEY, String(pass).trim().toLowerCase()); } catch (e) {}
@@ -284,6 +314,7 @@ layout: base.njk
       var isPwd = inputEl.type === 'password';
       inputEl.type = isPwd ? 'text' : 'password';
       toggleEl.textContent = isPwd ? 'Hide' : 'Show';
+      toggleEl.setAttribute('aria-label', isPwd ? 'Hide passphrase' : 'Show passphrase');
     });
   }
 

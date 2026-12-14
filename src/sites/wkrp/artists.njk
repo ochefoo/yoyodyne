@@ -12,14 +12,14 @@ permalink: /wkrp/artists/index.html
       <p class="ds-muted">Artists, cast performers, and credited acts appearing across the {{ wkrp.counts.totalSongRecords }} catalog cues.</p>
 
       <div class="ds-callout" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:1rem;">
-        <input type="search" class="ds-input" id="artist-search" placeholder="Filter artists, tracks, or episodes..." aria-label="Filter artists" style="flex:1;min-width:220px;">
+        <input type="search" class="ds-input" id="artist-search" placeholder="Filter artists, tracks, or episodes..." aria-label="Filter artists" style="flex:1;min-width:min(220px,100%);">
         <label><input type="checkbox" id="artist-repeats-only"> Repeat Artists Only (2+ appearances)</label>
-        <span class="ds-badge ds-badge-accent" id="artist-count"></span>
+        <span class="ds-badge ds-badge-accent" id="artist-count" aria-live="polite"></span>
       </div>
     </div>
 
     <div class="ds-card" style="margin-top:1rem;overflow-x:auto;">
-      <table class="ds-table">
+      <table class="ds-table ds-table--cards">
         <thead>
           <tr>
             <th>Artist</th>
@@ -89,9 +89,9 @@ permalink: /wkrp/artists/index.html
       }).join(' · ');
 
       return '<tr>' +
-        '<td><strong>' + escHtml(a.artist) + '</strong></td>' +
-        '<td><span class="ds-badge ds-badge-accent">' + a.items.length + '</span></td>' +
-        '<td><small>' + cuesHtml + '</small></td>' +
+        '<td class="cell-title"><strong>' + escHtml(a.artist) + '</strong></td>' +
+        '<td class="cell-inline-label" data-label="Appearances"><span class="ds-badge ds-badge-accent">' + a.items.length + '</span></td>' +
+        '<td class="cell-labeled" data-label="Episodes &amp; Tracks"><small>' + cuesHtml + '</small></td>' +
       '</tr>';
     }).join('');
   }

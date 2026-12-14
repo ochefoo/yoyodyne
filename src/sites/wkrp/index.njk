@@ -8,10 +8,21 @@ permalink: /wkrp/index.html
     <div class="ds-card wkrp-hero-card">
       <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
 
-      <div id="wkrp-tuner-dial" class="wkrp-dial" title="Click along the dial to tune">
+      <div
+        id="wkrp-tuner-dial"
+        class="wkrp-dial"
+        role="slider"
+        tabindex="0"
+        aria-label="WKRP radio tuner dial"
+        aria-valuemin="0"
+        aria-valuemax="4"
+        aria-valuenow="4"
+        aria-valuetext="1490 AM · WKRP"
+        title="Click or use arrow keys to tune"
+      >
         <div class="wkrp-dial__meta">
           <span class="wkrp-dial__band">AM / FM STEREO RECEIVER · CINCINNATI</span>
-          <span id="wkrp-dial-readout" class="wkrp-dial__readout">TUNED: <strong>1490 AM · WKRP</strong></span>
+          <span id="wkrp-dial-readout" class="wkrp-dial__readout" aria-live="polite">TUNED: <strong>1490 AM · WKRP</strong></span>
         </div>
         <div class="wkrp-dial__track">
           <div class="wkrp-dial__scale" aria-hidden="true">
@@ -25,7 +36,7 @@ permalink: /wkrp/index.html
       <h1 class="ds-display" style="margin:0.4rem 0 0;">WKRP in Cincinnati — Music &amp; Broadcast Archive</h1>
       <p class="ds-muted" style="margin:0;">Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} Song Cues &amp; {{ wkrp.counts.originalEpisodes }} Original Broadcasts</p>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0.75rem;">
         <div class="wkrp-vu-stat">
           <div class="wkrp-vu-num">{{ wkrp.counts.totalSongRecords }}</div>
           <small class="ds-muted">Song Cues</small>
@@ -49,7 +60,7 @@ permalink: /wkrp/index.html
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1.25rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1rem;margin-top:1.25rem;">
       <article class="ds-card">
         <h2 class="ds-display" style="margin-top:0;">Songs ({{ wkrp.counts.totalSongRecords }})</h2>
         <p>Filter every song cue by season, artist, entry type, scene role, DVD/syndication notes, and YouTube Music links.</p>
@@ -86,15 +97,29 @@ permalink: /wkrp/index.html
     { pct: 74, label: '104.3 FM · VENUS AFTER DARK' },
     { pct: 91, label: '1490 AM · WKRP' }
   ];
+  var curIdx = 4;
+  function tuneTo(idx, customPct) {
+    curIdx = Math.max(0, Math.min(stations.length - 1, idx));
+    var st = stations[curIdx];
+    needle.style.left = (typeof customPct === 'number' ? customPct : st.pct).toFixed(1) + '%';
+    readout.innerHTML = 'TUNED: <strong>' + st.label + '</strong>';
+    dial.setAttribute('aria-valuenow', String(curIdx));
+    dial.setAttribute('aria-valuetext', st.label);
+  }
   dial.addEventListener('click', function (e) {
     var rect = dial.getBoundingClientRect();
     var pct = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
-    needle.style.left = pct.toFixed(1) + '%';
-    var nearest = stations[0];
-    stations.forEach(function (s) {
-      if (Math.abs(s.pct - pct) < Math.abs(nearest.pct - pct)) nearest = s;
+    var best = 0;
+    stations.forEach(function (s, i) {
+      if (Math.abs(s.pct - pct) < Math.abs(stations[best].pct - pct)) best = i;
     });
-    readout.innerHTML = 'TUNED: <strong>' + nearest.label + '</strong>';
+    tuneTo(best, pct);
+  });
+  dial.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); tuneTo(curIdx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); tuneTo(curIdx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); tuneTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); tuneTo(stations.length - 1); }
   });
 })();
 </script>

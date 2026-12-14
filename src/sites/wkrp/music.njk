@@ -12,7 +12,7 @@ permalink: /wkrp/music/index.html
           <span class="ds-badge ds-badge-accent"><span class="wkrp-on-air-dot" aria-hidden="true"></span>CHRONOLOGICAL SONG LOG</span>
           <h1 class="ds-display" style="margin:0.5rem 0 0.25rem;">Songs &amp; Broadcast Cues</h1>
           <p class="ds-muted" style="margin:0;">
-            Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged broadcast cues.
+            Seasons 1–4 (1978–1982) · {{ wkrp.counts.totalSongRecords }} logged broadcast cues — select any song to expand cue details and the in-booth player.
           </p>
         </div>
         <div>
@@ -21,7 +21,7 @@ permalink: /wkrp/music/index.html
       </div>
 
       <div class="ds-callout" style="margin-top:1rem;">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:0.75rem;">
           <div>
             <label for="song-search" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">Search</label>
             <input type="search" class="ds-input" id="song-search" placeholder="Song title, artist, episode, cast, label, scene..." autocomplete="off">
@@ -75,13 +75,13 @@ permalink: /wkrp/music/index.html
           <label><input type="checkbox" id="song-only-dvd"> DVD / Syndication Notes ({{ wkrp.counts.dvdNoteSongs }})</label>
           <label><input type="checkbox" id="song-only-ready"> Playable on YouTube Music ({{ wkrp.counts.playlistReadySongs }})</label>
           <button type="button" class="ds-btn-secondary" id="song-clear-filters">Clear Filters</button>
-          <span class="ds-badge ds-badge-accent" id="song-visible-count">{{ wkrp.counts.totalSongRecords }} shown</span>
+          <span class="ds-badge ds-badge-accent" id="song-visible-count" aria-live="polite">{{ wkrp.counts.totalSongRecords }} shown</span>
         </div>
       </div>
     </div>
 
     <div class="ds-card" style="margin-top:1rem;overflow-x:auto;">
-      <table class="ds-table">
+      <table class="ds-table ds-table--cards">
         <thead>
           <tr>
             <th>#</th>
@@ -89,7 +89,6 @@ permalink: /wkrp/music/index.html
             <th>Episode</th>
             <th>Scene Context &amp; Cast</th>
             <th>Status</th>
-            <th>Actions</th>
           </tr>
         </thead>
         <tbody id="song-table-body">
@@ -104,50 +103,61 @@ permalink: /wkrp/music/index.html
               data-dvd="{{ 'true' if song.dvd_note_flag else 'false' }}"
               data-search="{{ (song.song_id + ' ' + song.title + ' ' + song.artist + ' ' + song.album + ' ' + song.record_label + ' ' + song.season_episode + ' ' + song.episode_title + ' ' + song.scene_context + ' ' + song.scene_role + ' ' + song.entry_type + ' ' + song.notes + ' ' + (song.featured_cast | join(' '))) | lower | escape }}"
             >
-              <td><strong>{{ song.overall_track_number }}</strong></td>
-              <td>
-                <strong>{{ song.title or "(Unidentified Track)" }}</strong>
+              <td class="cell-kicker" data-label="Track #"><strong>{{ song.overall_track_number }}</strong></td>
+              <td class="cell-title">
+                <button
+                  type="button"
+                  class="song-row-trigger"
+                  aria-expanded="false"
+                  aria-controls="song-drawer-{{ song.overall_track_number }}"
+                  data-track="{{ song.overall_track_number }}"
+                  data-title="{{ (song.title or '(Unidentified Track)') | escape }}"
+                  data-artist="{{ (song.artist or '') | escape }}"
+                  data-album="{{ (song.album or '') | escape }}"
+                  data-label="{{ (song.record_label or '') | escape }}"
+                  data-ep-code="{{ song.season_episode | escape }}"
+                  data-ep-title="{{ (song.episode_title or '') | escape }}"
+                  data-air-date="{{ (song.original_air_date or '') | escape }}"
+                  data-scene="{{ (song.scene_context or '') | escape }}"
+                  data-notes="{{ (song.notes or '') | escape }}"
+                  data-entry-type="{{ (song.entry_type or '') | escape }}"
+                  data-scene-role="{{ (song.scene_role or '') | escape }}"
+                  data-cast="{{ (song.featured_cast | join(', ')) | escape }}"
+                  data-dvd-flag="{{ (song.dvd_note_flag or '') | escape }}"
+                  data-url="{{ (song.yt_music_url or '') | escape }}"
+                  data-vid="{{ (song.yt_video_id or '') | escape }}"
+                ><strong>{{ song.title or "(Unidentified Track)" }}</strong><span class="wkrp-chev" aria-hidden="true">▾</span></button>
                 {% if song.artist %}<div>{{ song.artist }}</div>{% endif %}
                 {% if song.album or song.record_label %}
                   <div><small class="ds-muted">{{ song.album }}{% if song.album and song.record_label %} · {% endif %}{{ song.record_label }}</small></div>
                 {% endif %}
               </td>
-              <td>
+              <td class="cell-labeled" data-label="Episode">
                 <span class="ds-badge">{{ song.season_episode }}</span>
                 <div>{{ song.episode_title }}</div>
                 <small class="ds-muted">{{ song.original_air_date }}</small>
               </td>
-              <td>
-                {{ song.scene_context }}
+              <td class="cell-labeled cell-clamp" data-label="Scene Context">
+                <div class="cell-clamp-text">{{ song.scene_context }}</div>
                 {% if song.scene_role %}<div><small class="ds-muted"><strong>Role:</strong> {{ song.scene_role }}</small></div>{% endif %}
                 {% if song.featured_cast and song.featured_cast.length %}
                   <div><small class="ds-muted"><strong>Cast:</strong> {{ song.featured_cast | join(", ") }}</small></div>
                 {% endif %}
               </td>
-              <td>
+              <td class="cell-labeled" data-label="Status">
                 <span class="ds-badge{% if song.playlist_import_ready == 'Yes' %} wkrp-badge-ready{% endif %}">{{ song.entry_type }}</span>
                 {% if song.dvd_note_flag %}
                   <div style="margin-top:0.25rem;"><span class="ds-badge wkrp-badge-dvd">DVD: {{ song.dvd_note_flag }}</span></div>
                 {% endif %}
               </td>
-              <td>
-                <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
-                  {% if song.yt_music_url %}
-                    <a class="ds-btn-secondary" href="{{ song.yt_music_url }}" target="_blank" rel="noopener">Listen</a>
-                  {% endif %}
-                  <button
-                    type="button"
-                    class="ds-btn-secondary song-inspect-btn"
-                    data-id="Track #{{ song.overall_track_number }}"
-                    data-title="{{ (song.title or '(Unidentified Track)') | escape }}{% if song.artist %} — {{ song.artist | escape }}{% endif %}"
-                    data-episode="{{ song.season_episode }} · {{ song.episode_title | escape }} ({{ song.original_air_date | escape }})"
-                    data-scene="{{ song.scene_context | escape }}{% if song.notes %} | {{ song.notes | escape }}{% endif %}"
-                    data-meta="{{ song.entry_type | escape }}{% if song.scene_role %} · {{ song.scene_role | escape }}{% endif %}{% if song.dvd_note_flag %} · DVD: {{ song.dvd_note_flag | escape }}{% endif %}"
-                    data-url="{{ song.yt_music_url | escape }}"
-                    data-vid="{{ song.yt_video_id | escape }}"
-                  >Details</button>
-                </div>
-              </td>
+            </tr>
+            <tr
+              id="song-drawer-{{ song.overall_track_number }}"
+              class="song-drawer-row"
+              data-parent-track="{{ song.overall_track_number }}"
+              hidden
+            >
+              <td colspan="5" class="song-drawer-cell"></td>
             </tr>
           {% endfor %}
         </tbody>
@@ -156,62 +166,9 @@ permalink: /wkrp/music/index.html
   </div>
 </section>
 
-<div id="song-drawer-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:990;" aria-hidden="true"></div>
-<aside
-  id="song-detail-inspector"
-  class="ds-card wkrp-cue-drawer"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="song-insp-title"
-  style="display:none;position:fixed;top:0;right:0;height:100vh;width:min(440px,94vw);max-width:100%;overflow-y:auto;z-index:1000;border-radius:0;"
->
-  <div class="wkrp-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;">
-    <div>
-      <span class="ds-badge ds-badge-accent" id="song-insp-id"></span>
-      <h2 id="song-insp-title" class="ds-display" style="margin:0.4rem 0 0;font-size:1.25rem;"></h2>
-    </div>
-    <button type="button" class="ds-btn-secondary" id="song-insp-close">Close</button>
-  </div>
-  <p id="song-insp-episode" class="ds-muted" style="margin:0.75rem 0 0.25rem;font-size:0.85rem;"></p>
-  <div id="song-insp-scene" class="ds-callout" style="margin:0.75rem 0;"></div>
-  <p id="song-insp-meta" class="ds-muted" style="margin:0.5rem 0;font-size:0.85rem;"></p>
-
-  <div id="song-insp-embed-wrap" style="display:none;margin:0.75rem 0;">
-    <div class="wkrp-player-box">
-      <button type="button" id="song-insp-facade" class="wkrp-player-facade" aria-label="Play track in embedded YouTube player">
-        <img id="song-insp-thumb" src="" alt="" />
-        <span class="wkrp-player-facade__scrim">
-          <span class="wkrp-player-facade__play" aria-hidden="true">&#9654;</span>
-          <span class="wkrp-player-facade__label">Spin Track · Play in Booth</span>
-        </span>
-      </button>
-      <iframe
-        id="song-insp-iframe"
-        title="Individual Song YouTube Player"
-        style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-      ></iframe>
-    </div>
-    <p class="ds-muted" style="margin:0.45rem 0 0;font-size:0.74rem;line-height:1.4;">
-      Seeing a YouTube bot/sign-in check? Use the direct track button below to open it natively in YouTube Music.
-    </p>
-  </div>
-
-  <p id="song-insp-no-embed" class="ds-muted" style="display:none;margin:0.75rem 0;font-size:0.82rem;">
-    No YouTube video ID is linked to this track yet.
-  </p>
-
-  <div style="margin-top:0.85rem;display:flex;flex-direction:column;gap:0.5rem;">
-    <a id="song-insp-track-link" class="ds-btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="display:none;text-align:center;">Play Track on YouTube Music →</a>
-    <a class="ds-btn-secondary" href="{{ wkrp.playlistUrl }}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;">Open Full WKRP Playlist →</a>
-  </div>
-</aside>
-
 <script>
 (function () {
+  var PLAYLIST_URL = {{ wkrp.playlistUrl | dump | safe }};
   var tbody = document.getElementById('song-table-body');
   var rows = Array.prototype.slice.call(document.querySelectorAll('.song-row'));
   var searchInp = document.getElementById('song-search');
@@ -224,37 +181,21 @@ permalink: /wkrp/music/index.html
   var clearBtn = document.getElementById('song-clear-filters');
   var countEl = document.getElementById('song-visible-count');
 
-  var backdropEl = document.getElementById('song-drawer-backdrop');
-  var inspEl = document.getElementById('song-detail-inspector');
-  var inspId = document.getElementById('song-insp-id');
-  var inspTitle = document.getElementById('song-insp-title');
-  var inspEpisode = document.getElementById('song-insp-episode');
-  var inspScene = document.getElementById('song-insp-scene');
-  var inspMeta = document.getElementById('song-insp-meta');
-  var inspEmbedWrap = document.getElementById('song-insp-embed-wrap');
-  var inspFacade = document.getElementById('song-insp-facade');
-  var inspThumb = document.getElementById('song-insp-thumb');
-  var inspIframe = document.getElementById('song-insp-iframe');
-  var inspNoEmbed = document.getElementById('song-insp-no-embed');
-  var inspTrackLink = document.getElementById('song-insp-track-link');
-  var inspClose = document.getElementById('song-insp-close');
-  var activeVid = '';
+  var drawerMap = new Map();
+  rows.forEach(function (row) {
+    var track = row.getAttribute('data-track');
+    var drawerRow = document.getElementById('song-drawer-' + track);
+    if (drawerRow) drawerMap.set(row, drawerRow);
+  });
 
-  function resetPlayer() {
-    inspIframe.src = 'about:blank';
-    inspIframe.style.display = 'none';
-    if (inspFacade) inspFacade.style.display = 'block';
-  }
+  var openState = null; // { row, drawerRow, btn }
 
-  function mountPlayer(vid) {
-    if (!vid) return;
-    var originParam = '';
-    if (window.location && window.location.origin && window.location.origin.indexOf('http') === 0) {
-      originParam = '&origin=' + encodeURIComponent(window.location.origin);
-    }
-    inspIframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0&modestbranding=1' + originParam;
-    inspIframe.style.display = 'block';
-    if (inspFacade) inspFacade.style.display = 'none';
+  function escHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function extractVideoId(vid, url) {
@@ -266,16 +207,186 @@ permalink: /wkrp/music/index.html
     return m ? m[1] : '';
   }
 
-  function openDrawer() {
-    backdropEl.style.display = 'block';
-    inspEl.style.display = 'block';
+  function closeOpenDrawer(restoreFocus) {
+    if (!openState) return;
+    var st = openState;
+    openState = null;
+    var cell = st.drawerRow.querySelector('.song-drawer-cell');
+    if (cell) cell.innerHTML = '';
+    st.drawerRow.hidden = true;
+    st.row.classList.remove('is-drawer-collapsed');
+    st.btn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && st.btn && document.body.contains(st.btn)) {
+      st.btn.focus();
+    }
   }
 
-  function closeDrawer() {
-    inspEl.style.display = 'none';
-    backdropEl.style.display = 'none';
-    activeVid = '';
-    resetPlayer();
+  function buildDrawerHtml(btn) {
+    var track = btn.getAttribute('data-track') || '';
+    var title = btn.getAttribute('data-title') || '(Unidentified Track)';
+    var artist = btn.getAttribute('data-artist') || '';
+    var album = btn.getAttribute('data-album') || '';
+    var label = btn.getAttribute('data-label') || '';
+    var epCode = btn.getAttribute('data-ep-code') || '';
+    var epTitle = btn.getAttribute('data-ep-title') || '';
+    var airDate = btn.getAttribute('data-air-date') || '';
+    var scene = btn.getAttribute('data-scene') || '';
+    var notes = btn.getAttribute('data-notes') || '';
+    var entryType = btn.getAttribute('data-entry-type') || '';
+    var sceneRole = btn.getAttribute('data-scene-role') || '';
+    var cast = btn.getAttribute('data-cast') || '';
+    var dvdFlag = btn.getAttribute('data-dvd-flag') || '';
+    var url = btn.getAttribute('data-url') || '';
+    var vid = extractVideoId(btn.getAttribute('data-vid') || '', url);
+    var fullTitle = title + (artist ? ' — ' + artist : '');
+    var albumLine = [album, label].filter(Boolean).join(' · ');
+    var directHref = url || (vid ? ('https://www.youtube.com/watch?v=' + encodeURIComponent(vid)) : '');
+    var directLabel = url && url.indexOf('music.youtube.com') !== -1
+      ? 'Play Track on YouTube Music →'
+      : 'Watch Track on YouTube →';
+
+    var badges = '<span class="ds-badge ds-badge-accent">Track #' + escHtml(track) + '</span>';
+    if (epCode) badges += '<span class="ds-badge">' + escHtml(epCode) + '</span>';
+    if (entryType) badges += '<span class="ds-badge' + (url ? ' wkrp-badge-ready' : '') + '">' + escHtml(entryType) + '</span>';
+    if (dvdFlag) badges += '<span class="ds-badge wkrp-badge-dvd">DVD: ' + escHtml(dvdFlag) + '</span>';
+
+    var metaItems = [];
+    if (epCode || epTitle || airDate) {
+      metaItems.push({
+        label: 'Episode Broadcast',
+        val: [epCode, epTitle, airDate ? '(' + airDate + ')' : ''].filter(Boolean).join(' · ')
+      });
+    }
+    if (albumLine) metaItems.push({ label: 'Release / Label', val: albumLine });
+    if (sceneRole) metaItems.push({ label: 'Scene Role', val: sceneRole });
+    if (cast) metaItems.push({ label: 'Featured Cast', val: cast });
+
+    var metaHtml = metaItems.length
+      ? '<div class="wkrp-drawer-meta">' + metaItems.map(function (m) {
+          return '<div class="wkrp-drawer-meta__item">' +
+            '<div class="wkrp-drawer-meta__label">' + escHtml(m.label) + '</div>' +
+            '<div class="wkrp-drawer-meta__val">' + escHtml(m.val) + '</div>' +
+          '</div>';
+        }).join('') + '</div>'
+      : '';
+
+    var sceneHtml = scene
+      ? '<div class="ds-callout" style="margin:0;">' +
+          '<div class="ds-mono" style="font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:#FFA057;margin-bottom:0.25rem;font-weight:700;">Scene Context</div>' +
+          '<div style="font-size:0.9rem;line-height:1.5;">' + escHtml(scene) + '</div>' +
+        '</div>'
+      : '';
+
+    var notesHtml = notes
+      ? '<div class="ds-callout" style="margin:0;border-left-color:#C94A2E;background-color:rgba(201,74,46,0.12);">' +
+          '<div class="ds-mono" style="font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:#F4957D;margin-bottom:0.25rem;font-weight:700;">' +
+            (dvdFlag ? 'DVD / Syndication Note (' + escHtml(dvdFlag) + ')' : 'Broadcast Notes') +
+          '</div>' +
+          '<div style="font-size:0.86rem;line-height:1.5;">' + escHtml(notes) + '</div>' +
+        '</div>'
+      : '';
+
+    var actionsHtml = '<div class="wkrp-drawer-actions">';
+    if (!vid) {
+      actionsHtml += '<span class="ds-muted" style="margin-right:auto;font-size:0.78rem;">No YouTube video ID linked to this cue yet.</span>';
+    }
+    if (directHref) {
+      actionsHtml += '<a class="ds-btn-secondary wkrp-btn-sm" href="' + escHtml(directHref) + '" target="_blank" rel="noopener noreferrer">' + escHtml(directLabel) + '</a>';
+    }
+    actionsHtml += '<a class="ds-btn-secondary wkrp-btn-sm" href="' + escHtml(PLAYLIST_URL) + '" target="_blank" rel="noopener noreferrer">Full WKRP Playlist →</a>';
+    actionsHtml += '</div>';
+
+    var playerHtml = '';
+    if (vid) {
+      playerHtml =
+        '<div>' +
+          '<div class="wkrp-player-box">' +
+            '<button type="button" class="wkrp-player-facade" data-mount-vid="' + escHtml(vid) + '" aria-label="Play ' + escHtml(fullTitle) + ' in embedded YouTube player">' +
+              '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg" alt="' + escHtml(fullTitle) + ' video thumbnail" loading="lazy" />' +
+              '<span class="wkrp-player-facade__scrim">' +
+                '<span class="wkrp-player-facade__play" aria-hidden="true">&#9654;</span>' +
+                '<span class="wkrp-player-facade__label">Spin Track · Play in Booth</span>' +
+              '</span>' +
+            '</button>' +
+          '</div>' +
+          '<p class="ds-muted" style="margin:0.45rem 0 0;font-size:0.74rem;line-height:1.4;">' +
+            'Seeing a YouTube sign-in check? Use the direct track button below to open it natively in YouTube Music.' +
+          '</p>' +
+        '</div>';
+    }
+
+    return '<div class="wkrp-inline-drawer" role="region" aria-label="Details for ' + escHtml(fullTitle) + '">' +
+      '<div class="wkrp-inline-drawer__head">' +
+        '<div style="display:flex;flex-direction:column;gap:0.4rem;min-width:0;">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;">' + badges + '</div>' +
+          '<h3 class="ds-display" style="margin:0;font-size:1.18rem;line-height:1.25;">' + escHtml(fullTitle) + '</h3>' +
+        '</div>' +
+        '<button type="button" class="ds-btn-secondary wkrp-btn-sm wkrp-drawer-close" aria-label="Close details for ' + escHtml(fullTitle) + '">Close ▴</button>' +
+      '</div>' +
+      '<div class="wkrp-drawer-grid' + (vid ? '' : ' wkrp-drawer-grid--no-player') + '">' +
+        '<div style="display:flex;flex-direction:column;gap:0.75rem;min-width:0;">' +
+          sceneHtml +
+          notesHtml +
+          metaHtml +
+        '</div>' +
+        playerHtml +
+      '</div>' +
+      actionsHtml +
+    '</div>';
+  }
+
+  function openSongDrawer(btn) {
+    var row = btn.closest('.song-row');
+    if (!row) return;
+    var drawerRow = drawerMap.get(row);
+    if (!drawerRow) return;
+
+    if (openState && openState.row === row) {
+      closeOpenDrawer(true);
+      return;
+    }
+
+    closeOpenDrawer(false);
+
+    var cell = drawerRow.querySelector('.song-drawer-cell');
+    if (!cell) return;
+    cell.innerHTML = buildDrawerHtml(btn);
+
+    var facade = cell.querySelector('[data-mount-vid]');
+    if (facade) {
+      facade.addEventListener('click', function () {
+        var vid = facade.getAttribute('data-mount-vid') || '';
+        if (!vid) return;
+        var originParam = '';
+        if (window.location && window.location.origin && window.location.origin.indexOf('http') === 0) {
+          originParam = '&origin=' + encodeURIComponent(window.location.origin);
+        }
+        var box = facade.parentElement;
+        var iframe = document.createElement('iframe');
+        iframe.title = 'Individual Song YouTube Player';
+        iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0&modestbranding=1' + originParam;
+        box.innerHTML = '';
+        box.appendChild(iframe);
+      });
+    }
+
+    var closeBtn = cell.querySelector('.wkrp-drawer-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () { closeOpenDrawer(true); });
+    }
+
+    row.classList.add('is-drawer-collapsed');
+    drawerRow.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    openState = { row: row, drawerRow: drawerRow, btn: btn };
+
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    drawerRow.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
   }
 
   function applySongFilter() {
@@ -290,7 +401,11 @@ permalink: /wkrp/music/index.html
       var tb = Number(b.getAttribute('data-track'));
       return desc ? (tb - ta) : (ta - tb);
     });
-    sorted.forEach(function (r) { tbody.appendChild(r); });
+    sorted.forEach(function (r) {
+      tbody.appendChild(r);
+      var dr = drawerMap.get(r);
+      if (dr) tbody.appendChild(dr);
+    });
 
     var shown = 0;
     sorted.forEach(function (row) {
@@ -304,65 +419,26 @@ permalink: /wkrp/music/index.html
 
       var visible = matchSeason && matchType && matchRole && matchDvd && matchReady && matchQuery;
       row.hidden = !visible;
+      if (!visible && openState && openState.row === row) {
+        closeOpenDrawer(false);
+      }
       if (visible) shown += 1;
     });
 
     countEl.textContent = shown + ' shown';
   }
 
-  document.querySelectorAll('.song-inspect-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      inspId.textContent = btn.getAttribute('data-id') || '';
-      inspTitle.textContent = btn.getAttribute('data-title') || '';
-      inspEpisode.textContent = btn.getAttribute('data-episode') || '';
-      inspScene.textContent = btn.getAttribute('data-scene') || '';
-      inspMeta.textContent = btn.getAttribute('data-meta') || '';
-
-      var url = btn.getAttribute('data-url') || '';
-      var vid = extractVideoId(btn.getAttribute('data-vid') || '', url);
-      activeVid = vid;
-      resetPlayer();
-
-      if (vid) {
-        if (inspThumb) {
-          inspThumb.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg';
-          inspThumb.alt = (btn.getAttribute('data-title') || 'Track') + ' video thumbnail';
-        }
-        inspEmbedWrap.style.display = 'block';
-        inspNoEmbed.style.display = 'none';
-      } else {
-        inspEmbedWrap.style.display = 'none';
-        inspNoEmbed.style.display = 'block';
-      }
-
-      if (inspTrackLink) {
-        var directHref = url || (vid ? ('https://www.youtube.com/watch?v=' + encodeURIComponent(vid)) : '');
-        if (directHref) {
-          inspTrackLink.href = directHref;
-          inspTrackLink.textContent = url && url.indexOf('music.youtube.com') !== -1
-            ? 'Play Track on YouTube Music →'
-            : 'Watch Track on YouTube →';
-          inspTrackLink.style.display = 'block';
-        } else {
-          inspTrackLink.style.display = 'none';
-        }
-      }
-
-      openDrawer();
+  rows.forEach(function (row) {
+    row.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      var btn = row.querySelector('.song-row-trigger');
+      if (btn) openSongDrawer(btn);
     });
   });
 
-  if (inspFacade) {
-    inspFacade.addEventListener('click', function () {
-      mountPlayer(activeVid);
-    });
-  }
-
-  inspClose.addEventListener('click', closeDrawer);
-  backdropEl.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && inspEl.style.display === 'block') {
-      closeDrawer();
+    if (e.key === 'Escape' && openState && openState.drawerRow.contains(document.activeElement)) {
+      closeOpenDrawer(true);
     }
   });
 

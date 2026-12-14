@@ -110,11 +110,11 @@ layout: base.njk
   </div>
 </section>
 
-<div id="hub-lightbox" class="hub-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed journal image">
+<div id="hub-lightbox" class="hub-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed journal image" hidden>
   <img id="hub-lightbox-img" src="" alt="" />
   <div class="hub-lightbox__bar">
     <span id="hub-lightbox-cap"></span>
-    <button type="button" id="hub-lightbox-close" class="ds-btn-secondary">Close (Esc)</button>
+    <button type="button" id="hub-lightbox-close" class="ds-btn-secondary" aria-label="Close zoomed image">Close</button>
   </div>
 </div>
 
@@ -125,19 +125,43 @@ layout: base.njk
   var lbCap = document.getElementById('hub-lightbox-cap');
   var lbClose = document.getElementById('hub-lightbox-close');
   if (!lb || !lbImg) return;
-  function closeLb() { lb.classList.remove('is-open'); lbImg.src = ''; }
-  document.addEventListener('click', function (e) {
-    var img = e.target.closest('.hub-figure img, .hub-project-hero img, #hub-journal-body img');
-    if (!img) return;
+  var selector = '.hub-figure img, .hub-project-hero img, #hub-journal-body img';
+  document.querySelectorAll(selector).forEach(function (img) {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Zoom image: ' + (img.getAttribute('alt') || 'Journal image'));
+  });
+  function openLb(img) {
     lbImg.src = img.getAttribute('src') || '';
     lbImg.alt = img.getAttribute('alt') || '';
     var fig = img.closest('figure');
     var cap = fig ? fig.querySelector('figcaption') : null;
     if (lbCap) lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    lb.hidden = false;
     lb.classList.add('is-open');
+    if (window.YoyoDialog) window.YoyoDialog.open(lb, { onClose: closeLb, initialFocus: lbClose });
+    else if (lbClose) lbClose.focus();
+  }
+  function closeLb() {
+    if (!lb.classList.contains('is-open')) return;
+    lb.classList.remove('is-open');
+    lb.hidden = true;
+    lbImg.src = '';
+    if (window.YoyoDialog) window.YoyoDialog.close(lb);
+  }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest(selector);
+    if (img) openLb(img);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      var img = e.target.closest && e.target.closest(selector);
+      if (img) { e.preventDefault(); openLb(img); }
+    } else if (e.key === 'Escape' && lb.classList.contains('is-open') && !window.YoyoDialog) {
+      closeLb();
+    }
   });
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
   if (lbClose) lbClose.addEventListener('click', closeLb);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb(); });
 })();
 </script>

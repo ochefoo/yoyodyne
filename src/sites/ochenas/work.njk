@@ -10,7 +10,7 @@ permalink: /ochenas/work/index.html
     <div class="ds-card hub-hero-card hub-page-hero">
       <div class="hub-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <span class="hub-stamp" id="work-count-stamp">{{ workCases.length }} CASE STUDIES · 2006 – 2025</span>
+        <span class="hub-stamp" id="work-count-stamp" aria-live="polite">{{ workCases.length }} CASE STUDIES · 2006 – 2025</span>
         <button type="button" id="work-vault-relock" class="ds-btn-secondary" style="padding:0.24rem 0.6rem; font-size:0.72rem;" hidden>Lock Session</button>
       </div>
 
@@ -25,10 +25,10 @@ permalink: /ochenas/work/index.html
       <div class="hub-toolbar">
         <div class="hub-toolbar__filters">
           <div id="work-pillar-filters" class="hub-seg" role="group" aria-label="Filter by lens">
-            <button type="button" data-wpillar="All" class="hub-seg__btn is-active">All ({{ workCases.length }})</button>
-            <button type="button" data-wpillar="Physical" class="hub-seg__btn">Physical</button>
-            <button type="button" data-wpillar="Digital" class="hub-seg__btn">Digital</button>
-            <button type="button" data-wpillar="Human" class="hub-seg__btn">Human</button>
+            <button type="button" data-wpillar="All" class="hub-seg__btn is-active" aria-pressed="true">All ({{ workCases.length }})</button>
+            <button type="button" data-wpillar="Physical" class="hub-seg__btn" aria-pressed="false">Physical</button>
+            <button type="button" data-wpillar="Digital" class="hub-seg__btn" aria-pressed="false">Digital</button>
+            <button type="button" data-wpillar="Human" class="hub-seg__btn" aria-pressed="false">Human</button>
           </div>
           <select id="work-company-select" class="hub-select" aria-label="Filter by era">
             <option value="All">All Eras</option>
@@ -163,7 +163,11 @@ permalink: /ochenas/work/index.html
       card.style.display = show ? '' : 'none';
       if (show) shown++;
     });
-    pillarBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-wpillar') === activePillar); });
+    pillarBtns.forEach(function (b) {
+      var on = b.getAttribute('data-wpillar') === activePillar;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
     if (emptyEl) emptyEl.hidden = shown > 0;
     if (stamp) {
       var parts = [shown + (shown === 1 ? ' CASE STUDY' : ' CASE STUDIES')];
@@ -287,17 +291,24 @@ permalink: /ochenas/work/index.html
     }
     showError('');
     modalEl.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if (inputEl) {
-      inputEl.value = '';
-      setTimeout(function () { inputEl.focus(); }, 30);
+    if (inputEl) inputEl.value = '';
+    if (window.YoyoDialog) {
+      window.YoyoDialog.open(modalEl, { onClose: closeModal, initialFocus: inputEl });
+    } else {
+      document.body.style.overflow = 'hidden';
+      if (inputEl) setTimeout(function () { inputEl.focus(); }, 30);
     }
   }
 
   function closeModal() {
+    if (modalEl.hidden) return;
     modalEl.hidden = true;
-    document.body.style.overflow = '';
     pendingHref = '';
+    if (window.YoyoDialog) {
+      window.YoyoDialog.close(modalEl);
+    } else {
+      document.body.style.overflow = '';
+    }
   }
 
   workLinks.forEach(function (card) {
@@ -318,6 +329,7 @@ permalink: /ochenas/work/index.html
       var isPwd = inputEl.type === 'password';
       inputEl.type = isPwd ? 'text' : 'password';
       toggleEl.textContent = isPwd ? 'Hide' : 'Show';
+      toggleEl.setAttribute('aria-label', isPwd ? 'Hide passphrase' : 'Show passphrase');
     });
   }
 

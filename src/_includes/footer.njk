@@ -10,7 +10,7 @@
       {%- for item in yoyodyneNetwork -%}
         {%- set isCurrent = (domain == item.domain) -%}
         <a href="{{ item.url }}"{% if isCurrent %} class="is-active" aria-current="page"{% endif %}>{{ item.domain }}</a>
-        {%- if not loop.last %}<span>·</span>{% endif -%}
+        {%- if not loop.last %}<span aria-hidden="true">·</span>{% endif -%}
       {%- endfor -%}
     </nav>
   </div>
