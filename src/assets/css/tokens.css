@@ -142,7 +142,7 @@
   outline-offset: 2px;
 }
 main:focus { outline: none; }
-section[id], [id].ds-card, [id].page-section, [id].hub-project-hero {
+section[id], [id].ds-card, [id].page-section, [id].hub-project-hero, .hub-timeline-item[id] {
   scroll-margin-top: 6.75rem;
 }
 body {
@@ -1699,6 +1699,10 @@ a { color: inherit; }
   gap: 0.65rem;
   align-items: center;
 }
+[data-site="ochenas"]:not([data-subdomain]) .hub-timeline-item:target::before {
+  background: #FF7A1A;
+  box-shadow: 0 0 0 4px rgba(255, 122, 26, 0.28);
+}
 [data-site="ochenas"]:not([data-subdomain]) .hub-logo-cell {
   display: flex;
   align-items: center;
@@ -1708,11 +1712,13 @@ a { color: inherit; }
   border-radius: var(--ds-radius);
   border: 1px solid var(--ds-border);
   background: #1B1816;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.15s ease;
 }
-[data-site="ochenas"]:not([data-subdomain]) .hub-logo-cell:hover {
-  border-color: rgba(237, 228, 211, 0.45);
+[data-site="ochenas"]:not([data-subdomain]) a.hub-logo-cell:hover {
+  border-color: rgba(237, 228, 211, 0.55);
   background: #221E1B;
+  transform: translateY(-1px);
 }
 [data-site="ochenas"]:not([data-subdomain]) .hub-logo-cell img {
   max-height: 30px;
@@ -2818,7 +2824,7 @@ a { color: inherit; }
    GLOBAL MOBILE & TOUCH USABILITY OVERRIDES (<= 767px)
    ========================================================================== */
 @media (max-width: 767px) {
-  section[id], [id].ds-card, [id].page-section, [id].hub-project-hero {
+  section[id], [id].ds-card, [id].page-section, [id].hub-project-hero, .hub-timeline-item[id] {
     scroll-margin-top: 4.5rem;
   }
 
