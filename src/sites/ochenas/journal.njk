@@ -91,7 +91,7 @@ permalink: /ochenas/journal/index.html
       <div id="journal-workbench" style="display:flex; flex-direction:column; gap:0.85rem;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
           <span class="hub-stamp">ON THE WORKBENCH · {% if pinnedPost.data.pinned %}PINNED + RECENT{% else %}LATEST + RECENT{% endif %}</span>
-          <a href="/projects/" class="ds-mono ds-muted" style="font-size:0.75rem; text-underline-offset:3px;">Explore distilled Project pages →</a>
+          <a href="/projects/" class="ds-mono ds-muted" style="font-size:0.75rem; text-underline-offset:3px;">View all projects →</a>
         </div>
 
         <div class="hub-workbench-grid">
@@ -128,7 +128,7 @@ permalink: /ochenas/journal/index.html
                 {% else %}
                   <span class="ds-muted">Workbench Spotlight</span>
                 {% endif %}
-                <span style="color:#EDE4D3; font-weight:700;">Read entry →</span>
+                <span style="color:#EDE4D3; font-weight:700;">Read journal entry →</span>
               </div>
             </div>
           </a>
@@ -155,7 +155,7 @@ permalink: /ochenas/journal/index.html
                 </div>
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.7rem; border-top:1px solid var(--ds-border); font-size:0.75rem;" class="ds-mono">
                   <span class="ds-muted">{{ post.data.relatedLabel or (postPillars | join(" · ")) }}</span>
-                  <span style="color:#EDE4D3; font-weight:600;">Read →</span>
+                  <span style="color:#EDE4D3; font-weight:600;">Read journal entry →</span>
                 </div>
               </a>
             {% endfor %}

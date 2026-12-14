@@ -35,5 +35,5 @@ Every live show leaves fragments behind—a faded ticket stub, a half-remembered
 ## Built for Memory & Discovery
 
 - **Decade & Venue Rollups:** Jump straight into 1980s stadium nights, 1990s club runs, or recent Western North Carolina sets at The Orange Peel.
-- **Slide-Out Show Drawer:** Inspect headliners, openers, festival bills, and **{{ concerts.counts.totalLoggedSongs }} logged songs** without losing your scroll position.
+- **Slide-Over Show Drawer:** Inspect headliners, openers, festival bills, and **{{ concerts.counts.totalLoggedSongs }} logged songs** without losing your scroll position.
 - **Cross-Archive Omnisearch:** Every venue, city, band, and tour is indexed directly in the main `ochenas.com` hub search bar.

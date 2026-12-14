@@ -17,7 +17,7 @@ permalink: /ochenas/work/index.html
       <div>
         <h1 class="ds-display hub-page-hero__title">Selected Career Work</h1>
         <p class="ds-muted hub-page-hero__lead">
-          25 years uniting physical and digital design from IC to SVP-level CX. Full studies unlock once per session — or explore <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">active builds →</a>
+          25 years uniting physical and digital design from IC to SVP-level CX. Full studies unlock once per session — or explore <a href="/projects/" style="color:#EDE4D3; text-underline-offset:3px;">Projects →</a>
         </p>
       </div>
 
@@ -71,7 +71,7 @@ permalink: /ochenas/work/index.html
               <p class="ds-muted" style="font-size:0.89rem; margin:0;">{{ d.summary }}</p>
             </div>
             <div style="display:flex; align-items:center; justify-content:flex-end; padding-top:0.75rem; border-top:1px solid var(--ds-border);">
-              <span class="ds-mono work-unlock-label" style="font-size:0.76rem; color:#EDE4D3; font-weight:700;">🔒 Unlock Case Study →</span>
+              <span class="ds-mono work-unlock-label" style="font-size:0.76rem; color:#EDE4D3; font-weight:700;">🔒 Unlock case study →</span>
             </div>
           </div>
         </a>
@@ -274,7 +274,7 @@ permalink: /ochenas/work/index.html
   function syncCardLabels() {
     workLinks.forEach(function (card) {
       var lbl = card.querySelector('.work-unlock-label');
-      if (lbl) lbl.textContent = isUnlocked ? 'Read Case Study →' : '🔒 Unlock Case Study →';
+      if (lbl) lbl.textContent = isUnlocked ? 'Read case study →' : '🔒 Unlock case study →';
     });
     if (relockEl) relockEl.hidden = !isUnlocked;
   }

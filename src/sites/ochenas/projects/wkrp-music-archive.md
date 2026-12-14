@@ -37,5 +37,5 @@ The **WKRP Music Archive** brings all **{{ wkrp.counts.totalSongRecords }} song 
 ## What's Inside the Archive
 
 - **Episode-by-Episode Cue Sheets:** Filter by season, episode, artist, or DVD replacement status.
-- **Interactive Cue Drawer & Player Facade:** Inspect scene context and jump straight into matched YouTube Music tracks without heavy page bloat.
+- **Expandable Per-Song Cue Drawer & Booth Player:** Inspect scene context, release info, and licensing notes inline beneath any track and spin matched YouTube tracks on demand without heavy page bloat.
 - **Station & Cast Reference:** Bios and broadcast context styled in a warm 1970s walnut-booth FM tuner aesthetic.

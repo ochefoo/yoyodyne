@@ -65,7 +65,7 @@ permalink: /wkrp/music/index.html
           <div>
             <label for="song-sort-order" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">Order</label>
             <select class="ds-input" id="song-sort-order">
-              <option value="asc">Chronological (Track #1–300)</option>
+              <option value="asc">Chronological (Track #1–{{ wkrp.counts.totalSongRecords }})</option>
               <option value="desc">Reverse Order</option>
             </select>
           </div>

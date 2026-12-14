@@ -2,7 +2,7 @@
   "layout": "base.njk",
   "siteKey": "ochenas",
   "subdomainKey": "concerts",
-  "siteTitle": "Ochenas // Concert Archive",
+  "siteTitle": "Concert Archive",
   "brandMonogram": "JO",
   "domain": "concerts.ochenas.com",
   "ctaLabel": "All Shows →",

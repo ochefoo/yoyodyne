@@ -50,7 +50,7 @@ permalink: /wkrp/lore/index.html
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
           <input type="search" class="ds-input" id="lore-ep-search" placeholder="Filter title, synopsis, cast..." aria-label="Filter episodes by title, synopsis, or cast">
           <select class="ds-input" id="lore-ep-season" aria-label="Filter episodes by season"><option value="all">All Seasons</option><option value="1">Season 1</option><option value="2">Season 2</option><option value="3">Season 3</option><option value="4">Season 4</option></select>
-          <label style="font-size:0.85rem;"><input type="checkbox" id="lore-ep-originals" checked> Originals Only (88)</label>
+          <label style="font-size:0.85rem;"><input type="checkbox" id="lore-ep-originals" checked> Originals Only ({{ wkrp.counts.originalEpisodes }})</label>
           <span class="ds-badge" id="lore-ep-count" aria-live="polite">{{ wkrp.counts.originalEpisodes }} shown</span>
         </div>
       </div>

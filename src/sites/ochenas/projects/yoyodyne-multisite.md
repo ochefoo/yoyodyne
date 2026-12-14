@@ -34,4 +34,4 @@ Most personal web ecosystems splinter over time—one WordPress install here, a 
 
 - **Static-First Speed:** Pure HTML, CSS, and tiny vanilla JS islands—sub-second builds and instant page loads without heavy runtime bundles.
 - **Build-Time Privacy Where Needed:** Career case studies under `/work/` encrypt at build time with PBKDF2-SHA256 + AES-256-GCM and unlock seamlessly via a session-persistent Warm Chalk popup modal.
-- **Brain-Dump to Distilled Project Flow:** Raw observations and trade-offs land fast in `/journal/`, then condense over time into structured Markdown project pages under `/projects/` that automatically link back to their underlying journal notes.
+- **Brain-Dump to Distilled Project Flow:** Raw observations and trade-offs land fast in `/journal/`, then condense over time into structured Markdown project pages under `/projects/` that automatically link back to their underlying journal entries.

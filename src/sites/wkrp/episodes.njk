@@ -12,7 +12,7 @@ permalink: /wkrp/episodes/index.html
       <p class="ds-muted">Seasons 1–4 · Defaults to {{ wkrp.counts.originalEpisodes }} original broadcasts; toggle all showings to include rerun blocks.</p>
 
       <div class="ds-callout" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:1rem;">
-        <button type="button" class="ds-btn-primary" id="ep-mode-originals" aria-pressed="true">Showing: 88 Original Broadcasts</button>
+        <button type="button" class="ds-btn-primary" id="ep-mode-originals" aria-pressed="true">Showing: {{ wkrp.counts.originalEpisodes }} Original Broadcasts</button>
         <button type="button" class="ds-btn-secondary" id="ep-mode-all" aria-pressed="false">All Showings ({{ wkrp.counts.totalEpisodeRecords }})</button>
         <select class="ds-input" id="ep-season-filter" aria-label="Filter by season" style="max-width:160px;">
           <option value="all">All Seasons</option>
