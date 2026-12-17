@@ -1,7 +1,7 @@
 ---
 permalink: /concerts/index.html
 title: Overview
-description: Personal live gigography spanning 1986–2026 across 92 shows, 60 venues, and 27 cities.
+description: Personal live gigography spanning 1986–2026 across 93 shows, 60 venues, and 27 cities.
 ---
 {%- set d80 = 0 -%}{%- set d90 = 0 -%}{%- set d00 = 0 -%}{%- set d10 = 0 -%}{%- set d20 = 0 -%}
 {%- for s in concerts.shows -%}
@@ -119,8 +119,10 @@ description: Personal live gigography spanning 1986–2026 across 92 shows, 60 v
             <div class="concerts-ticket__tear">
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
                 {% if show.songCount > 0 %}<span class="ds-badge concerts-badge-songs">{{ show.songCount }} songs</span>{% endif %}
+                {% if show.media and show.media.photos and show.media.photos.length > 0 %}<span class="ds-badge concerts-badge-media">{{ show.media.photos.length }}p</span>{% endif %}
+                {% if show.media and show.media.videos and show.media.videos.length > 0 %}<span class="ds-badge concerts-badge-media">{{ show.media.videos.length }}v</span>{% endif %}
               </div>
-              <span class="ds-mono" style="color:#C084FC; font-weight:600;">Setlist →</span>
+              <span class="ds-mono" style="color:#C084FC; font-weight:600;">{% if show.media and ((show.media.photos and show.media.photos.length > 0) or (show.media.videos and show.media.videos.length > 0)) %}Media &amp; Setlist →{% else %}Setlist →{% endif %}</span>
             </div>
           </a>
         {% endfor %}
@@ -151,7 +153,7 @@ description: Personal live gigography spanning 1986–2026 across 92 shows, 60 v
                   <td class="ds-mono cell-kicker" data-label="Date" style="white-space:nowrap;"><strong>{{ show.date }}</strong></td>
                   <td class="cell-inline-label" data-label="Festival">{% if show.festival %}<span class="ds-badge concerts-badge-fest">{{ show.festival }}</span>{% else %}<span class="ds-muted">—</span>{% endif %}</td>
                   <td class="cell-title"><a href="/shows/?show={{ show.id }}" style="text-decoration:none;"><strong>{{ show.headliner }}</strong></a></td>
-                  <td class="ds-muted cell-labeled" data-label="Openers">{% if show.openers.length > 0 %}{{ show.openers | join(", ") }}{% else %}—{% endif %}</td>
+                  <td class="ds-muted cell-labeled" data-label="Openers">{% if show.openers.length > 0 %}{{ show.openers | join(", ") }}{% elif show.festivalLineup and show.festivalLineup.length > 0 %}{% set fc = 0 %}{% for fg in show.festivalLineup %}{% set fc = fc + fg.artists.length %}{% endfor %}{{ fc }} acts on day bill{% else %}—{% endif %}</td>
                   <td class="cell-labeled" data-label="Venue">{{ show.venue }}{% if show.cityState %} · {{ show.cityState }}{% endif %}</td>
                 </tr>
               {% endif %}

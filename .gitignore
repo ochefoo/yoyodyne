@@ -12,3 +12,4 @@ __pycache__/
 *.pyc
 .~lock.*
 sources/silvia-dashboard/
+scripts/concerts/output/

@@ -1,30 +1,56 @@
 ---
 permalink: /concerts/venues/index.html
 title: Venues
-description: Venues and cities attended across 1986–2026 in the Ochenas Concert Archive.
+description: Interactive 40-year concert map, venue photos, and room history across 1986–2026 in the Ochenas Concert Archive.
 ---
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 <section class="page-section" style="padding-top:2rem; border-bottom:none;">
   <div class="container">
     <div class="ds-card concerts-hero-card" style="padding:1.5rem; margin-bottom:1.25rem;">
       <div class="concerts-stage-bar" aria-hidden="true"></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-        <h1 class="ds-display ds-h1-page" style="margin:0;">Venues &amp; Cities</h1>
+        <h1 class="ds-display ds-h1-page" style="margin:0;">Venues &amp; 40-Year Concert Map</h1>
         <span class="ds-badge ds-badge-accent">{{ concerts.counts.uniqueVenues }} Venues · {{ concerts.counts.uniqueCities }} Cities</span>
       </div>
-      <p class="ds-muted ds-lead">Filter rooms and cities across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }}.</p>
-      <input id="venue-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter venue or city/state..." aria-label="Filter venues or cities" />
+      <p class="ds-muted ds-lead">Explore every room and city across {{ concerts.counts.totalShows }} logged shows from {{ concerts.counts.firstYear }} to {{ concerts.counts.lastYear }} — click any map pin to inspect shows at that venue.</p>
+      <input id="venue-filter" type="search" class="ds-input" style="max-width:380px;" placeholder="Filter venue, city/state, or historic status..." aria-label="Filter venues or cities" />
     </div>
+
+    <div class="ds-card concerts-map-card">
+      <div id="venues-map" class="concerts-map-canvas" role="region" aria-label="Interactive map of concert venues from 1986 to 2026"></div>
+      <div class="concerts-map-legend">
+        <span><i class="concerts-map-dot" style="background:#F59E0B;"></i>1980s</span>
+        <span><i class="concerts-map-dot" style="background:#EC4899;"></i>1990s</span>
+        <span><i class="concerts-map-dot" style="background:#38BDF8;"></i>2000s</span>
+        <span><i class="concerts-map-dot" style="background:#A855F7;"></i>2010s</span>
+        <span><i class="concerts-map-dot" style="background:#34D399;"></i>2020s</span>
+        <span class="ds-muted" style="margin-left:auto;">Pin size reflects show count · Color reflects first decade visited</span>
+      </div>
+    </div>
+
     <div id="venue-list" class="grid-3">
       {% for v in concerts.facets.venues %}
         {% set vShows = [] %}
         {% for s in concerts.shows %}{% if s.venue == v %}{% set _ = vShows.push(s) %}{% endif %}{% endfor %}
         {% set firstShow = vShows[0] %}
-        <article class="ds-card concerts-rollup-card venue-card" data-search="{{ (v + " " + (firstShow.cityState if firstShow else "")) | lower }}" style="padding:1.15rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-            <span class="ds-badge ds-badge-accent">{{ vShows.length }} {% if vShows.length == 1 %}show{% else %}shows{% endif %}</span>
+        {% set vm = concerts.venueMeta[v] if concerts.venueMeta else null %}
+        <article class="ds-card concerts-rollup-card venue-card" data-search="{{ (v + ' ' + (firstShow.cityState if firstShow else '') + ' ' + (vm.closed if vm and vm.closed else '') + ' ' + (vm.aka if vm and vm.aka else '')) | lower | escape }}" style="padding:1.15rem; overflow:hidden;">
+          {% if vm and vm.photo and vm.photo.key %}
+            <div class="concerts-card-thumb-wrap">
+              <img class="concerts-card-thumb" src="{{ concerts.mediaBaseUrl }}/{{ vm.photo.key }}" loading="lazy" alt="{{ v }}" />
+              <a class="concerts-card-thumb-credit" href="{{ vm.photo.sourceUrl }}" target="_blank" rel="noopener noreferrer" title="Photo by {{ vm.photo.credit }} ({{ vm.photo.license }})">CC · {{ vm.photo.credit }}</a>
+            </div>
+          {% endif %}
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.4rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem;">
+              <span class="ds-badge ds-badge-accent">{{ vShows.length }} {% if vShows.length == 1 %}show{% else %}shows{% endif %}</span>
+              {% if vm and vm.closed %}<span class="ds-badge concerts-badge-closed">{{ vm.closed }}</span>{% endif %}
+            </div>
             <span class="ds-mono ds-muted" style="font-size:0.75rem;">{{ firstShow.cityState if firstShow else "" }}</span>
           </div>
-          <h2 class="ds-display ds-h3-card" style="margin:0;">{{ v }}</h2>
+          <h2 class="ds-display ds-h3-card" style="margin:0.35rem 0 0.25rem;">{{ v }}</h2>
+          {% if vm and vm.aka %}<div class="ds-mono ds-muted" style="font-size:0.7rem; margin-bottom:0.35rem;">{{ vm.aka }}</div>{% endif %}
+          {% if vm and vm.summary %}<p class="ds-muted" style="font-size:0.78rem; line-height:1.42; margin:0 0 0.55rem;">{{ vm.summary }}</p>{% endif %}
           <ul class="ds-muted" style="margin:0; padding-left:1.1rem; font-size:0.84rem;">
             {% for s in vShows %}
               <li><a href="/shows/?show={{ s.id }}" style="text-decoration:none;"><span class="ds-mono">{{ s.date }}</span> — {{ s.headliner }}</a></li>
@@ -35,11 +61,79 @@ description: Venues and cities attended across 1986–2026 in the Ochenas Concer
     </div>
   </div>
 </section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
+(function () {
   document.getElementById("venue-filter")?.addEventListener("input", function (e) {
     const q = e.target.value.trim().toLowerCase();
     document.querySelectorAll("#venue-list .venue-card").forEach(el => {
       el.style.display = (!q || (el.dataset.search || "").includes(q)) ? "" : "none";
     });
   });
+
+  if (typeof L === "undefined") return;
+  const shows = {{ concerts.shows | dump | safe }};
+  const venueMeta = {{ (concerts.venueMeta or {}) | dump | safe }};
+
+  const byVenue = new Map();
+  shows.forEach(s => {
+    if (!s.venue) return;
+    if (!byVenue.has(s.venue)) byVenue.set(s.venue, []);
+    byVenue.get(s.venue).push(s);
+  });
+
+  const map = L.map("venues-map", { scrollWheelZoom: false }).setView([36.5, -96.0], 4);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: "abcd",
+    maxZoom: 18
+  }).addTo(map);
+
+  function decadeColor(yr) {
+    const n = Number(yr);
+    if (n < 1990) return "#F59E0B";
+    if (n < 2000) return "#EC4899";
+    if (n < 2010) return "#38BDF8";
+    if (n < 2020) return "#A855F7";
+    return "#34D399";
+  }
+
+  function esc(str) {
+    return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  const bounds = [];
+  byVenue.forEach((vShows, venueName) => {
+    const vm = venueMeta[venueName];
+    if (!vm || vm.lat == null || vm.lon == null) return;
+    const color = decadeColor(vShows[0]?.year || 2020);
+    const radius = Math.min(13, 5.5 + vShows.length * 1.15);
+    const marker = L.circleMarker([vm.lat, vm.lon], {
+      radius,
+      color: "#FFFFFF",
+      weight: 1.3,
+      fillColor: color,
+      fillOpacity: 0.88
+    }).addTo(map);
+
+    const listHtml = vShows.map(s =>
+      '<li style="margin:2px 0;"><a href="/shows/?show=' + esc(s.id) + '" style="color:#6D28D9; font-weight:600; text-decoration:none;">' + esc(s.date) + ' — ' + esc(s.headliner) + '</a></li>'
+    ).join("");
+    const statusHtml = vm.closed ? '<div style="font-size:11px; color:#B45309; font-weight:700; margin-top:2px;">' + esc(vm.closed) + '</div>' : '';
+
+    marker.bindPopup(
+      '<div style="min-width:190px; max-width:260px; font-family:system-ui,sans-serif;">' +
+        '<div style="font-weight:800; font-size:14px; color:#111827;">' + esc(venueName) + '</div>' +
+        '<div style="font-size:12px; color:#4B5563;">' + esc(vm.cityState || "") + ' · ' + vShows.length + (vShows.length === 1 ? ' show' : ' shows') + '</div>' +
+        statusHtml +
+        '<ul style="margin:6px 0 0; padding-left:16px; font-size:12px; max-height:140px; overflow:auto;">' + listHtml + '</ul>' +
+      '</div>'
+    );
+    bounds.push([vm.lat, vm.lon]);
+  });
+
+  if (bounds.length > 1) {
+    map.fitBounds(bounds, { padding: [28, 28], maxZoom: 6 });
+  }
+})();
 </script>

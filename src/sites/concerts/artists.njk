@@ -1,7 +1,7 @@
 ---
 permalink: /concerts/artists/index.html
 title: Artists
-description: Headliners and supporting bills logged in the Ochenas Concert Archive.
+description: Headliners and supporting bills logged in the Ochenas Concert Archive with Creative Commons live photography.
 ---
 <section class="page-section" style="padding-top:2rem; border-bottom:none;">
   <div class="container">
@@ -25,11 +25,19 @@ description: Headliners and supporting bills logged in the Ochenas Concert Archi
             {% if s.cityState %}{% set _ = aSearchParts.push(s.cityState) %}{% endif %}
           {% endif %}
         {% endfor %}
-        <article class="ds-card concerts-rollup-card artist-card" data-search="{{ aSearchParts | join(' ') | lower | escape }}" style="padding:1.15rem;">
+        {% set am = concerts.artistMeta[a] if concerts.artistMeta else null %}
+        <article class="ds-card concerts-rollup-card artist-card" data-search="{{ aSearchParts | join(' ') | lower | escape }}" style="padding:1.15rem; overflow:hidden;">
+          {% if am and am.photo and am.photo.key %}
+            <div class="concerts-card-thumb-wrap">
+              <img class="concerts-card-thumb" src="{{ concerts.mediaBaseUrl }}/{{ am.photo.key }}" loading="lazy" alt="{{ a }}" />
+              <a class="concerts-card-thumb-credit" href="{{ am.photo.sourceUrl }}" target="_blank" rel="noopener noreferrer" title="Photo by {{ am.photo.credit }} ({{ am.photo.license }})">CC · {{ am.photo.credit }}</a>
+            </div>
+          {% endif %}
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
             <span class="ds-badge ds-badge-accent">{{ aShows.length }} {% if aShows.length == 1 %}show{% else %}shows{% endif %}</span>
+            {% if am and am.wikiUrl %}<a class="ds-mono ds-muted" style="font-size:0.7rem; text-decoration:none;" href="{{ am.wikiUrl }}" target="_blank" rel="noopener noreferrer">Wiki ↗</a>{% endif %}
           </div>
-          <h2 class="ds-display ds-h3-card" style="margin:0;">{{ a }}</h2>
+          <h2 class="ds-display ds-h3-card" style="margin:0.35rem 0 0.4rem;">{{ a }}</h2>
           <ul class="ds-muted" style="margin:0; padding-left:1.1rem; font-size:0.84rem;">
             {% for s in aShows %}
               <li><a href="/shows/?show={{ s.id }}" style="text-decoration:none;"><span class="ds-mono">{{ s.date }}</span> — {{ s.venue }}{% if s.cityState %} ({{ s.cityState }}){% endif %}</a></li>
